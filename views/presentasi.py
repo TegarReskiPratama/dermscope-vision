@@ -69,7 +69,8 @@ def penutup():
     a, b = tema.kolom(2, gap="large")
     a.html(f'<ul class="ds-daftar"><li><b>Model</b>ConvNeXt-Tiny lebih baik, dengan akurasi {persen(u["a"].accuracy)} dan macro-F1 {angka(u["a"].macro_f1, 4)}.</li><li><b>Penjelasan</b>LIME paling setia, Grad-CAM++ paling cepat, SHAP bertanda dan stabil.</li>'
            f'<li><b>Watermark</b>Menutup watermark mengganti {persen(ok.ganti_label[A], 0)} prediksi ConvNeXt-Tiny. Guard belum menyelesaikannya.</li></ul>')
-    b.html('<ul class="ds-daftar"><li><b>Satu dataset dan satu seed</b>Uji eksternal belum dilakukan.</li><li><b>Subset XAI kecil</b>20 citra, dua per kelas.</li><li><b>Bukan alat diagnosis</b>Kelas kulit sehat tidak ada, dan belum ada validasi klinis.</li></ul>')
+    luar = narasi.luar()
+    b.html(f'<ul class="ds-daftar"><li><b>Satu dataset dan satu seed</b>{narasi.kalimat_ponsel(luar) if luar else "Uji eksternal belum dilakukan."}</li><li><b>Subset XAI kecil</b>20 citra, dua per kelas.</li><li><b>Bukan alat diagnosis</b>Kelas kulit sehat tidak ada, dan belum ada validasi klinis.</li></ul>')
 
 
 SLIDE = [
@@ -84,7 +85,7 @@ SLIDE = [
     ("Evaluasi XAI", "LIME paling setia menjelaskan model", "Piksel yang ditunjuk setiap peta dikaburkan, lalu penurunan skornya dibandingkan dengan piksel acak. Semakin besar selisihnya, semakin setia peta itu.", evaluasi_xai,
      "Tegaskan bahwa gain bukan akurasi XAI. Bila ditanya mengapa bukan Grad-CAM++, tunjukkan gain-nya pada ConvNeXt-Tiny yang hampir nol.", 60),
     ("Demonstrasi", "Mencoba model pada foto", "Bagian ini dilakukan langsung. Hasilnya berasal dari model dan tidak disiapkan sebelumnya.", demonstrasi,
-     "Siapkan dua foto sebelum ujian: satu foto kulit tanpa identitas dan satu gambar yang bukan kulit. Buka aplikasi beberapa menit lebih awal supaya server sudah aktif.", 90),
+     "Siapkan foto sebelum ujian: beberapa citra dari data uji penelitian dan satu gambar yang bukan kulit. Pada foto ponsel dari luar dataset, model sering keliru, dan itu dapat ditunjukkan sebagai keterbatasan. Buka aplikasi beberapa menit lebih awal supaya server sudah aktif.", 90),
     ("Kesimpulan dan keterbatasan", "ConvNeXt-Tiny dan LIME adalah pilihan terbaik pada penelitian ini", PERINGATAN, penutup,
      "Tutup dengan keterbatasan, bukan hanya keunggulan. Sebutkan uji eksternal sebagai langkah berikutnya.", 50),
 ]

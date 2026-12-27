@@ -1,6 +1,6 @@
 # Sumber dan lisensi foto contoh
 
-Delapan gambar di folder ini dipakai di halaman Satu foto untuk memperlihatkan alur aplikasi. Tidak satu pun berasal dari dataset
+Dua belas gambar di folder ini dipakai di halaman Satu foto untuk memperlihatkan alur aplikasi. Tidak satu pun berasal dari dataset
 penelitian. Rincian yang sama dalam bentuk data ada di `contoh.json`.
 
 ## Foto kondisi kulit
@@ -21,6 +21,22 @@ Lisensi: **SCIN Data Use License**, [teks lengkap](../../docs/lisensi/SCIN-Data-
 Siapa pun yang membagikan ulang foto ini harus menyertakan sumber, tautan, lisensi, dan keterangan perubahan di atas. Lisensinya
 melarang upaya apa pun untuk mengenali atau mengaitkan kembali foto dengan orangnya. Google tidak mendukung atau terhubung dengan
 proyek ini.
+
+## Dermoskopi
+
+Sumber: **ISIC 2018 Challenge, Task 3**, data validasi dan uji, <https://challenge.isic-archive.com/data/#2018>.
+Lisensi: **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)**, hanya untuk pemakaian nonkomersial.
+Atribusi: HAM10000 Dataset, © ViDIR Group, Department of Dermatology, Medical University of Vienna, doi:10.1038/sdata.2018.161.
+MSK Dataset, © Anonymous, arXiv:1710.05006 dan arXiv:1902.03368.
+
+| Berkas | Nomor di ISIC | Label di sumber | Perubahan |
+|---|---|---|---|
+| `nevus.jpg` | ISIC_0034800 | Melanocytic nevus | Diperkecil, disimpan ulang sebagai JPEG tanpa metadata |
+| `keratosis.jpg` | ISIC_0035340 | Benign keratosis-like lesion | Diperkecil, disimpan ulang sebagai JPEG tanpa metadata |
+| `bcc.jpg` | ISIC_0035594 | Basal cell carcinoma | Diperkecil, disimpan ulang sebagai JPEG tanpa metadata |
+| `melanoma.jpg` | ISIC_0034998 | Melanoma | Diperkecil, disimpan ulang sebagai JPEG tanpa metadata |
+
+Untuk setiap kelas dipilih citra pertama pada `tools/gerbang/daftar_kalibrasi.csv`, bukan citra yang jawabannya benar.
 
 ## Gambar di luar cakupan
 

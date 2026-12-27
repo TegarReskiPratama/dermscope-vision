@@ -3,7 +3,7 @@ import streamlit as st
 
 from core import data, domain_check, eksternal, narasi
 from core.domain_check import info_gerbang
-from core.format import angka, persen, selang
+from core.format import angka, persen, selang, wilson
 from core.pengaturan import PILIHAN
 from core.referensi import SEMUA
 from ui import grafik as g
@@ -12,6 +12,7 @@ from ui.navigasi import tautan
 
 u = info_gerbang()["uji"]
 hasil = data.isi_json(eksternal.RINGKASAN) if data.ada(eksternal.RINGKASAN) else None
+luar = narasi.luar()
 if hasil:
     tema.kepala("uji-eksternal", f"Kedua model diuji pada {angka(hasil['n'])} citra dari {hasil['nama']}, sumber yang tidak dipakai saat pelatihan.", [(hasil["n"], 0, "", "citra eksternal"), (hasil["kelompok"], 0, "", "kelompok pasien atau lesi")])
     tema.subjudul("Hasil pada data eksternal", f"Sumber: {hasil['nama']}. Lisensi: {hasil['lisensi']}. Kelas yang diuji: {', '.join(hasil['kelas'])}.")
@@ -23,6 +24,21 @@ if hasil:
                {k: tema.pct() for k in ("Akurasi", "Balanced accuracy", "Macro-F1", "Lolos penyaring", "Akurasi pada yang lolos")})
     tema.tiga(f"Akurasi {narasi.A} pada data eksternal {persen(x['accuracy'], 1)}, sedangkan pada data uji internal {persen(data.model(narasi.A).accuracy, 1)}." if len(b) == 2 else "Hasil tersedia untuk satu model.",
               "Selisih dari data uji internal menunjukkan seberapa jauh model bertahan pada sumber foto baru.", hasil.get("catatan") or "Hasil hanya mewakili satu dataset dan kelas yang tersedia di dalamnya.")
+elif luar:
+    dalam, S = {"CN": data.model(narasi.A), "RN": data.model(narasi.B)}, {"isic": "Dermoskopi lain (ISIC 2018)", "scin": "Foto ponsel (SCIN)"}
+    por = lambda s, x, k="benar", n="n": luar[s][x][k] / luar[s][x][n]
+    tema.kepala("uji-eksternal", f"Uji eksternal yang lengkap belum dilakukan. Pemeriksaan awal pada {angka(sum(v['CN']['n'] for v in luar.values()))} foto dari sumber lain menunjukkan ketepatan yang turun jauh, terutama pada foto ponsel.",
+                [(dalam["CN"].accuracy * 100, 1, "%", "ConvNeXt-Tiny pada data uji"), (por("isic", "CN") * 100, 1, "%", "pada dermoskopi lain"), (por("scin", "CN") * 100, 1, "%", "pada foto ponsel")])
+    tema.subjudul("Ketepatan turun di luar dataset", "Kedua model dipakai apa adanya pada foto berlabel dari dua sumber terbuka. Ini pemeriksaan tambahan di aplikasi, bukan bagian dari percobaan di notebook.")
+    g.tampil(g.berpasangan([dict(nama="Data uji penelitian", CN=dalam["CN"].accuracy, RN=dalam["RN"].accuracy)] + [dict(nama=n, CN=por(s, "CN"), RN=por(s, "RN")) for s, n in S.items()], "Akurasi Top-1"), "luar_dataset")
+    tema.tabel(pd.DataFrame([{"Sumber": n, "Kode": PILIHAN[x], "Foto": luar[s][x]["n"], "Benar": luar[s][x]["benar"], "Akurasi": por(s, x), "IK 95%": selang(*(v * 100 for v in wilson(luar[s][x]["benar"], luar[s][x]["n"])), 1) + " %",
+                              "Top-3": por(s, x, "benar_tiga"), "Eczema dan Atopic digabung": por(s, x, "benar_rumpun")} for s, n in S.items() for x in ("CN", "RN")]), "luar_dataset", {k: tema.pct(1) for k in ("Akurasi", "Top-3", "Eczema dan Atopic digabung")})
+    p, q = luar["scin"]["CN"], luar["scin"]["RN"]
+    tema.tiga(f"Akurasi ConvNeXt-Tiny turun dari {persen(dalam['CN'].accuracy, 1)} pada data uji menjadi {persen(por('isic', 'CN'), 1)} pada dermoskopi lain dan {persen(por('scin', 'CN'), 1)} pada foto ponsel. ResNet50 mengikuti pola yang sama.",
+              f"Model mengenali foto yang mirip dengan data latihnya, dan gaya foto ponsel berbeda. Skor tinggi juga tidak menolong. Dari {angka(p['n_yakin'])} foto ponsel dengan skor ConvNeXt-Tiny paling sedikit 90%, hanya {angka(p['benar_yakin'])} yang benar.",
+              f"Label dari sumber lain dipetakan ke 10 kelas. SCIN memakai satu label eksim, yaitu {angka(p['n_eksim'])} dari {angka(p['n'])} foto, tanpa memisahkan Atopic Dermatitis. Bila keduanya digabung, ConvNeXt-Tiny benar pada {persen(p['benar_rumpun'] / p['n'], 1)} dan ResNet50 pada {persen(q['benar_rumpun'] / q['n'], 1)}.")
+    st.space("small")
+    tema.subjudul("Mengapa uji yang lengkap tetap perlu?", "Pemeriksaan ini kecil dan hanya mencakup sembilan dari 10 kelas. Uji yang lengkap memerlukan dataset yang memang dirancang untuk itu, dengan label dokter untuk setiap kelas dan interval per pasien.")
 else:
     tema.kepala("uji-eksternal", "Belum dilakukan. Semua kinerja di aplikasi ini berasal dari satu dataset, sehingga kemampuannya pada foto dari sumber lain belum diketahui.", [("Belum dilakukan", 0, "", "status uji eksternal")])
     tema.warta("<b>Belum ada angka kinerja eksternal.</b> Foto yang diunggah pengunjung tidak pernah dihitung sebagai data uji, karena label sebenarnya tidak diketahui.")
@@ -51,7 +67,7 @@ c1.markdown(f"**[PAD-UFES-20]({SEMUA['pad'].tautan})** memuat 2.298 foto lesi da
 c2.markdown(f"**[Fitzpatrick 17k]({SEMUA['fitz'].tautan})** memuat 16.577 foto klinis dari 114 kondisi kulit, lengkap dengan perkiraan tipe kulit. Cocok untuk memeriksa kelas ruam dan keadilan antar tipe kulit.")
 
 st.space("small")
-tema.subjudul("Yang sudah diuji di luar dataset penelitian", "Penyaring foto diuji pada data terbuka. Pengujian ini hanya menilai apakah foto kulit diterima dan foto lain ditolak. Ini bukan akurasi klasifikasi penyakit.")
+tema.subjudul("Penyaring foto pada data terbuka", "Penyaring diuji terpisah dari model. Pengujian ini hanya menilai apakah foto kulit diterima dan foto lain ditolak. Ini bukan akurasi klasifikasi penyakit.")
 WARNA = {"in": "#0B8FA3", "out": "#6B7A92"}
 c1, c2 = tema.kolom([1.5, 1], gap="large", vertical_alignment="center")
 with c1:

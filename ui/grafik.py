@@ -126,14 +126,17 @@ def berpasangan(baris: list[dict], judul_x: str, fmt="persen", tinggi: int | Non
     fig = go.Figure()
     for r in b:
         fig.add_trace(go.Scatter(x=[r["CN"], r["RN"]], y=[r["nama"]] * 2, mode="lines", line=dict(color="#B9C9E6", width=4), showlegend=False, hoverinfo="skip"))
+    v = [r[k] for r in b for k in ("CN", "RN")]
+    # Bila kedua nilai berimpit, belah ketupat ResNet50 diperbesar supaya sudutnya tetap tampak di belakang lingkaran ConvNeXt-Tiny.
+    timpa = [abs(r["CN"] - r["RN"]) < .008 * ((max(v) - min(v)) or .1) for r in b]
     for a in ("RN", "CN"):
         lain = "CN" if a == "RN" else "RN"
-        kanan = [r[a] >= r[lain] for r in b]
-        fig.add_trace(go.Scatter(x=[r[a] for r in b], y=[r["nama"] for r in b], mode="markers+text", name=ARSITEKTUR[a], marker=_titik(WARNA_ARCH[a], "circle" if a == "CN" else "diamond", 14),
-                                 text=[f(r[a]) for r in b], textposition=["middle right" if k else "middle left" for k in kanan], textfont=dict(size=13.5, color=TINTA), cliponaxis=False,
-                                 hovertemplate="<b>%{y}</b><br>" + ARSITEKTUR[a] + " %{text}<extra></extra>"))
+        kanan = [r[a] > r[lain] or (r[a] == r[lain] and a == "CN") for r in b]
+        titik = _titik(WARNA_ARCH[a], "circle" if a == "CN" else "diamond", [24 if t and a == "RN" else 14 for t in timpa]) | dict(opacity=1)
+        fig.add_trace(go.Scatter(x=[r[a] for r in b], y=[r["nama"] for r in b], mode="markers+text", name=ARSITEKTUR[a], marker=titik,
+                                 text=["\u00a0" * (2 if t and k else 0) + f(r[a]) for r, k, t in zip(b, kanan, timpa)], textposition=["middle right" if k else "middle left" for k in kanan], textfont=dict(size=13.5, color=TINTA),
+                                 cliponaxis=False, hovertemplate="<b>%{y}</b><br>" + ARSITEKTUR[a] + " %{text}<extra></extra>"))
     _dasar(fig, tinggi or 96 + 46 * len(b), True)
-    v = [r[k] for r in b for k in ("CN", "RN")]
     lebar = (max(v) - min(v) or .1) * (.55 if sempit() else .22)
     fig.update_xaxes(range=rentang if rentang and not sempit() else [min(v) - lebar, max(v) + lebar], tickformat=".0%" if fmt == "persen" else ".2f", title_text=judul_x, tickvals=_tik(min(v), max(v)) if sempit() else None)
     fig.update_yaxes(showgrid=True, range=[-.6, len(b) - .4])

@@ -12,7 +12,7 @@ import time
 import pytest
 import requests
 
-from core.pengaturan import AKAR, DATA
+from core.pengaturan import AKAR, ARSITEKTUR, DATA, PILIHAN
 
 
 def _baca(jalur: str) -> str:
@@ -104,6 +104,18 @@ def test_asal_bobot_bawaan_hanya_menyebut_release():
     c = json.loads(_baca("models/sumber.json"))
     assert set(c) == {"repo", "tag", "CN", "RN", "arsip"} and re.fullmatch(r"[\w.-]+/[\w.-]+", c["repo"])
     assert all(re.fullmatch(r"[\w.-]+", c[k]) for k in ("tag", "CN", "RN", "arsip"))
+
+
+def test_config_dan_ambang_menunjuk_bobot_yang_sama():
+    """Sidik di config.json, berkas.json, dan ambang penolakan harus sama. Bila tidak, bobot yang diunduh tidak dapat dipakai."""
+    from core.bobot import BATAS_UNDUH
+    from core.domain_check import periksa_konfigurasi
+
+    kal = json.loads(_baca("models/domain/ood_config.json"))
+    for a in ARSITEKTUR:
+        c, b = (json.loads(_baca(f"models/{a}/{n}.json")) for n in ("config", "berkas"))
+        assert c["sha256"] == b["sha256"] and c["tag"] == b["tag"] == PILIHAN[a] and 0 < b["byte"] <= BATAS_UNDUH
+        assert periksa_konfigurasi(kal, a, c["sha256"])["laporan"]["luar"].keys() == {"isic", "scin"}
 
 
 def test_galat_teknis_tidak_ditampilkan_ke_pengunjung():

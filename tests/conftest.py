@@ -30,6 +30,17 @@ def ambang(sha: dict[str, str], nilai: float = 1e6, n: int = 500) -> dict:
     return dict(versi=VERSI_ENERGI, kelas=KELAS, model={a: dict(sha256=s, skor="energy", T=1.0, ambang=nilai, arah=ARAH, n_in=n) for a, s in sha.items()})
 
 
+def dengan_luar(cfg: dict) -> dict:
+    """Tambahkan laporan ketepatan luar dataset ke kalibrasi fixture. Angkanya karangan pengujian dan mudah dikenali."""
+    for a, (x, y) in {"CN": (30, 5), "RN": (30, 8)}.items():
+        baris = lambda nama, n, benar: dict(nama=nama, n=n, benar=benar, benar_tiga=benar + 1, benar_rumpun=benar, n_eksim=2, n_yakin=9, benar_yakin=3)
+        porsi = dict(n=10, diterima=9, proporsi=.9)
+        cfg["model"][a] |= dict(n_out=100, catatan="Fixture.", laporan=dict(
+            auroc=.9, gabungan={"in": porsi, "dekat": porsi, "out": porsi}, berlabel=dict(n=10, cakupan=.9, akurasi_semua=.5, akurasi_diterima=.5),
+            luar=dict(isic=baris("Dermoskopi", 40, x), scin=baris("Foto ponsel", 50, y))))
+    return cfg
+
+
 def tulis_json(p: Path, isi) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(isi, ensure_ascii=False), encoding="utf-8")
@@ -131,6 +142,14 @@ def teks(at) -> str:
 def sah(at):
     assert not at.exception, [e.value for e in at.exception]
     return at
+
+
+@pytest.fixture
+def luar_terukur(salinan_bobot) -> Path:
+    """Aplikasi yang kalibrasinya memuat ketepatan di luar dataset."""
+    p = salinan_bobot / "domain" / "ood_config.json"
+    tulis_json(p, dengan_luar(json.loads(p.read_text(encoding="utf-8"))))
+    return salinan_bobot
 
 
 @pytest.fixture

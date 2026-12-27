@@ -131,17 +131,25 @@ def kalibrasi_energi(arch: str, sha_bobot: str, berkas: Path | None = None) -> d
 
 
 def laporan_kalibrasi() -> dict[str, dict]:
-    """Kalibrasi yang sah untuk bobot terpasang dan memuat laporan pengukurannya."""
+    """Kalibrasi yang sah untuk bobot pada config.json dan memuat laporan pengukurannya."""
     from core import bobot
     from core.pengaturan import ARSITEKTUR
 
     hasil = {}
     for a in ARSITEKTUR:
-        s = bobot.status(a, tunggu=False)
-        k = kalibrasi_energi(a, s.sha256) if s.siap else None
+        s = bobot.sidik(a)
+        k = kalibrasi_energi(a, s) if s else None
         if k and "laporan" in k:
             hasil[a] = k
     return hasil
+
+
+def ketepatan_luar() -> dict[str, dict]:
+    """Jawaban benar kedua model pada foto berlabel dari luar dataset, menurut sumbernya. Kosong bila belum diukur untuk kedua bobot ini."""
+    from core.pengaturan import ARSITEKTUR
+
+    k = {a: v["laporan"].get("luar") or {} for a, v in laporan_kalibrasi().items()}
+    return {s: {a: k[a][s] for a in ARSITEKTUR} for s in ("isic", "scin") if all(s in k.get(a, {}) for a in ARSITEKTUR)}
 
 
 def terima_energi(logit, kal: dict) -> bool:

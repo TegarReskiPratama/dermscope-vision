@@ -242,6 +242,14 @@ def _config(arch: str) -> dict:
     return periksa_config(json.loads((folder(arch) / "config.json").read_text(encoding="utf-8")), arch, izinkan_uji())
 
 
+def sidik(arch: str) -> str | None:
+    """SHA-256 bobot menurut config.json yang sah, tanpa menunggu unduhan bobotnya."""
+    try:
+        return _config(arch)["sha256"]
+    except (OSError, ValueError):
+        return None
+
+
 def config_terpasang(arch: str) -> bool:
     return (folder(arch) / "config.json").is_file()
 

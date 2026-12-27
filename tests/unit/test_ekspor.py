@@ -83,3 +83,12 @@ def test_png_dan_csv_peta():
     m = np.linspace(-1, 1, 224 * 224).reshape(224, 224).astype("float32")
     d = np.loadtxt(io.BytesIO(ekspor.csv_peta(dict(map=m))), delimiter=",")
     assert im.size == (8, 8) and d.shape == (224, 224) and np.allclose(d, m, atol=1e-6)
+
+
+def test_pdf_menyebut_ketepatan_luar_bila_sudah_diukur(luar_terukur):
+    t = teks_pdf(ekspor.pdf(hasil(CN="diterima", RN="diterima")))
+    assert "Pada 50 foto ponsel dari luar dataset" in t and "belum diuji pada dataset eksternal" not in t
+
+
+def test_pdf_menyebut_belum_diuji_bila_belum_diukur(tanpa_bobot):
+    assert "belum diuji pada dataset eksternal" in teks_pdf(ekspor.pdf(hasil(CN="diterima", RN="diterima")))

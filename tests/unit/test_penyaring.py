@@ -7,7 +7,7 @@ import pytest
 from conftest import CONTOH, ambang, berkas, contoh, derau, tulis_json
 from PIL import Image, ImageDraw
 
-from core import domain_check
+from core import bobot, domain_check, narasi
 from core.domain_check import energi, kalibrasi_energi, msp, periksa_konfigurasi, terima_energi
 from core.pengaturan import KELAS
 from core.praproses import baca
@@ -94,4 +94,35 @@ def test_berkas_kalibrasi_hilang_atau_rusak_berarti_belum_valid(tmp_path):
 
 def test_daftar_contoh_memuat_lisensi_dan_asal():
     foto = DAFTAR if isinstance(DAFTAR, list) else DAFTAR["foto"]
-    assert len(foto) == 8 and all(f.get("lisensi") for f in foto)
+    assert len(foto) == 12 and all(f.get("lisensi") for f in foto)
+
+
+def test_ketepatan_luar_hanya_untuk_bobot_yang_sama(luar_terukur):
+    d = domain_check.ketepatan_luar()
+    assert d["scin"]["CN"]["benar"] == 5 and d["isic"]["RN"]["n"] == 40 and narasi.luar() == d
+    p = luar_terukur / "domain" / "ood_config.json"
+    c = json.loads(p.read_text(encoding="utf-8"))
+    c["model"]["RN"]["sha256"] = "0" * 64
+    tulis_json(p, c)
+    assert domain_check.ketepatan_luar() == {} and narasi.luar() is None
+
+
+def test_ketepatan_luar_kosong_sebelum_diukur(dengan_bobot):
+    assert domain_check.ketepatan_luar() == {} and narasi.luar() is None
+
+
+def test_kalimat_luar_mengikuti_hitungan(luar_terukur):
+    d = narasi.luar()
+    assert "50 foto ponsel" in narasi.kalimat_ponsel(d) and "10,0% untuk ConvNeXt-Tiny dan 16,0% untuk ResNet50" in narasi.kalimat_ponsel(d)
+    assert narasi.kalimat_dermoskopi(d) == "Pada 40 citra dermoskopi dari sumber lain, ketepatannya 75,0%."
+    d["isic"]["RN"]["benar"] = 20
+    assert narasi.kalimat_dermoskopi(d).endswith("ketepatannya 75,0% dan 50,0%.")
+
+
+def test_sidik_dibaca_tanpa_bobot_dan_tanpa_unduhan(salinan_bobot, monkeypatch):
+    sha = json.loads((salinan_bobot / "CN" / "config.json").read_text(encoding="utf-8"))["sha256"]
+    (salinan_bobot / "CN" / "model.pt").unlink()
+    monkeypatch.setattr(bobot, "_unduh", lambda *a: pytest.fail("Membaca sidik tidak boleh memulai unduhan."))
+    assert bobot.sidik("CN") == sha
+    (salinan_bobot / "CN" / "config.json").write_text("{rusak", encoding="utf-8")
+    assert bobot.sidik("CN") is None

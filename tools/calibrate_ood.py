@@ -42,6 +42,8 @@ DAFTAR = AKAR / "tools" / "gerbang" / "daftar_kalibrasi.csv"
 EKSTENSI = {".jpg", ".jpeg", ".png", ".webp"}
 TARGET = .95
 MIN_IN = 100
+LUAR = ("isic", "scin")  # sumber berlabel yang bukan bagian dari dataset penelitian
+RUMPUN_EKSIM = (KELAS.index("Eczema"), KELAS.index("Atopic Dermatitis"))
 NAMA_SUMBER = {
     "scin": "Foto kondisi kulit (SCIN)", "isic": "Dermoskopi (ISIC 2018 Task 3)", "body": "Bagian tubuh tanpa keluhan (Open Images)",
     "openimages": "Objek dan pemandangan (Open Images)", "buatan": "Dokumen, grafik, dan bidang polos buatan", "validasi": "Data validasi penelitian",
@@ -179,6 +181,21 @@ def porsi(ya: list[bool]) -> dict:
     return dict(n=len(ya), diterima=int(sum(ya)), proporsi=round(float(np.mean(ya)), 4) if ya else None)
 
 
+def ketepatan_luar(baris: list[dict], arch: str) -> dict[str, dict]:
+    """Jawaban benar pada semua foto berlabel dari luar dataset, sebelum penolakan. Pemilihan ambang tidak memengaruhi angka ini."""
+    hasil = {}
+    for s in LUAR:
+        xs = [x for x in baris if x["sumber"] == s and x["peran"] == "in" and x["kelas"] is not None]
+        if xs:
+            y = np.array([x["kelas"] for x in xs])
+            urut = np.argsort(-np.stack([x[arch] for x in xs]), axis=1, kind="stable")
+            yakin = np.stack([np.exp(x[arch] - np.logaddexp.reduce(x[arch])).max() for x in xs]) >= .9
+            eksim = lambda v: np.where(np.isin(v, RUMPUN_EKSIM), RUMPUN_EKSIM[0], v)
+            hasil[s] = dict(nama=NAMA_SUMBER[s], n=len(xs), benar=int((urut[:, 0] == y).sum()), benar_tiga=int((urut[:, :3] == y[:, None]).any(1).sum()),
+                            benar_rumpun=int((eksim(urut[:, 0]) == eksim(y)).sum()), n_eksim=int(np.isin(y, RUMPUN_EKSIM).sum()), n_yakin=int(yakin.sum()), benar_yakin=int(((urut[:, 0] == y) & yakin).sum()))
+    return hasil
+
+
 def kalibrasi(baris: list[dict], arch: str, target: float = TARGET) -> dict:
     """Pilih skor dan ambang pada bagian kalibrasi, lalu ukur pada bagian laporan."""
     from sklearn.metrics import roc_auc_score
@@ -210,7 +227,7 @@ def kalibrasi(baris: list[dict], arch: str, target: float = TARGET) -> dict:
         laporan=dict(
             auroc=round(auroc(f, lap["in"], lap["out"]), 4), skor_saja={p: porsi([lolos_skor(x) for x in v]) for p, v in lap.items()}, gabungan={p: porsi([lolos(x) for x in v]) for p, v in lap.items()},
             per_sumber={s: dict(nama=NAMA_SUMBER[s], peran=p, **porsi([lolos(x) for x in v if x["sumber"] == s])) for p, v in lap.items() for s in dict.fromkeys(x["sumber"] for x in v) if p != "dekat"},
-            berlabel=dict(n=len(berlabel), cakupan=round(len(diterima) / len(berlabel), 4) if berlabel else None, akurasi_semua=benar(berlabel), akurasi_diterima=benar(diterima))))
+            berlabel=dict(n=len(berlabel), cakupan=round(len(diterima) / len(berlabel), 4) if berlabel else None, akurasi_semua=benar(berlabel), akurasi_diterima=benar(diterima)), luar=ketepatan_luar(baris, arch)))
 
 
 def simpan(hasil: dict[str, dict], sumber: list[str], catatan: str) -> Path:
@@ -239,6 +256,8 @@ def cetak(arch: str, h: dict) -> None:
         print(f"  Penyakit kulit di luar 10 kelas, lolos  {persen(g['dekat']['proporsi'])} dari {g['dekat']['n']}")
     if n["n"]:
         print(f"  Akurasi pada foto berlabel              {persen(n['akurasi_semua'])}, dan {persen(n['akurasi_diterima'])} pada yang diterima (cakupan {persen(n['cakupan'])})")
+    for v in lap["luar"].values():
+        print(f"  Urutan pertama benar, {v['nama']:<33} {v['benar']} dari {v['n']}")
 
 
 def main(argv: list[str] | None = None) -> int:

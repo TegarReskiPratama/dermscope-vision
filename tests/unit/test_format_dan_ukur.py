@@ -7,7 +7,7 @@ import pytest
 from conftest import derau
 
 from core import jurnal, ukur
-from core.format import angka, detik, gabung, persen, pp, selang, ukuran
+from core.format import angka, detik, gabung, persen, pp, selang, ukuran, wilson
 
 
 @pytest.mark.parametrize("nilai, desimal, tanda, teks", [
@@ -15,6 +15,21 @@ from core.format import angka, detik, gabung, persen, pp, selang, ukuran
     (1234567.891, 2, False, "1.234.567,89"), (None, 2, False, "NA"), (float("nan"), 0, True, "NA")])
 def test_angka(nilai, desimal, tanda, teks):
     assert angka(nilai, desimal, tanda) == teks
+
+
+def test_interval_wilson():
+    a, b = wilson(12, 156)
+    assert (round(a, 3), round(b, 3)) == (.045, .130)
+    assert wilson(0, 20)[0] == 0 and wilson(20, 20)[1] == 1 and wilson(0, 20)[1] > .1
+
+
+def test_titik_yang_berimpit_tetap_terlihat():
+    from ui import grafik
+
+    f = grafik.berpasangan([dict(nama="sama", CN=.61, RN=.61), dict(nama="beda", CN=.077, RN=.128)], "Akurasi")
+    t = {x.name: x for x in f.data if x.name}
+    assert list(t["ResNet50"].y) == ["beda", "sama"] and list(t["ResNet50"].marker.size) == [14, 24] and list(t["ConvNeXt-Tiny"].marker.size) == [14, 14]
+    assert t["ResNet50"].textposition[1] != t["ConvNeXt-Tiny"].textposition[1] and t["ResNet50"].marker.opacity == 1
 
 
 def test_format_lain():

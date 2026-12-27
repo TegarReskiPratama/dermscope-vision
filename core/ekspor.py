@@ -11,6 +11,7 @@ from io import BytesIO, StringIO
 import numpy as np
 from PIL import Image
 
+from core import narasi
 from core.analisis import LABEL_STATUS, Hasil
 from core.format import angka, detik, persen
 from core.pengaturan import AKAR, JUDUL, KELAS, NAMA, PERINGATAN, PILIHAN
@@ -110,7 +111,7 @@ def pdf(h: Hasil, peta: list[tuple[str, dict, np.ndarray]] | None = None, sertak
                                ("BOTTOMPADDING", (0, 0), (-1, -1), 5)] + ([("FONTNAME", (0, 0), (-1, 0), tebal), ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#EEF3FC"))] if kepala else [])))
         return t
 
-    ok = h.status == "diterima"
+    ok, luar = h.status == "diterima", narasi.luar()
     e = [Paragraph(NAMA, S("nama", f=tebal, c=biru, fontSize=10, leading=14)), Paragraph("Laporan analisis satu foto", judul), Spacer(1, 3 * mm),
          Paragraph(f"<b>{PERINGATAN}</b>", isi), Spacer(1, 3 * mm)]
     if h.uji:
@@ -140,7 +141,7 @@ def pdf(h: Hasil, peta: list[tuple[str, dict, np.ndarray]] | None = None, sertak
         e.append(KeepTogether([Paragraph(f"Peta penjelasan {info['method']} · {tag}", sub), gambar(im, 62 * mm),
                                Paragraph(f"Target {KELAS[info['target']]}, skor {persen(info['probability'], 2)}, waktu {detik(info['seconds'])}, seed {info['seed']}. {rinci}", kecil)]))
     e += [Paragraph("Batas model", sub), Paragraph(
-        "Model dilatih pada satu dataset publik dengan satu seed dan belum diuji pada dataset eksternal. Perbedaan kamera, pencahayaan, warna kulit, dan "
+        "Model dilatih pada satu dataset publik dengan satu seed. " + (narasi.kalimat_ponsel(luar) if luar else "Model belum diuji pada dataset eksternal.") + " Perbedaan kamera, pencahayaan, warna kulit, dan "
         "watermark dapat memengaruhi hasil. Area terang pada peta bukan batas lesi dan tidak membuktikan sebab medis.", isi),
         Spacer(1, 3 * mm), Paragraph(f"Penelitian: {JUDUL}. Checkpoint pilihan {PILIHAN['CN']} dan {PILIHAN['RN']}.", kecil)]
 

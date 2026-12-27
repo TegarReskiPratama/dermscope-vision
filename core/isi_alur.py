@@ -96,5 +96,5 @@ def tahap() -> list[dict]:
              prosedur="Foto diperiksa berkasnya, mutunya, dan cakupannya sebelum model dijalankan.",
              keluaran="Skor 10 kelas, peta penjelasan, dan laporan. Gambar di luar cakupan dijawab dengan pesan penolakan.",
              mutu="Checksum bobot dicocokkan setiap kali model dimuat.",
-             lanjut="Tahap berikutnya adalah uji eksternal, yang belum dilakukan."),
+             lanjut="Tahap berikutnya adalah uji eksternal yang lengkap."),
     ]

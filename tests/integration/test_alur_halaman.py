@@ -54,6 +54,38 @@ def test_perubahan_pilihan_menahan_hasil_lama(buka, dengan_bobot):
     assert list(at.session_state["riwayat"][-1].model) == ["RN"]
 
 
+LUAR = "nama ini sering keliru"
+
+
+def test_ketepatan_luar_tampil_di_dekat_nama_kelas(buka, luar_terukur):
+    at = satu(buka)
+    sah(at.button(key="mulai_satu_foto").click().run())
+    t = teks(at)
+    assert LUAR in t and "10,0% untuk ConvNeXt-Tiny dan 16,0% untuk ResNet50" in t
+    at = satu(buka, "kucing.jpg")
+    sah(at.button(key="mulai_satu_foto").click().run())
+    assert PESAN_TOLAK in teks(at) and LUAR not in teks(at)
+
+
+def test_ketepatan_luar_tampil_pada_banyak_foto(buka, luar_terukur):
+    for nama, tampil in ((("psoriasis.jpg", "tinea.jpg"), True), (("kucing.jpg", "grafik.png"), False)):
+        at = unggah(sah(buka("banyak-foto")), "banyak", "unggah_banyak_0", [(n, contoh(n), "image/jpeg") for n in nama])
+        sah(at.button(key="mulai_banyak").click().run())
+        assert (LUAR in teks(at)) == tampil
+
+
+def test_ketepatan_luar_tidak_dikarang_sebelum_diukur(buka, dengan_bobot):
+    at = satu(buka)
+    sah(at.button(key="mulai_satu_foto").click().run())
+    assert LUAR not in teks(at) and "belum dilakukan" in teks(sah(buka("uji-eksternal"))).lower()
+
+
+@pytest.mark.parametrize("slug, kalimat", [("uji-eksternal", "Pemeriksaan awal pada 90 foto dari sumber lain"), ("keterbatasan", "Sering keliru pada foto ponsel"), ("temuan", "Pada 50 foto ponsel dari luar dataset")])
+def test_halaman_riset_memuat_ketepatan_luar(buka, luar_terukur, slug, kalimat):
+    t = teks(sah(buka(slug)))
+    assert kalimat in t and "belum diuji pada data eksternal" not in t
+
+
 @pytest.mark.parametrize("nama", ["kucing.jpg", "grafik.png"])
 def test_gambar_luar_cakupan_hanya_menampilkan_penolakan(buka, dengan_bobot, nama):
     at = satu(buka, nama)

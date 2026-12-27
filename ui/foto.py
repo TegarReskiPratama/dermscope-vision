@@ -10,7 +10,7 @@ from html import escape
 
 import streamlit as st
 
-from core import bobot, data, domain_check, ekspor, sesi
+from core import bobot, data, domain_check, ekspor, narasi, sesi
 from core.analisis import LABEL_STATUS, Hasil, HasilModel, analisis_citra
 from core.format import angka, detik, gabung, persen, ukuran
 from core.pengaturan import AKAR, ARSITEKTUR, BATAS_FOTO, KELAS, MIB, PILIHAN
@@ -104,7 +104,7 @@ def daftar_contoh() -> list[dict]:
 def pilih_contoh() -> dict | None:
     """Kisi foto contoh berlisensi terbuka. Foto ini bukan bagian dari dataset penelitian."""
     isi = daftar_contoh()
-    st.caption("Foto contoh berlisensi terbuka dan bukan bagian dari dataset penelitian. Dua di antaranya sengaja bukan foto kulit.")
+    st.caption("Foto contoh berlisensi terbuka dari sumber lain, bukan dari dataset penelitian. Dua yang terakhir sengaja bukan foto kulit.")
     for awal in range(0, len(isi), 4):
         for kol, c in zip(st.columns(4, gap="small"), isi[awal:awal + 4]):
             with kol:
@@ -252,6 +252,13 @@ def panel_tolak(h: Hasil) -> None:
     st.html(f'<div class="ds-tolak" role="status"><h2>{escape(h.pesan)}</h2><p>{escape(h.alasan)}</p>{f"<p>{escape(saran)}</p>" if saran else ""}</div>')
 
 
+def batas_luar() -> None:
+    """Ketepatan terukur di luar dataset, ditaruh di dekat nama kelas karena skor tinggi mudah disangka pasti benar."""
+    d = narasi.luar()
+    if d:
+        tema.warta(f"<b>Di luar dataset penelitian, nama ini sering keliru.</b> {narasi.kalimat_ponsel(d)} {narasi.kalimat_dermoskopi(d)}")
+
+
 def mutu(h: Hasil) -> None:
     if h.mutu is None:
         return
@@ -275,6 +282,7 @@ def hasil(h: Hasil, slug: str, ringkas: bool = False) -> None:
         for kol, m in zip(st.columns(len(h.model), gap="medium"), h.model.values()):
             with kol:
                 kartu_model(m)
+        batas_luar()
         with st.expander("Skor semua kelas", expanded=not ringkas):
             g.tampil(g.skor_model(h.model), f"skor_{slug}_{h.id}")
             st.caption("Skor softmax membagi angka 100% ke 10 kelas yang dikenal model. Skor tinggi bukan peluang seseorang menderita penyakit itu, dan skor dua model tidak dapat dipakai untuk memilih pemenang.")

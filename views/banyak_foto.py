@@ -89,6 +89,8 @@ if hasil:
                     st.caption(h.catatan)
                 if st.button("Lihat rincian", key=f"rinci_{h.id}", width="stretch"):
                     rincian(h.id)
+    if n["Diterima"]:
+        foto.batas_luar()
     st.caption("CSV berisi status, tiga kelas teratas, dan waktu hitung. Nama berkas asli, foto, dan skor dari gambar yang ditolak tidak ikut.")
     with st.container(horizontal=True):
         tautan("penjelasan-prediksi", "Jelaskan salah satu hasil")

@@ -6,14 +6,14 @@ from core.format import angka, persen
 from ui import tema
 from ui.navigasi import tautan
 
-r, x = data.ringkasan(), data.xai()
+r, x, luar = data.ringkasan(), data.xai(), narasi.luar()
 w, k, body = r["watermark"], data.kelas(), info_gerbang()["uji"]["per_sumber"]["body"]
 tema.kepala("keterbatasan", "Bagian ini menjelaskan apa yang belum diketahui, supaya hasil penelitian tidak dibaca lebih jauh daripada buktinya.")
 tema.peringatan()
 st.space("small")
 KELOMPOK = {
     "Data": [
-        ("Satu sumber dataset", f"Data latih, validasi, dan uji berasal dari kumpulan Kaggle yang sama. Kinerja pada kamera, klinik, atau populasi lain belum diukur."),
+        ("Satu sumber dataset", "Data latih, validasi, dan uji berasal dari kumpulan Kaggle yang sama. " + ("Kinerja pada klinik dan populasi lain baru diperiksa dalam jumlah kecil." if luar else "Kinerja pada kamera, klinik, atau populasi lain belum diukur.")),
         ("Label dari nama folder", f"Label tidak diperiksa ulang oleh dokter. {angka(r['konflik_label'])} citra dengan label bertentangan sudah dikeluarkan, tetapi label keliru tanpa pembanding tidak terdeteksi."),
         ("Tidak ada ID pasien", "Foto berbeda dari pasien yang sama masih mungkin berada di data latih dan data uji. Pengelompokan hanya memakai kemiripan tampilan."),
         ("Kelas tidak seimbang", f"Data latih berkisar dari {angka(k.train.min())} sampai {angka(k.train.max())} citra per kelas. Bobot loss membantu, tetapi kelas kecil tetap lebih sulit."),
@@ -37,6 +37,7 @@ KELOMPOK = {
         ("Atribusi watermark hanya 9 citra", "Hasilnya cukup untuk memberi peringatan, tetapi terlalu sedikit untuk membandingkan metode."),
     ],
     "Aplikasi": [
+        *([("Sering keliru pada foto ponsel", f"{narasi.kalimat_ponsel(luar)} {narasi.kalimat_dermoskopi(luar)} Skor yang tinggi tidak menjamin jawabannya benar.")] if luar else []),
         ("Tidak mengenal kulit sehat", "Kelas kulit sehat tidak ada. Foto kulit tanpa keluhan tetap dapat menghasilkan nama penyakit."),
         ("Penyakit di luar 10 kelas", "Penyakit kulit lain dapat dipaksa masuk ke salah satu dari 10 kelas bila lolos penyaring."),
         ("Penyaring tidak sempurna", f"Pada pengujian, {angka(body['diterima'])} dari {angka(body['n'])} foto bagian tubuh tanpa keluhan masih diterima ({persen(body['proporsi_diterima'], 1)}). Penolakan 100% tidak dijamin."),

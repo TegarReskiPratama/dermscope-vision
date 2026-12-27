@@ -1,0 +1,269 @@
+{
+ "versi": "ood-energy-1",
+ "kelas": [
+  "Atopic Dermatitis",
+  "Basal Cell Carcinoma",
+  "Benign Keratosis-like Lesions",
+  "Eczema",
+  "Melanocytic Nevi",
+  "Melanoma",
+  "Psoriasis dan penyakit terkait",
+  "Seborrheic Keratoses dan tumor jinak lain",
+  "Tinea dan infeksi jamur lain",
+  "Warts dan infeksi virus lain"
+ ],
+ "model": {
+  "CN": {
+   "sha256": "7c217bfa6fb127da2e35db4d39acee77b1ffe4cf18827f021958742847c1d1c6",
+   "skor": "energy",
+   "T": 1.0,
+   "ambang": -3.511661,
+   "arah": "terima_bila_skor_kurang_dari_atau_sama_dengan_ambang",
+   "target_terima": 0.95,
+   "n_in": 158,
+   "n_out": 160,
+   "auroc_kalibrasi": {
+    "energy": 0.8395,
+    "msp": 0.7678
+   },
+   "laporan": {
+    "auroc": 0.8002,
+    "skor_saja": {
+     "in": {
+      "n": 144,
+      "diterima": 137,
+      "proporsi": 0.9514
+     },
+     "dekat": {
+      "n": 74,
+      "diterima": 69,
+      "proporsi": 0.9324
+     },
+     "out": {
+      "n": 160,
+      "diterima": 126,
+      "proporsi": 0.7875
+     }
+    },
+    "gabungan": {
+     "in": {
+      "n": 144,
+      "diterima": 136,
+      "proporsi": 0.9444
+     },
+     "dekat": {
+      "n": 74,
+      "diterima": 69,
+      "proporsi": 0.9324
+     },
+     "out": {
+      "n": 160,
+      "diterima": 7,
+      "proporsi": 0.0437
+     }
+    },
+    "per_sumber": {
+     "scin": {
+      "nama": "Foto kondisi kulit (SCIN)",
+      "peran": "in",
+      "n": 79,
+      "diterima": 71,
+      "proporsi": 0.8987
+     },
+     "isic": {
+      "nama": "Dermoskopi (ISIC 2018 Task 3)",
+      "peran": "in",
+      "n": 65,
+      "diterima": 65,
+      "proporsi": 1.0
+     },
+     "body": {
+      "nama": "Bagian tubuh tanpa keluhan (Open Images)",
+      "peran": "out",
+      "n": 58,
+      "diterima": 6,
+      "proporsi": 0.1034
+     },
+     "openimages": {
+      "nama": "Objek dan pemandangan (Open Images)",
+      "peran": "out",
+      "n": 76,
+      "diterima": 1,
+      "proporsi": 0.0132
+     },
+     "buatan": {
+      "nama": "Dokumen, grafik, dan bidang polos buatan",
+      "peran": "out",
+      "n": 26,
+      "diterima": 0,
+      "proporsi": 0.0
+     }
+    },
+    "berlabel": {
+     "n": 144,
+     "cakupan": 0.9444,
+     "akurasi_semua": 0.2708,
+     "akurasi_diterima": 0.2868
+    },
+    "luar": {
+     "isic": {
+      "nama": "Dermoskopi (ISIC 2018 Task 3)",
+      "n": 146,
+      "benar": 89,
+      "benar_tiga": 120,
+      "benar_rumpun": 89,
+      "n_eksim": 0,
+      "n_yakin": 90,
+      "benar_yakin": 70
+     },
+     "scin": {
+      "nama": "Foto kondisi kulit (SCIN)",
+      "n": 156,
+      "benar": 12,
+      "benar_tiga": 54,
+      "benar_rumpun": 44,
+      "n_eksim": 98,
+      "n_yakin": 45,
+      "benar_yakin": 4
+     }
+    }
+   },
+   "tag": "CN-O2",
+   "tanggal": "2026-12-27",
+   "sumber": [
+    "Foto kondisi kulit (SCIN)",
+    "Dermoskopi (ISIC 2018 Task 3)",
+    "Bagian tubuh tanpa keluhan (Open Images)",
+    "Objek dan pemandangan (Open Images)",
+    "Dokumen, grafik, dan bidang polos buatan"
+   ],
+   "catatan": "Foto kulit dari sumber terbuka, bukan dari dataset penelitian. Labelnya dipetakan ke 10 kelas."
+  },
+  "RN": {
+   "sha256": "475a98cf3df370e7307216b70225991dc8ebc814ac1b7fd08b39d1b3e15c8546",
+   "skor": "msp",
+   "T": 1.0,
+   "ambang": -0.498596,
+   "arah": "terima_bila_skor_kurang_dari_atau_sama_dengan_ambang",
+   "target_terima": 0.95,
+   "n_in": 158,
+   "n_out": 160,
+   "auroc_kalibrasi": {
+    "energy": 0.6135,
+    "msp": 0.6609
+   },
+   "laporan": {
+    "auroc": 0.5869,
+    "skor_saja": {
+     "in": {
+      "n": 144,
+      "diterima": 132,
+      "proporsi": 0.9167
+     },
+     "dekat": {
+      "n": 74,
+      "diterima": 66,
+      "proporsi": 0.8919
+     },
+     "out": {
+      "n": 160,
+      "diterima": 131,
+      "proporsi": 0.8187
+     }
+    },
+    "gabungan": {
+     "in": {
+      "n": 144,
+      "diterima": 130,
+      "proporsi": 0.9028
+     },
+     "dekat": {
+      "n": 74,
+      "diterima": 66,
+      "proporsi": 0.8919
+     },
+     "out": {
+      "n": 160,
+      "diterima": 7,
+      "proporsi": 0.0437
+     }
+    },
+    "per_sumber": {
+     "scin": {
+      "nama": "Foto kondisi kulit (SCIN)",
+      "peran": "in",
+      "n": 79,
+      "diterima": 66,
+      "proporsi": 0.8354
+     },
+     "isic": {
+      "nama": "Dermoskopi (ISIC 2018 Task 3)",
+      "peran": "in",
+      "n": 65,
+      "diterima": 64,
+      "proporsi": 0.9846
+     },
+     "body": {
+      "nama": "Bagian tubuh tanpa keluhan (Open Images)",
+      "peran": "out",
+      "n": 58,
+      "diterima": 6,
+      "proporsi": 0.1034
+     },
+     "openimages": {
+      "nama": "Objek dan pemandangan (Open Images)",
+      "peran": "out",
+      "n": 76,
+      "diterima": 1,
+      "proporsi": 0.0132
+     },
+     "buatan": {
+      "nama": "Dokumen, grafik, dan bidang polos buatan",
+      "peran": "out",
+      "n": 26,
+      "diterima": 0,
+      "proporsi": 0.0
+     }
+    },
+    "berlabel": {
+     "n": 144,
+     "cakupan": 0.9028,
+     "akurasi_semua": 0.3264,
+     "akurasi_diterima": 0.3538
+    },
+    "luar": {
+     "isic": {
+      "nama": "Dermoskopi (ISIC 2018 Task 3)",
+      "n": 146,
+      "benar": 89,
+      "benar_tiga": 117,
+      "benar_rumpun": 89,
+      "n_eksim": 0,
+      "n_yakin": 92,
+      "benar_yakin": 70
+     },
+     "scin": {
+      "nama": "Foto kondisi kulit (SCIN)",
+      "n": 156,
+      "benar": 20,
+      "benar_tiga": 65,
+      "benar_rumpun": 42,
+      "n_eksim": 98,
+      "n_yakin": 49,
+      "benar_yakin": 10
+     }
+    }
+   },
+   "tag": "RN-O2",
+   "tanggal": "2026-12-27",
+   "sumber": [
+    "Foto kondisi kulit (SCIN)",
+    "Dermoskopi (ISIC 2018 Task 3)",
+    "Bagian tubuh tanpa keluhan (Open Images)",
+    "Objek dan pemandangan (Open Images)",
+    "Dokumen, grafik, dan bidang polos buatan"
+   ],
+   "catatan": "Foto kulit dari sumber terbuka, bukan dari dataset penelitian. Labelnya dipetakan ke 10 kelas."
+  }
+ }
+}

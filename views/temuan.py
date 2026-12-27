@@ -49,7 +49,8 @@ for i, (tanya, jawab, isi, kuat, slug, teks) in enumerate(temuan, 1):
 
 tema.subjudul("Kesimpulan")
 st.html(f'<div class="ds-kunci"><p>Pada dataset dan protokol ini, <b>ConvNeXt-Tiny dengan partial fine-tuning tanpa guard (CN-O2)</b> adalah model terbaik, dengan akurasi {persen(u["a"].accuracy)} dan macro-F1 {angka(u["a"].macro_f1, 4)}. '
-        "Untuk menjelaskan keputusannya, <b>LIME</b> paling setia terhadap model. Kedua model masih peka terhadap watermark, sehingga hasilnya perlu dibaca sebagai demonstrasi akademik sebelum diuji pada data eksternal.</p></div>")
+        "Untuk menjelaskan keputusannya, <b>LIME</b> paling setia terhadap model. Kedua model masih peka terhadap watermark, sehingga hasilnya perlu dibaca sebagai demonstrasi akademik. "
+        + (narasi.kalimat_ponsel(luar) if (luar := narasi.luar()) else "Keduanya belum diuji pada data eksternal.") + "</p></div>")
 with st.container(horizontal=True):
     tautan("keterbatasan", "Baca keterbatasan")
     tautan("presentasi", "Buka mode presentasi")

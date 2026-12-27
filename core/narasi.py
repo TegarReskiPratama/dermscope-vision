@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from core import data
+from core import data, domain_check
 from core.format import angka, gabung, persen, pp, selang
 from core.pengaturan import ARSITEKTUR, PILIHAN
 
@@ -53,3 +53,21 @@ def dampak_tahap(arch: str) -> dict:
 def daftar_salah(tag: str, n: int = 3) -> str:
     d = data.salah_terbanyak(tag, n)
     return gabung(f"{r.aktual} → {r.prediksi} ({r.jumlah} kasus)" for r in d.itertuples())
+
+
+def luar() -> dict[str, dict] | None:
+    """Ketepatan kedua model pada dermoskopi dan foto ponsel dari luar dataset, atau None bila salah satunya belum diukur."""
+    d = domain_check.ketepatan_luar()
+    return d if set(d) == {"isic", "scin"} else None
+
+
+def kalimat_ponsel(d: dict[str, dict]) -> str:
+    a, b = d["scin"]["CN"], d["scin"]["RN"]
+    return (f"Pada {angka(a['n'])} foto ponsel dari luar dataset, kelas di urutan pertama hanya benar {persen(a['benar'] / a['n'], 1)} untuk {ARSITEKTUR['CN']} "
+            f"dan {persen(b['benar'] / b['n'], 1)} untuk {ARSITEKTUR['RN']}.")
+
+
+def kalimat_dermoskopi(d: dict[str, dict]) -> str:
+    a, b = d["isic"]["CN"], d["isic"]["RN"]
+    x, y = persen(a["benar"] / a["n"], 1), persen(b["benar"] / b["n"], 1)
+    return f"Pada {angka(a['n'])} citra dermoskopi dari sumber lain, ketepatannya {x if x == y else f'{x} dan {y}'}."

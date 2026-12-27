@@ -164,6 +164,16 @@ def test_ambang_hanya_dari_bagian_kalibrasi():
         dict(versi=domain_check.VERSI_ENERGI, kelas=KELAS, model={"CN": dict(a, sha256="s")}), "CN", "s")
 
 
+def test_ketepatan_luar_menghitung_foto_berlabel_saja():
+    """Tiga foto ponsel: satu benar, satu eksim yang dijawab Atopic Dermatitis, satu keliru. Foto tanpa label tidak dihitung."""
+    def foto(kelas, jawab, sumber="scin", peran="in", kuat=9.):
+        return dict(peran=peran, sumber=sumber, kelas=kelas, bagian="laporan", gerbang=5., CN=np.eye(10)[jawab] * kuat)
+
+    d = kal.ketepatan_luar([foto(6, 6), foto(3, 0), foto(8, 1, kuat=.5), foto(None, 2, peran="dekat"), foto(None, 4, "body", "out")], "CN")
+    assert set(d) == {"scin"} and {k: d["scin"][k] for k in ("n", "benar", "benar_rumpun", "n_eksim", "n_yakin", "benar_yakin")} == dict(n=3, benar=1, benar_rumpun=2, n_eksim=1, n_yakin=2, benar_yakin=1)
+    assert d["scin"]["benar_tiga"] == 1 + sum(k in np.argsort(-np.eye(10)[j], kind="stable")[:3] for k, j in ((3, 0), (8, 1)))
+
+
 def test_kalibrasi_menolak_sampel_terlalu_sedikit():
     r = np.random.default_rng(1)
     with pytest.raises(SystemExit, match="100 foto kulit"):
@@ -321,5 +331,7 @@ def test_paket_uji_teknis_tidak_dapat_dikalibrasi(salinan_bobot, capsys):
 
 
 def test_folder_models_proyek_tidak_berubah():
-    """Semua uji di atas bekerja di folder sementara."""
-    assert not list((AKAR / "models").glob("*/model.pt")) or all(json.loads(p.with_name("config.json").read_text(encoding="utf-8"))["mode"] == "EKSPERIMEN PENUH" and "note" not in json.loads(p.with_name("config.json").read_text(encoding="utf-8")) for p in (AKAR / "models").glob("*/model.pt"))
+    """Semua uji di atas bekerja di folder sementara, jadi folder proyek tidak pernah memuat paket fixture."""
+    for p in (AKAR / "models").glob("*/config.json"):
+        c = json.loads(p.read_text(encoding="utf-8"))
+        assert c["mode"] == "EKSPERIMEN PENUH" and c["training"] != "fixture", p

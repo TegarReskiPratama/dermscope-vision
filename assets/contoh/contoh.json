@@ -72,6 +72,54 @@
   "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
  },
  {
+  "berkas": "nevus.jpg",
+  "judul": "Melanocytic nevus",
+  "label_sumber": "Melanocytic nevus",
+  "class_id": 4,
+  "cakupan": "dalam",
+  "sumber": "ISIC_0034800, ISIC 2018 Challenge Task 3, HAM10000 © ViDIR Group, Medical University of Vienna, dan MSK © Anonymous",
+  "lisensi": "CC BY-NC 4.0",
+  "tautan": "https://challenge.isic-archive.com/data/#2018",
+  "tautan_lisensi": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "keratosis.jpg",
+  "judul": "Benign keratosis",
+  "label_sumber": "Benign keratosis-like lesion",
+  "class_id": 2,
+  "cakupan": "dalam",
+  "sumber": "ISIC_0035340, ISIC 2018 Challenge Task 3, HAM10000 © ViDIR Group, Medical University of Vienna, dan MSK © Anonymous",
+  "lisensi": "CC BY-NC 4.0",
+  "tautan": "https://challenge.isic-archive.com/data/#2018",
+  "tautan_lisensi": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "bcc.jpg",
+  "judul": "Basal cell carcinoma",
+  "label_sumber": "Basal cell carcinoma",
+  "class_id": 1,
+  "cakupan": "dalam",
+  "sumber": "ISIC_0035594, ISIC 2018 Challenge Task 3, HAM10000 © ViDIR Group, Medical University of Vienna, dan MSK © Anonymous",
+  "lisensi": "CC BY-NC 4.0",
+  "tautan": "https://challenge.isic-archive.com/data/#2018",
+  "tautan_lisensi": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "melanoma.jpg",
+  "judul": "Melanoma",
+  "label_sumber": "Melanoma",
+  "class_id": 5,
+  "cakupan": "dalam",
+  "sumber": "ISIC_0034998, ISIC 2018 Challenge Task 3, HAM10000 © ViDIR Group, Medical University of Vienna, dan MSK © Anonymous",
+  "lisensi": "CC BY-NC 4.0",
+  "tautan": "https://challenge.isic-archive.com/data/#2018",
+  "tautan_lisensi": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
   "berkas": "kucing.jpg",
   "judul": "Kucing",
   "label_sumber": "Bukan foto kulit",

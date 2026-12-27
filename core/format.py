@@ -51,3 +51,10 @@ def gabung(butir) -> str:
     if len(butir) < 2:
         return "".join(butir)
     return ", ".join(butir[:-1]) + (", dan " if len(butir) > 2 else " dan ") + butir[-1]
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Interval 95% Wilson untuk proporsi k dari n."""
+    p, d = k / n, 1 + z * z / n
+    tengah, lebar = (p + z * z / (2 * n)) / d, z * (p * (1 - p) / n + z * z / (4 * n * n)) ** .5 / d
+    return max(0., tengah - lebar), min(1., tengah + lebar)
