@@ -1,0 +1,68 @@
+{
+ "run": "01_da4ec591c01c",
+ "protokol": "UAP-2.2-final-1",
+ "seed": 42,
+ "split": "6b1cffbe5870",
+ "kunci_test": "0833054ea924",
+ "diperiksa": 27153,
+ "lolos": 26412,
+ "duplikat_eksak": 501,
+ "konflik_label": 240,
+ "pasangan_mirip": 1090,
+ "grup": 25615,
+ "grup_terbesar": 79,
+ "jarak_hamming": 4,
+ "train": 18489,
+ "validasi": 3962,
+ "test": 3961,
+ "modalitas_terverifikasi_test": 0,
+ "replikasi_bootstrap": 2000,
+ "perangkat": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "batch": 32,
+ "sumber_dataset": "https://www.kaggle.com/datasets/ismailpromus/skin-diseases-image-dataset/data",
+ "watermark": {
+  "template": 2,
+  "dukungan_template": [
+   92,
+   91
+  ],
+  "grup_template": 360,
+  "grup_kalibrasi": 400,
+  "grup_internal": 160,
+  "ambang_rendah": 0.3,
+  "ambang_tinggi": 0.48,
+  "n_kalibrasi": 400,
+  "skala": [
+   0.72,
+   0.86,
+   1.0,
+   1.16,
+   1.35
+  ],
+  "ocr": "nonaktif",
+  "terdeteksi": 5900,
+  "total": 26412,
+  "terdeteksi_test": 891,
+  "grup_guard": 4006,
+  "luas_guard": 0.118941,
+  "panel_label": 160,
+  "label_jelas": 0,
+  "precision": null,
+  "recall": null,
+  "iou": null,
+  "kotak_guard": [
+   [
+    51,
+    95,
+    173,
+    129
+   ],
+   [
+    16,
+    99,
+    208,
+    125
+   ]
+  ]
+ }
+}

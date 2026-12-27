@@ -1,0 +1,5 @@
+tag,label_id,label,target_id,target,p_target,benar
+CN-O2,1,BCC,1,BCC,0.9999,ya
+CN-O2,3,Eczema,7,Seborrheic,0.9195,tidak
+RN-O2,5,Melanoma,5,Melanoma,1.0,ya
+RN-O2,2,BKL,4,Nevi,0.5429,tidak

@@ -1,0 +1,739 @@
+tag,metrik,bagian,epoch,nilai,asal,terhalang
+CN-O1,loss,latih,1,1.1487,dibaca dari figur,False
+CN-O1,loss,latih,2,0.9242,dibaca dari figur,False
+CN-O1,loss,latih,3,0.8623,dibaca dari figur,True
+CN-O1,loss,latih,4,0.8233,dibaca dari figur,False
+CN-O1,loss,latih,5,0.7996,dibaca dari figur,False
+CN-O1,loss,latih,6,0.772,dibaca dari figur,False
+CN-O1,loss,latih,7,0.7596,dibaca dari figur,False
+CN-O1,loss,latih,8,0.7447,dibaca dari figur,False
+CN-O1,loss,latih,9,0.7321,dibaca dari figur,False
+CN-O1,loss,latih,10,0.7276,dibaca dari figur,False
+CN-O1,loss,latih,11,0.7107,dibaca dari figur,False
+CN-O1,loss,latih,12,0.7067,dibaca dari figur,False
+CN-O1,loss,latih,13,0.7023,dibaca dari figur,False
+CN-O1,loss,latih,14,0.6877,dibaca dari figur,False
+CN-O1,loss,latih,15,0.694,tercetak,False
+CN-O1,loss,latih,16,0.6833,tercetak,False
+CN-O1,loss,validasi,1,0.9764,tercetak,False
+CN-O1,loss,validasi,2,0.8967,dibaca dari figur,False
+CN-O1,loss,validasi,3,0.8638,dibaca dari figur,False
+CN-O1,loss,validasi,4,0.8484,dibaca dari figur,False
+CN-O1,loss,validasi,5,0.8829,tercetak,False
+CN-O1,loss,validasi,6,0.8464,dibaca dari figur,False
+CN-O1,loss,validasi,7,0.8462,dibaca dari figur,False
+CN-O1,loss,validasi,8,0.8293,dibaca dari figur,False
+CN-O1,loss,validasi,9,0.8399,dibaca dari figur,False
+CN-O1,loss,validasi,10,0.8426,tercetak,False
+CN-O1,loss,validasi,11,0.82822,tercetak,False
+CN-O1,loss,validasi,12,0.8314,dibaca dari figur,False
+CN-O1,loss,validasi,13,0.8484,dibaca dari figur,False
+CN-O1,loss,validasi,14,0.8463,dibaca dari figur,False
+CN-O1,loss,validasi,15,0.8333,tercetak,False
+CN-O1,loss,validasi,16,0.8482,tercetak,False
+CN-O1,akurasi,latih,1,0.6485,dibaca dari figur,False
+CN-O1,akurasi,latih,2,0.7234,dibaca dari figur,False
+CN-O1,akurasi,latih,3,0.7417,dibaca dari figur,False
+CN-O1,akurasi,latih,4,0.7575,dibaca dari figur,True
+CN-O1,akurasi,latih,5,0.7685,dibaca dari figur,False
+CN-O1,akurasi,latih,6,0.7769,dibaca dari figur,False
+CN-O1,akurasi,latih,7,0.7776,dibaca dari figur,False
+CN-O1,akurasi,latih,8,0.784,dibaca dari figur,False
+CN-O1,akurasi,latih,9,0.7889,dibaca dari figur,False
+CN-O1,akurasi,latih,10,0.7924,dibaca dari figur,False
+CN-O1,akurasi,latih,11,0.7938,dibaca dari figur,False
+CN-O1,akurasi,latih,12,0.7966,dibaca dari figur,False
+CN-O1,akurasi,latih,13,0.796,dibaca dari figur,False
+CN-O1,akurasi,latih,14,0.8037,dibaca dari figur,False
+CN-O1,akurasi,latih,15,0.8009,dibaca dari figur,False
+CN-O1,akurasi,latih,16,0.803,dibaca dari figur,False
+CN-O1,akurasi,validasi,1,0.695,dibaca dari figur,False
+CN-O1,akurasi,validasi,2,0.7368,dibaca dari figur,False
+CN-O1,akurasi,validasi,3,0.7558,dibaca dari figur,False
+CN-O1,akurasi,validasi,4,0.7587,dibaca dari figur,False
+CN-O1,akurasi,validasi,5,0.7289,dibaca dari figur,False
+CN-O1,akurasi,validasi,6,0.7691,dibaca dari figur,False
+CN-O1,akurasi,validasi,7,0.7642,dibaca dari figur,False
+CN-O1,akurasi,validasi,8,0.7621,dibaca dari figur,False
+CN-O1,akurasi,validasi,9,0.7754,dibaca dari figur,False
+CN-O1,akurasi,validasi,10,0.7657,dibaca dari figur,False
+CN-O1,akurasi,validasi,11,0.7734,dibaca dari figur,False
+CN-O1,akurasi,validasi,12,0.7572,dibaca dari figur,False
+CN-O1,akurasi,validasi,13,0.7691,dibaca dari figur,False
+CN-O1,akurasi,validasi,14,0.7593,dibaca dari figur,False
+CN-O1,akurasi,validasi,15,0.7754,dibaca dari figur,False
+CN-O1,akurasi,validasi,16,0.7741,dibaca dari figur,False
+CN-O1,macro_f1,latih,1,0.5589,dibaca dari figur,False
+CN-O1,macro_f1,latih,2,0.6437,dibaca dari figur,False
+CN-O1,macro_f1,latih,3,0.664,dibaca dari figur,False
+CN-O1,macro_f1,latih,4,0.6818,dibaca dari figur,False
+CN-O1,macro_f1,latih,5,0.6942,dibaca dari figur,False
+CN-O1,macro_f1,latih,6,0.7054,dibaca dari figur,False
+CN-O1,macro_f1,latih,7,0.7062,dibaca dari figur,False
+CN-O1,macro_f1,latih,8,0.7136,dibaca dari figur,False
+CN-O1,macro_f1,latih,9,0.7193,dibaca dari figur,False
+CN-O1,macro_f1,latih,10,0.7218,dibaca dari figur,False
+CN-O1,macro_f1,latih,11,0.725,dibaca dari figur,False
+CN-O1,macro_f1,latih,12,0.7282,dibaca dari figur,False
+CN-O1,macro_f1,latih,13,0.7275,dibaca dari figur,False
+CN-O1,macro_f1,latih,14,0.738,dibaca dari figur,False
+CN-O1,macro_f1,latih,15,0.7337,tercetak,False
+CN-O1,macro_f1,latih,16,0.7366,tercetak,False
+CN-O1,macro_f1,validasi,1,0.6098,tercetak,False
+CN-O1,macro_f1,validasi,2,0.6543,dibaca dari figur,False
+CN-O1,macro_f1,validasi,3,0.6729,dibaca dari figur,False
+CN-O1,macro_f1,validasi,4,0.6712,dibaca dari figur,False
+CN-O1,macro_f1,validasi,5,0.6552,tercetak,False
+CN-O1,macro_f1,validasi,6,0.681,dibaca dari figur,False
+CN-O1,macro_f1,validasi,7,0.6859,dibaca dari figur,False
+CN-O1,macro_f1,validasi,8,0.6737,dibaca dari figur,False
+CN-O1,macro_f1,validasi,9,0.6899,dibaca dari figur,False
+CN-O1,macro_f1,validasi,10,0.6814,tercetak,False
+CN-O1,macro_f1,validasi,11,0.69459,tercetak,False
+CN-O1,macro_f1,validasi,12,0.6835,dibaca dari figur,False
+CN-O1,macro_f1,validasi,13,0.6851,dibaca dari figur,False
+CN-O1,macro_f1,validasi,14,0.6835,dibaca dari figur,False
+CN-O1,macro_f1,validasi,15,0.6896,tercetak,False
+CN-O1,macro_f1,validasi,16,0.6903,tercetak,False
+CN-O2,loss,latih,1,0.6878,dibaca dari figur,False
+CN-O2,loss,latih,2,0.6451,dibaca dari figur,False
+CN-O2,loss,latih,3,0.5926,dibaca dari figur,False
+CN-O2,loss,latih,4,0.5468,dibaca dari figur,False
+CN-O2,loss,latih,5,0.5067,dibaca dari figur,False
+CN-O2,loss,latih,6,0.4399,dibaca dari figur,False
+CN-O2,loss,latih,7,0.4084,dibaca dari figur,False
+CN-O2,loss,latih,8,0.3737,dibaca dari figur,False
+CN-O2,loss,latih,9,0.3442,dibaca dari figur,False
+CN-O2,loss,latih,10,0.3179,dibaca dari figur,False
+CN-O2,loss,latih,11,0.275,dibaca dari figur,False
+CN-O2,loss,latih,12,0.2538,dibaca dari figur,False
+CN-O2,loss,latih,13,0.2323,dibaca dari figur,False
+CN-O2,loss,latih,14,0.2109,tercetak,False
+CN-O2,loss,latih,15,0.203,tercetak,False
+CN-O2,loss,validasi,1,0.7897,tercetak,False
+CN-O2,loss,validasi,2,0.7755,dibaca dari figur,False
+CN-O2,loss,validasi,3,0.7598,dibaca dari figur,False
+CN-O2,loss,validasi,4,0.757,dibaca dari figur,False
+CN-O2,loss,validasi,5,0.7469,tercetak,False
+CN-O2,loss,validasi,6,0.7356,dibaca dari figur,False
+CN-O2,loss,validasi,7,0.7304,dibaca dari figur,False
+CN-O2,loss,validasi,8,0.7304,dibaca dari figur,False
+CN-O2,loss,validasi,9,0.7224,dibaca dari figur,False
+CN-O2,loss,validasi,10,0.721,tercetak,False
+CN-O2,loss,validasi,11,0.7144,dibaca dari figur,False
+CN-O2,loss,validasi,12,0.7303,dibaca dari figur,False
+CN-O2,loss,validasi,13,0.7251,dibaca dari figur,False
+CN-O2,loss,validasi,14,0.7242,tercetak,False
+CN-O2,loss,validasi,15,0.73468,tercetak,False
+CN-O2,akurasi,latih,1,0.8024,dibaca dari figur,False
+CN-O2,akurasi,latih,2,0.8151,dibaca dari figur,False
+CN-O2,akurasi,latih,3,0.8298,dibaca dari figur,False
+CN-O2,akurasi,latih,4,0.8469,dibaca dari figur,False
+CN-O2,akurasi,latih,5,0.8604,dibaca dari figur,False
+CN-O2,akurasi,latih,6,0.8813,dibaca dari figur,False
+CN-O2,akurasi,latih,7,0.8892,dibaca dari figur,False
+CN-O2,akurasi,latih,8,0.9027,dibaca dari figur,False
+CN-O2,akurasi,latih,9,0.9109,dibaca dari figur,False
+CN-O2,akurasi,latih,10,0.9175,dibaca dari figur,False
+CN-O2,akurasi,latih,11,0.9309,dibaca dari figur,False
+CN-O2,akurasi,latih,12,0.9361,dibaca dari figur,False
+CN-O2,akurasi,latih,13,0.9436,dibaca dari figur,False
+CN-O2,akurasi,latih,14,0.948,dibaca dari figur,False
+CN-O2,akurasi,latih,15,0.9502,dibaca dari figur,False
+CN-O2,akurasi,validasi,1,0.7869,dibaca dari figur,False
+CN-O2,akurasi,validasi,2,0.7921,dibaca dari figur,False
+CN-O2,akurasi,validasi,3,0.8016,dibaca dari figur,False
+CN-O2,akurasi,validasi,4,0.8024,dibaca dari figur,False
+CN-O2,akurasi,validasi,5,0.8017,dibaca dari figur,False
+CN-O2,akurasi,validasi,6,0.8099,dibaca dari figur,False
+CN-O2,akurasi,validasi,7,0.8143,dibaca dari figur,False
+CN-O2,akurasi,validasi,8,0.8158,dibaca dari figur,False
+CN-O2,akurasi,validasi,9,0.8195,dibaca dari figur,False
+CN-O2,akurasi,validasi,10,0.8217,dibaca dari figur,False
+CN-O2,akurasi,validasi,11,0.821,dibaca dari figur,False
+CN-O2,akurasi,validasi,12,0.8262,dibaca dari figur,False
+CN-O2,akurasi,validasi,13,0.8269,dibaca dari figur,False
+CN-O2,akurasi,validasi,14,0.8232,dibaca dari figur,False
+CN-O2,akurasi,validasi,15,0.8336,dibaca dari figur,False
+CN-O2,macro_f1,latih,1,0.7375,dibaca dari figur,False
+CN-O2,macro_f1,latih,2,0.7542,dibaca dari figur,False
+CN-O2,macro_f1,latih,3,0.7747,dibaca dari figur,False
+CN-O2,macro_f1,latih,4,0.7956,dibaca dari figur,False
+CN-O2,macro_f1,latih,5,0.8154,dibaca dari figur,False
+CN-O2,macro_f1,latih,6,0.8445,dibaca dari figur,False
+CN-O2,macro_f1,latih,7,0.8547,dibaca dari figur,False
+CN-O2,macro_f1,latih,8,0.8734,dibaca dari figur,False
+CN-O2,macro_f1,latih,9,0.8839,dibaca dari figur,False
+CN-O2,macro_f1,latih,10,0.8931,dibaca dari figur,False
+CN-O2,macro_f1,latih,11,0.9129,dibaca dari figur,False
+CN-O2,macro_f1,latih,12,0.9181,dibaca dari figur,False
+CN-O2,macro_f1,latih,13,0.9276,dibaca dari figur,False
+CN-O2,macro_f1,latih,14,0.9364,tercetak,False
+CN-O2,macro_f1,latih,15,0.9373,tercetak,False
+CN-O2,macro_f1,validasi,1,0.708,tercetak,False
+CN-O2,macro_f1,validasi,2,0.7147,dibaca dari figur,False
+CN-O2,macro_f1,validasi,3,0.727,dibaca dari figur,False
+CN-O2,macro_f1,validasi,4,0.7292,dibaca dari figur,False
+CN-O2,macro_f1,validasi,5,0.7316,tercetak,False
+CN-O2,macro_f1,validasi,6,0.7376,dibaca dari figur,False
+CN-O2,macro_f1,validasi,7,0.7458,dibaca dari figur,False
+CN-O2,macro_f1,validasi,8,0.7438,dibaca dari figur,False
+CN-O2,macro_f1,validasi,9,0.7479,dibaca dari figur,False
+CN-O2,macro_f1,validasi,10,0.7489,tercetak,False
+CN-O2,macro_f1,validasi,11,0.751,dibaca dari figur,False
+CN-O2,macro_f1,validasi,12,0.7562,dibaca dari figur,False
+CN-O2,macro_f1,validasi,13,0.7572,dibaca dari figur,False
+CN-O2,macro_f1,validasi,14,0.7567,tercetak,False
+CN-O2,macro_f1,validasi,15,0.7644,tercetak,False
+CN-G1,loss,latih,1,1.2307,dibaca dari figur,False
+CN-G1,loss,latih,2,0.9936,dibaca dari figur,False
+CN-G1,loss,latih,3,0.9299,dibaca dari figur,False
+CN-G1,loss,latih,4,0.8853,dibaca dari figur,False
+CN-G1,loss,latih,5,0.8629,dibaca dari figur,False
+CN-G1,loss,latih,6,0.8369,dibaca dari figur,False
+CN-G1,loss,latih,7,0.8239,dibaca dari figur,False
+CN-G1,loss,latih,8,0.8085,dibaca dari figur,False
+CN-G1,loss,latih,9,0.7935,dibaca dari figur,False
+CN-G1,loss,latih,10,0.7913,dibaca dari figur,False
+CN-G1,loss,latih,11,0.7739,dibaca dari figur,False
+CN-G1,loss,latih,12,0.7717,dibaca dari figur,False
+CN-G1,loss,latih,13,0.7646,tercetak,False
+CN-G1,loss,latih,14,0.751,tercetak,False
+CN-G1,loss,validasi,1,1.037,tercetak,False
+CN-G1,loss,validasi,2,0.9459,dibaca dari figur,False
+CN-G1,loss,validasi,3,0.9062,dibaca dari figur,False
+CN-G1,loss,validasi,4,0.8962,dibaca dari figur,False
+CN-G1,loss,validasi,5,0.9225,tercetak,False
+CN-G1,loss,validasi,6,0.8912,dibaca dari figur,False
+CN-G1,loss,validasi,7,0.8761,dibaca dari figur,False
+CN-G1,loss,validasi,8,0.8761,dibaca dari figur,False
+CN-G1,loss,validasi,9,0.89003,tercetak,False
+CN-G1,loss,validasi,10,0.8738,tercetak,False
+CN-G1,loss,validasi,11,0.8717,dibaca dari figur,False
+CN-G1,loss,validasi,12,0.8673,dibaca dari figur,False
+CN-G1,loss,validasi,13,0.8799,tercetak,False
+CN-G1,loss,validasi,14,0.8712,tercetak,False
+CN-G1,akurasi,latih,1,0.6257,dibaca dari figur,False
+CN-G1,akurasi,latih,2,0.6984,dibaca dari figur,False
+CN-G1,akurasi,latih,3,0.7225,dibaca dari figur,False
+CN-G1,akurasi,latih,4,0.7356,dibaca dari figur,True
+CN-G1,akurasi,latih,5,0.7489,dibaca dari figur,False
+CN-G1,akurasi,latih,6,0.7559,dibaca dari figur,False
+CN-G1,akurasi,latih,7,0.7572,dibaca dari figur,False
+CN-G1,akurasi,latih,8,0.7623,dibaca dari figur,False
+CN-G1,akurasi,latih,9,0.7678,dibaca dari figur,False
+CN-G1,akurasi,latih,10,0.7692,dibaca dari figur,False
+CN-G1,akurasi,latih,11,0.7727,dibaca dari figur,False
+CN-G1,akurasi,latih,12,0.7734,dibaca dari figur,False
+CN-G1,akurasi,latih,13,0.7776,dibaca dari figur,False
+CN-G1,akurasi,latih,14,0.7797,dibaca dari figur,False
+CN-G1,akurasi,validasi,1,0.6817,dibaca dari figur,False
+CN-G1,akurasi,validasi,2,0.718,dibaca dari figur,False
+CN-G1,akurasi,validasi,3,0.7412,dibaca dari figur,False
+CN-G1,akurasi,validasi,4,0.7363,dibaca dari figur,False
+CN-G1,akurasi,validasi,5,0.716,dibaca dari figur,False
+CN-G1,akurasi,validasi,6,0.7447,dibaca dari figur,False
+CN-G1,akurasi,validasi,7,0.7447,dibaca dari figur,False
+CN-G1,akurasi,validasi,8,0.7406,dibaca dari figur,False
+CN-G1,akurasi,validasi,9,0.7572,dibaca dari figur,False
+CN-G1,akurasi,validasi,10,0.7489,dibaca dari figur,False
+CN-G1,akurasi,validasi,11,0.7509,dibaca dari figur,False
+CN-G1,akurasi,validasi,12,0.7468,dibaca dari figur,False
+CN-G1,akurasi,validasi,13,0.7496,dibaca dari figur,False
+CN-G1,akurasi,validasi,14,0.7461,dibaca dari figur,False
+CN-G1,macro_f1,latih,1,0.5322,dibaca dari figur,False
+CN-G1,macro_f1,latih,2,0.6128,dibaca dari figur,False
+CN-G1,macro_f1,latih,3,0.643,dibaca dari figur,False
+CN-G1,macro_f1,latih,4,0.6574,dibaca dari figur,False
+CN-G1,macro_f1,latih,5,0.671,dibaca dari figur,False
+CN-G1,macro_f1,latih,6,0.6814,dibaca dari figur,False
+CN-G1,macro_f1,latih,7,0.6822,dibaca dari figur,False
+CN-G1,macro_f1,latih,8,0.6888,dibaca dari figur,False
+CN-G1,macro_f1,latih,9,0.6944,dibaca dari figur,False
+CN-G1,macro_f1,latih,10,0.6952,dibaca dari figur,False
+CN-G1,macro_f1,latih,11,0.7,dibaca dari figur,False
+CN-G1,macro_f1,latih,12,0.7024,dibaca dari figur,False
+CN-G1,macro_f1,latih,13,0.7068,tercetak,False
+CN-G1,macro_f1,latih,14,0.7101,tercetak,False
+CN-G1,macro_f1,validasi,1,0.5942,tercetak,False
+CN-G1,macro_f1,validasi,2,0.6386,dibaca dari figur,False
+CN-G1,macro_f1,validasi,3,0.6564,dibaca dari figur,False
+CN-G1,macro_f1,validasi,4,0.6507,dibaca dari figur,False
+CN-G1,macro_f1,validasi,5,0.6389,tercetak,False
+CN-G1,macro_f1,validasi,6,0.6604,dibaca dari figur,False
+CN-G1,macro_f1,validasi,7,0.6685,dibaca dari figur,False
+CN-G1,macro_f1,validasi,8,0.659,dibaca dari figur,False
+CN-G1,macro_f1,validasi,9,0.67219,tercetak,False
+CN-G1,macro_f1,validasi,10,0.6682,tercetak,False
+CN-G1,macro_f1,validasi,11,0.6693,dibaca dari figur,False
+CN-G1,macro_f1,validasi,12,0.6718,dibaca dari figur,False
+CN-G1,macro_f1,validasi,13,0.6665,tercetak,False
+CN-G1,macro_f1,validasi,14,0.6694,tercetak,False
+CN-G2,loss,latih,1,0.7703,dibaca dari figur,False
+CN-G2,loss,latih,2,0.7255,dibaca dari figur,False
+CN-G2,loss,latih,3,0.6792,dibaca dari figur,False
+CN-G2,loss,latih,4,0.636,dibaca dari figur,False
+CN-G2,loss,latih,5,0.6085,dibaca dari figur,False
+CN-G2,loss,latih,6,0.539,dibaca dari figur,False
+CN-G2,loss,latih,7,0.512,dibaca dari figur,False
+CN-G2,loss,latih,8,0.472,dibaca dari figur,False
+CN-G2,loss,latih,9,0.4371,dibaca dari figur,False
+CN-G2,loss,latih,10,0.4201,dibaca dari figur,False
+CN-G2,loss,latih,11,0.3749,dibaca dari figur,False
+CN-G2,loss,latih,12,0.3476,dibaca dari figur,False
+CN-G2,loss,latih,13,0.32,dibaca dari figur,False
+CN-G2,loss,latih,14,0.2904,tercetak,False
+CN-G2,loss,latih,15,0.2822,tercetak,False
+CN-G2,loss,validasi,1,0.8313,tercetak,False
+CN-G2,loss,validasi,2,0.825,dibaca dari figur,False
+CN-G2,loss,validasi,3,0.808,dibaca dari figur,False
+CN-G2,loss,validasi,4,0.8001,dibaca dari figur,False
+CN-G2,loss,validasi,5,0.7958,tercetak,False
+CN-G2,loss,validasi,6,0.7852,dibaca dari figur,False
+CN-G2,loss,validasi,7,0.7828,dibaca dari figur,False
+CN-G2,loss,validasi,8,0.7779,dibaca dari figur,False
+CN-G2,loss,validasi,9,0.7777,dibaca dari figur,False
+CN-G2,loss,validasi,10,0.7718,tercetak,False
+CN-G2,loss,validasi,11,0.768,dibaca dari figur,False
+CN-G2,loss,validasi,12,0.7753,dibaca dari figur,False
+CN-G2,loss,validasi,13,0.7704,dibaca dari figur,False
+CN-G2,loss,validasi,14,0.7753,tercetak,False
+CN-G2,loss,validasi,15,0.77935,tercetak,False
+CN-G2,akurasi,latih,1,0.7733,dibaca dari figur,False
+CN-G2,akurasi,latih,2,0.7878,dibaca dari figur,False
+CN-G2,akurasi,latih,3,0.8028,dibaca dari figur,False
+CN-G2,akurasi,latih,4,0.8166,dibaca dari figur,False
+CN-G2,akurasi,latih,5,0.8246,dibaca dari figur,False
+CN-G2,akurasi,latih,6,0.8464,dibaca dari figur,False
+CN-G2,akurasi,latih,7,0.8549,dibaca dari figur,False
+CN-G2,akurasi,latih,8,0.8644,dibaca dari figur,False
+CN-G2,akurasi,latih,9,0.8781,dibaca dari figur,False
+CN-G2,akurasi,latih,10,0.8823,dibaca dari figur,False
+CN-G2,akurasi,latih,11,0.8961,dibaca dari figur,False
+CN-G2,akurasi,latih,12,0.9034,dibaca dari figur,False
+CN-G2,akurasi,latih,13,0.9151,dibaca dari figur,False
+CN-G2,akurasi,latih,14,0.9214,dibaca dari figur,False
+CN-G2,akurasi,latih,15,0.9243,dibaca dari figur,False
+CN-G2,akurasi,validasi,1,0.7654,dibaca dari figur,False
+CN-G2,akurasi,validasi,2,0.7719,dibaca dari figur,False
+CN-G2,akurasi,validasi,3,0.7768,dibaca dari figur,False
+CN-G2,akurasi,validasi,4,0.7805,dibaca dari figur,False
+CN-G2,akurasi,validasi,5,0.777,dibaca dari figur,False
+CN-G2,akurasi,validasi,6,0.7921,dibaca dari figur,False
+CN-G2,akurasi,validasi,7,0.7877,dibaca dari figur,False
+CN-G2,akurasi,validasi,8,0.7921,dibaca dari figur,False
+CN-G2,akurasi,validasi,9,0.8,dibaca dari figur,False
+CN-G2,akurasi,validasi,10,0.7936,dibaca dari figur,False
+CN-G2,akurasi,validasi,11,0.8,dibaca dari figur,False
+CN-G2,akurasi,validasi,12,0.8072,dibaca dari figur,False
+CN-G2,akurasi,validasi,13,0.808,dibaca dari figur,False
+CN-G2,akurasi,validasi,14,0.8051,dibaca dari figur,False
+CN-G2,akurasi,validasi,15,0.8116,dibaca dari figur,False
+CN-G2,macro_f1,latih,1,0.7019,dibaca dari figur,False
+CN-G2,macro_f1,latih,2,0.7225,dibaca dari figur,False
+CN-G2,macro_f1,latih,3,0.741,dibaca dari figur,False
+CN-G2,macro_f1,latih,4,0.7597,dibaca dari figur,False
+CN-G2,macro_f1,latih,5,0.7696,dibaca dari figur,False
+CN-G2,macro_f1,latih,6,0.8011,dibaca dari figur,False
+CN-G2,macro_f1,latih,7,0.8117,dibaca dari figur,False
+CN-G2,macro_f1,latih,8,0.8255,dibaca dari figur,False
+CN-G2,macro_f1,latih,9,0.8432,dibaca dari figur,False
+CN-G2,macro_f1,latih,10,0.848,dibaca dari figur,False
+CN-G2,macro_f1,latih,11,0.8686,dibaca dari figur,False
+CN-G2,macro_f1,latih,12,0.8786,dibaca dari figur,False
+CN-G2,macro_f1,latih,13,0.8914,dibaca dari figur,False
+CN-G2,macro_f1,latih,14,0.903,tercetak,False
+CN-G2,macro_f1,latih,15,0.9057,tercetak,False
+CN-G2,macro_f1,validasi,1,0.689,tercetak,False
+CN-G2,macro_f1,validasi,2,0.6931,dibaca dari figur,False
+CN-G2,macro_f1,validasi,3,0.7028,dibaca dari figur,False
+CN-G2,macro_f1,validasi,4,0.7107,dibaca dari figur,False
+CN-G2,macro_f1,validasi,5,0.7094,tercetak,False
+CN-G2,macro_f1,validasi,6,0.7206,dibaca dari figur,False
+CN-G2,macro_f1,validasi,7,0.7205,dibaca dari figur,False
+CN-G2,macro_f1,validasi,8,0.7206,dibaca dari figur,False
+CN-G2,macro_f1,validasi,9,0.7284,dibaca dari figur,False
+CN-G2,macro_f1,validasi,10,0.7273,tercetak,False
+CN-G2,macro_f1,validasi,11,0.7304,dibaca dari figur,False
+CN-G2,macro_f1,validasi,12,0.7382,dibaca dari figur,False
+CN-G2,macro_f1,validasi,13,0.7412,dibaca dari figur,False
+CN-G2,macro_f1,validasi,14,0.7383,tercetak,False
+CN-G2,macro_f1,validasi,15,0.74299,tercetak,False
+RN-O1,loss,latih,1,1.2416,dibaca dari figur,False
+RN-O1,loss,latih,2,0.9866,dibaca dari figur,False
+RN-O1,loss,latih,3,0.9059,dibaca dari figur,False
+RN-O1,loss,latih,4,0.858,dibaca dari figur,False
+RN-O1,loss,latih,5,0.8254,dibaca dari figur,False
+RN-O1,loss,latih,6,0.787,dibaca dari figur,False
+RN-O1,loss,latih,7,0.7624,dibaca dari figur,False
+RN-O1,loss,latih,8,0.7432,dibaca dari figur,False
+RN-O1,loss,latih,9,0.7267,dibaca dari figur,False
+RN-O1,loss,latih,10,0.7105,dibaca dari figur,False
+RN-O1,loss,latih,11,0.6915,dibaca dari figur,False
+RN-O1,loss,latih,12,0.6804,dibaca dari figur,False
+RN-O1,loss,latih,13,0.6667,dibaca dari figur,False
+RN-O1,loss,latih,14,0.6586,dibaca dari figur,False
+RN-O1,loss,latih,15,0.651,tercetak,False
+RN-O1,loss,latih,16,0.6376,tercetak,False
+RN-O1,loss,validasi,1,1.0353,tercetak,False
+RN-O1,loss,validasi,2,0.9592,dibaca dari figur,False
+RN-O1,loss,validasi,3,0.9221,dibaca dari figur,False
+RN-O1,loss,validasi,4,0.9075,dibaca dari figur,False
+RN-O1,loss,validasi,5,0.9169,tercetak,False
+RN-O1,loss,validasi,6,0.8857,dibaca dari figur,False
+RN-O1,loss,validasi,7,0.883,dibaca dari figur,False
+RN-O1,loss,validasi,8,0.8666,dibaca dari figur,False
+RN-O1,loss,validasi,9,0.8802,dibaca dari figur,False
+RN-O1,loss,validasi,10,0.8635,tercetak,False
+RN-O1,loss,validasi,11,0.86107,tercetak,False
+RN-O1,loss,validasi,12,0.8719,dibaca dari figur,False
+RN-O1,loss,validasi,13,0.8637,dibaca dari figur,False
+RN-O1,loss,validasi,14,0.8719,dibaca dari figur,False
+RN-O1,loss,validasi,15,0.8644,tercetak,False
+RN-O1,loss,validasi,16,0.879,tercetak,False
+RN-O1,akurasi,latih,1,0.6233,dibaca dari figur,False
+RN-O1,akurasi,latih,2,0.7019,dibaca dari figur,False
+RN-O1,akurasi,latih,3,0.7288,dibaca dari figur,True
+RN-O1,akurasi,latih,4,0.7459,dibaca dari figur,False
+RN-O1,akurasi,latih,5,0.7539,dibaca dari figur,False
+RN-O1,akurasi,latih,6,0.768,dibaca dari figur,False
+RN-O1,akurasi,latih,7,0.7742,dibaca dari figur,False
+RN-O1,akurasi,latih,8,0.7821,dibaca dari figur,False
+RN-O1,akurasi,latih,9,0.7882,dibaca dari figur,False
+RN-O1,akurasi,latih,10,0.79,dibaca dari figur,False
+RN-O1,akurasi,latih,11,0.8007,dibaca dari figur,False
+RN-O1,akurasi,latih,12,0.8024,dibaca dari figur,False
+RN-O1,akurasi,latih,13,0.8059,dibaca dari figur,False
+RN-O1,akurasi,latih,14,0.8076,dibaca dari figur,False
+RN-O1,akurasi,latih,15,0.8085,dibaca dari figur,False
+RN-O1,akurasi,latih,16,0.8173,dibaca dari figur,False
+RN-O1,akurasi,validasi,1,0.6913,dibaca dari figur,False
+RN-O1,akurasi,validasi,2,0.7116,dibaca dari figur,False
+RN-O1,akurasi,validasi,3,0.7302,dibaca dari figur,False
+RN-O1,akurasi,validasi,4,0.7203,dibaca dari figur,False
+RN-O1,akurasi,validasi,5,0.7142,dibaca dari figur,False
+RN-O1,akurasi,validasi,6,0.7433,dibaca dari figur,False
+RN-O1,akurasi,validasi,7,0.7354,dibaca dari figur,False
+RN-O1,akurasi,validasi,8,0.7416,dibaca dari figur,False
+RN-O1,akurasi,validasi,9,0.7432,dibaca dari figur,False
+RN-O1,akurasi,validasi,10,0.7345,dibaca dari figur,False
+RN-O1,akurasi,validasi,11,0.7511,dibaca dari figur,False
+RN-O1,akurasi,validasi,12,0.7406,dibaca dari figur,False
+RN-O1,akurasi,validasi,13,0.7485,dibaca dari figur,False
+RN-O1,akurasi,validasi,14,0.7424,dibaca dari figur,False
+RN-O1,akurasi,validasi,15,0.7547,dibaca dari figur,False
+RN-O1,akurasi,validasi,16,0.7328,dibaca dari figur,False
+RN-O1,macro_f1,latih,1,0.5341,dibaca dari figur,False
+RN-O1,macro_f1,latih,2,0.6231,dibaca dari figur,False
+RN-O1,macro_f1,latih,3,0.6562,dibaca dari figur,True
+RN-O1,macro_f1,latih,4,0.6754,dibaca dari figur,False
+RN-O1,macro_f1,latih,5,0.6868,dibaca dari figur,False
+RN-O1,macro_f1,latih,6,0.7046,dibaca dari figur,False
+RN-O1,macro_f1,latih,7,0.7119,dibaca dari figur,False
+RN-O1,macro_f1,latih,8,0.7203,dibaca dari figur,False
+RN-O1,macro_f1,latih,9,0.7276,dibaca dari figur,False
+RN-O1,macro_f1,latih,10,0.7307,dibaca dari figur,False
+RN-O1,macro_f1,latih,11,0.7433,dibaca dari figur,False
+RN-O1,macro_f1,latih,12,0.7454,dibaca dari figur,False
+RN-O1,macro_f1,latih,13,0.7506,dibaca dari figur,False
+RN-O1,macro_f1,latih,14,0.7527,dibaca dari figur,False
+RN-O1,macro_f1,latih,15,0.7548,tercetak,False
+RN-O1,macro_f1,latih,16,0.7648,tercetak,False
+RN-O1,macro_f1,validasi,1,0.6064,tercetak,False
+RN-O1,macro_f1,validasi,2,0.6397,dibaca dari figur,False
+RN-O1,macro_f1,validasi,3,0.6531,dibaca dari figur,False
+RN-O1,macro_f1,validasi,4,0.6459,dibaca dari figur,False
+RN-O1,macro_f1,validasi,5,0.6368,tercetak,False
+RN-O1,macro_f1,validasi,6,0.6701,dibaca dari figur,False
+RN-O1,macro_f1,validasi,7,0.6649,dibaca dari figur,False
+RN-O1,macro_f1,validasi,8,0.6679,dibaca dari figur,False
+RN-O1,macro_f1,validasi,9,0.6607,dibaca dari figur,False
+RN-O1,macro_f1,validasi,10,0.6646,tercetak,False
+RN-O1,macro_f1,validasi,11,0.6793,tercetak,False
+RN-O1,macro_f1,validasi,12,0.6648,dibaca dari figur,False
+RN-O1,macro_f1,validasi,13,0.6763,dibaca dari figur,False
+RN-O1,macro_f1,validasi,14,0.6721,dibaca dari figur,False
+RN-O1,macro_f1,validasi,15,0.6771,tercetak,False
+RN-O1,macro_f1,validasi,16,0.6674,tercetak,False
+RN-O2,loss,latih,1,0.9412,dibaca dari figur,True
+RN-O2,loss,latih,2,0.7482,dibaca dari figur,False
+RN-O2,loss,latih,3,0.6431,dibaca dari figur,False
+RN-O2,loss,latih,4,0.5622,dibaca dari figur,False
+RN-O2,loss,latih,5,0.4916,dibaca dari figur,False
+RN-O2,loss,latih,6,0.3876,dibaca dari figur,False
+RN-O2,loss,latih,7,0.3286,dibaca dari figur,False
+RN-O2,loss,latih,8,0.2815,dibaca dari figur,False
+RN-O2,loss,latih,9,0.243,dibaca dari figur,False
+RN-O2,loss,latih,10,0.2117,dibaca dari figur,False
+RN-O2,loss,latih,11,0.1579,dibaca dari figur,False
+RN-O2,loss,latih,12,0.138,dibaca dari figur,False
+RN-O2,loss,latih,13,0.119,dibaca dari figur,False
+RN-O2,loss,latih,14,0.1016,tercetak,False
+RN-O2,loss,latih,15,0.0883,tercetak,False
+RN-O2,loss,validasi,1,0.9492,tercetak,False
+RN-O2,loss,validasi,2,0.8733,dibaca dari figur,False
+RN-O2,loss,validasi,3,0.8536,dibaca dari figur,False
+RN-O2,loss,validasi,4,0.8306,dibaca dari figur,False
+RN-O2,loss,validasi,5,0.826,tercetak,False
+RN-O2,loss,validasi,6,0.8149,dibaca dari figur,False
+RN-O2,loss,validasi,7,0.8385,dibaca dari figur,False
+RN-O2,loss,validasi,8,0.8423,dibaca dari figur,False
+RN-O2,loss,validasi,9,0.8307,dibaca dari figur,False
+RN-O2,loss,validasi,10,0.841,tercetak,False
+RN-O2,loss,validasi,11,0.8616,dibaca dari figur,False
+RN-O2,loss,validasi,12,0.8813,dibaca dari figur,False
+RN-O2,loss,validasi,13,0.8929,dibaca dari figur,False
+RN-O2,loss,validasi,14,0.8951,tercetak,False
+RN-O2,loss,validasi,15,0.89842,tercetak,False
+RN-O2,akurasi,latih,1,0.7039,dibaca dari figur,False
+RN-O2,akurasi,latih,2,0.7745,dibaca dari figur,False
+RN-O2,akurasi,latih,3,0.8069,dibaca dari figur,False
+RN-O2,akurasi,latih,4,0.8362,dibaca dari figur,False
+RN-O2,akurasi,latih,5,0.855,dibaca dari figur,False
+RN-O2,akurasi,latih,6,0.8895,dibaca dari figur,False
+RN-O2,akurasi,latih,7,0.9057,dibaca dari figur,False
+RN-O2,akurasi,latih,8,0.9207,dibaca dari figur,False
+RN-O2,akurasi,latih,9,0.9291,dibaca dari figur,False
+RN-O2,akurasi,latih,10,0.9417,dibaca dari figur,False
+RN-O2,akurasi,latih,11,0.9576,dibaca dari figur,False
+RN-O2,akurasi,latih,12,0.9639,dibaca dari figur,False
+RN-O2,akurasi,latih,13,0.9687,dibaca dari figur,False
+RN-O2,akurasi,latih,14,0.9738,dibaca dari figur,False
+RN-O2,akurasi,latih,15,0.9765,dibaca dari figur,False
+RN-O2,akurasi,validasi,1,0.7227,dibaca dari figur,False
+RN-O2,akurasi,validasi,2,0.7509,dibaca dari figur,False
+RN-O2,akurasi,validasi,3,0.7646,dibaca dari figur,False
+RN-O2,akurasi,validasi,4,0.7694,dibaca dari figur,False
+RN-O2,akurasi,validasi,5,0.7781,dibaca dari figur,False
+RN-O2,akurasi,validasi,6,0.7818,dibaca dari figur,False
+RN-O2,akurasi,validasi,7,0.7893,dibaca dari figur,False
+RN-O2,akurasi,validasi,8,0.7869,dibaca dari figur,False
+RN-O2,akurasi,validasi,9,0.7954,dibaca dari figur,False
+RN-O2,akurasi,validasi,10,0.8016,dibaca dari figur,False
+RN-O2,akurasi,validasi,11,0.7967,dibaca dari figur,False
+RN-O2,akurasi,validasi,12,0.7992,dibaca dari figur,False
+RN-O2,akurasi,validasi,13,0.8041,dibaca dari figur,False
+RN-O2,akurasi,validasi,14,0.8041,dibaca dari figur,False
+RN-O2,akurasi,validasi,15,0.8103,dibaca dari figur,False
+RN-O2,macro_f1,latih,1,0.6364,dibaca dari figur,False
+RN-O2,macro_f1,latih,2,0.7167,dibaca dari figur,False
+RN-O2,macro_f1,latih,3,0.7555,dibaca dari figur,False
+RN-O2,macro_f1,latih,4,0.7922,dibaca dari figur,False
+RN-O2,macro_f1,latih,5,0.8186,dibaca dari figur,False
+RN-O2,macro_f1,latih,6,0.8646,dibaca dari figur,False
+RN-O2,macro_f1,latih,7,0.885,dibaca dari figur,False
+RN-O2,macro_f1,latih,8,0.9052,dibaca dari figur,False
+RN-O2,macro_f1,latih,9,0.9173,dibaca dari figur,False
+RN-O2,macro_f1,latih,10,0.9329,dibaca dari figur,False
+RN-O2,macro_f1,latih,11,0.9528,dibaca dari figur,False
+RN-O2,macro_f1,latih,12,0.9607,dibaca dari figur,False
+RN-O2,macro_f1,latih,13,0.9667,dibaca dari figur,False
+RN-O2,macro_f1,latih,14,0.9729,tercetak,False
+RN-O2,macro_f1,latih,15,0.9771,tercetak,False
+RN-O2,macro_f1,validasi,1,0.6481,tercetak,False
+RN-O2,macro_f1,validasi,2,0.6779,dibaca dari figur,False
+RN-O2,macro_f1,validasi,3,0.6904,dibaca dari figur,False
+RN-O2,macro_f1,validasi,4,0.6964,dibaca dari figur,False
+RN-O2,macro_f1,validasi,5,0.7089,tercetak,False
+RN-O2,macro_f1,validasi,6,0.7087,dibaca dari figur,False
+RN-O2,macro_f1,validasi,7,0.7181,dibaca dari figur,False
+RN-O2,macro_f1,validasi,8,0.7151,dibaca dari figur,False
+RN-O2,macro_f1,validasi,9,0.7258,dibaca dari figur,False
+RN-O2,macro_f1,validasi,10,0.7325,tercetak,False
+RN-O2,macro_f1,validasi,11,0.7244,dibaca dari figur,False
+RN-O2,macro_f1,validasi,12,0.7289,dibaca dari figur,False
+RN-O2,macro_f1,validasi,13,0.7319,dibaca dari figur,False
+RN-O2,macro_f1,validasi,14,0.7337,tercetak,False
+RN-O2,macro_f1,validasi,15,0.74062,tercetak,False
+RN-G1,loss,latih,1,2.8013,dibaca dari figur,False
+RN-G1,loss,latih,2,2.5184,dibaca dari figur,False
+RN-G1,loss,latih,3,2.4533,dibaca dari figur,False
+RN-G1,loss,latih,4,2.3111,dibaca dari figur,False
+RN-G1,loss,latih,5,2.385,dibaca dari figur,False
+RN-G1,loss,latih,6,2.3102,dibaca dari figur,False
+RN-G1,loss,latih,7,2.2416,dibaca dari figur,False
+RN-G1,loss,latih,8,2.2214,dibaca dari figur,False
+RN-G1,loss,latih,9,2.2113,dibaca dari figur,False
+RN-G1,loss,latih,10,2.1466,dibaca dari figur,False
+RN-G1,loss,latih,11,2.1321,dibaca dari figur,False
+RN-G1,loss,latih,12,2.1569,dibaca dari figur,False
+RN-G1,loss,latih,13,2.1073,dibaca dari figur,False
+RN-G1,loss,latih,14,2.0975,dibaca dari figur,False
+RN-G1,loss,latih,15,2.0977,dibaca dari figur,False
+RN-G1,loss,latih,16,2.0997,tercetak,False
+RN-G1,loss,latih,17,2.1067,tercetak,False
+RN-G1,loss,validasi,1,2.3205,tercetak,False
+RN-G1,loss,validasi,2,2.2855,dibaca dari figur,False
+RN-G1,loss,validasi,3,2.1333,dibaca dari figur,False
+RN-G1,loss,validasi,4,2.2015,dibaca dari figur,False
+RN-G1,loss,validasi,5,2.0278,tercetak,False
+RN-G1,loss,validasi,6,2.5438,dibaca dari figur,False
+RN-G1,loss,validasi,7,1.8309,dibaca dari figur,False
+RN-G1,loss,validasi,8,1.7208,dibaca dari figur,False
+RN-G1,loss,validasi,9,1.9932,dibaca dari figur,False
+RN-G1,loss,validasi,10,1.85,tercetak,False
+RN-G1,loss,validasi,11,1.8894,dibaca dari figur,False
+RN-G1,loss,validasi,12,1.77031,tercetak,False
+RN-G1,loss,validasi,13,1.7958,dibaca dari figur,False
+RN-G1,loss,validasi,14,1.9633,dibaca dari figur,False
+RN-G1,loss,validasi,15,1.7098,tercetak,False
+RN-G1,loss,validasi,16,2.185,tercetak,False
+RN-G1,loss,validasi,17,2.4236,tercetak,False
+RN-G1,akurasi,latih,1,0.1352,dibaca dari figur,False
+RN-G1,akurasi,latih,2,0.2101,dibaca dari figur,False
+RN-G1,akurasi,latih,3,0.2467,dibaca dari figur,False
+RN-G1,akurasi,latih,4,0.2885,dibaca dari figur,False
+RN-G1,akurasi,latih,5,0.294,dibaca dari figur,False
+RN-G1,akurasi,latih,6,0.2995,dibaca dari figur,False
+RN-G1,akurasi,latih,7,0.322,dibaca dari figur,False
+RN-G1,akurasi,latih,8,0.3381,dibaca dari figur,False
+RN-G1,akurasi,latih,9,0.3347,dibaca dari figur,False
+RN-G1,akurasi,latih,10,0.3575,dibaca dari figur,False
+RN-G1,akurasi,latih,11,0.3539,dibaca dari figur,False
+RN-G1,akurasi,latih,12,0.361,dibaca dari figur,False
+RN-G1,akurasi,latih,13,0.3733,dibaca dari figur,False
+RN-G1,akurasi,latih,14,0.3769,dibaca dari figur,False
+RN-G1,akurasi,latih,15,0.3769,dibaca dari figur,False
+RN-G1,akurasi,latih,16,0.3839,dibaca dari figur,True
+RN-G1,akurasi,latih,17,0.3879,dibaca dari figur,False
+RN-G1,akurasi,validasi,1,0.2198,dibaca dari figur,False
+RN-G1,akurasi,validasi,2,0.1704,dibaca dari figur,False
+RN-G1,akurasi,validasi,3,0.4387,dibaca dari figur,False
+RN-G1,akurasi,validasi,4,0.3293,dibaca dari figur,False
+RN-G1,akurasi,validasi,5,0.4017,dibaca dari figur,False
+RN-G1,akurasi,validasi,6,0.4334,dibaca dari figur,False
+RN-G1,akurasi,validasi,7,0.5036,dibaca dari figur,False
+RN-G1,akurasi,validasi,8,0.437,dibaca dari figur,False
+RN-G1,akurasi,validasi,9,0.3996,dibaca dari figur,False
+RN-G1,akurasi,validasi,10,0.3803,dibaca dari figur,False
+RN-G1,akurasi,validasi,11,0.5021,dibaca dari figur,False
+RN-G1,akurasi,validasi,12,0.4739,dibaca dari figur,False
+RN-G1,akurasi,validasi,13,0.3168,dibaca dari figur,False
+RN-G1,akurasi,validasi,14,0.3047,dibaca dari figur,False
+RN-G1,akurasi,validasi,15,0.5234,dibaca dari figur,False
+RN-G1,akurasi,validasi,16,0.3818,dibaca dari figur,False
+RN-G1,akurasi,validasi,17,0.3967,dibaca dari figur,False
+RN-G1,macro_f1,latih,1,0.1215,dibaca dari figur,False
+RN-G1,macro_f1,latih,2,0.1743,dibaca dari figur,False
+RN-G1,macro_f1,latih,3,0.2013,dibaca dari figur,False
+RN-G1,macro_f1,latih,4,0.2334,dibaca dari figur,False
+RN-G1,macro_f1,latih,5,0.237,dibaca dari figur,False
+RN-G1,macro_f1,latih,6,0.2426,dibaca dari figur,False
+RN-G1,macro_f1,latih,7,0.2581,dibaca dari figur,False
+RN-G1,macro_f1,latih,8,0.2672,dibaca dari figur,False
+RN-G1,macro_f1,latih,9,0.2682,dibaca dari figur,True
+RN-G1,macro_f1,latih,10,0.2862,dibaca dari figur,False
+RN-G1,macro_f1,latih,11,0.2828,dibaca dari figur,False
+RN-G1,macro_f1,latih,12,0.2898,dibaca dari figur,False
+RN-G1,macro_f1,latih,13,0.2997,dibaca dari figur,False
+RN-G1,macro_f1,latih,14,0.303,dibaca dari figur,False
+RN-G1,macro_f1,latih,15,0.3049,dibaca dari figur,False
+RN-G1,macro_f1,latih,16,0.3098,tercetak,False
+RN-G1,macro_f1,latih,17,0.3136,tercetak,False
+RN-G1,macro_f1,validasi,1,0.1127,tercetak,False
+RN-G1,macro_f1,validasi,2,0.1013,dibaca dari figur,False
+RN-G1,macro_f1,validasi,3,0.238,dibaca dari figur,False
+RN-G1,macro_f1,validasi,4,0.1843,dibaca dari figur,False
+RN-G1,macro_f1,validasi,5,0.2083,tercetak,False
+RN-G1,macro_f1,validasi,6,0.21,dibaca dari figur,False
+RN-G1,macro_f1,validasi,7,0.3074,dibaca dari figur,False
+RN-G1,macro_f1,validasi,8,0.3041,dibaca dari figur,False
+RN-G1,macro_f1,validasi,9,0.2708,dibaca dari figur,False
+RN-G1,macro_f1,validasi,10,0.263,tercetak,False
+RN-G1,macro_f1,validasi,11,0.2939,dibaca dari figur,False
+RN-G1,macro_f1,validasi,12,0.3486,tercetak,False
+RN-G1,macro_f1,validasi,13,0.2694,dibaca dari figur,False
+RN-G1,macro_f1,validasi,14,0.2112,dibaca dari figur,False
+RN-G1,macro_f1,validasi,15,0.3232,tercetak,False
+RN-G1,macro_f1,validasi,16,0.2287,tercetak,False
+RN-G1,macro_f1,validasi,17,0.2445,tercetak,False
+RN-G2,loss,latih,1,2.0666,dibaca dari figur,False
+RN-G2,loss,latih,2,1.5953,dibaca dari figur,False
+RN-G2,loss,latih,3,1.452,dibaca dari figur,False
+RN-G2,loss,latih,4,1.3936,dibaca dari figur,False
+RN-G2,loss,latih,5,1.3443,dibaca dari figur,False
+RN-G2,loss,latih,6,1.3166,dibaca dari figur,False
+RN-G2,loss,latih,7,1.273,dibaca dari figur,False
+RN-G2,loss,latih,8,1.2454,dibaca dari figur,False
+RN-G2,loss,latih,9,1.214,dibaca dari figur,False
+RN-G2,loss,latih,10,1.1917,dibaca dari figur,False
+RN-G2,loss,latih,11,1.1739,dibaca dari figur,False
+RN-G2,loss,latih,12,1.1516,dibaca dari figur,False
+RN-G2,loss,latih,13,1.129,dibaca dari figur,False
+RN-G2,loss,latih,14,1.1059,tercetak,False
+RN-G2,loss,latih,15,1.0941,tercetak,False
+RN-G2,loss,validasi,1,1.6713,tercetak,False
+RN-G2,loss,validasi,2,1.3489,dibaca dari figur,False
+RN-G2,loss,validasi,3,1.3801,dibaca dari figur,False
+RN-G2,loss,validasi,4,1.3128,dibaca dari figur,False
+RN-G2,loss,validasi,5,1.2361,tercetak,False
+RN-G2,loss,validasi,6,1.2942,dibaca dari figur,False
+RN-G2,loss,validasi,7,1.2284,dibaca dari figur,False
+RN-G2,loss,validasi,8,1.1694,dibaca dari figur,False
+RN-G2,loss,validasi,9,1.178,dibaca dari figur,False
+RN-G2,loss,validasi,10,1.1137,tercetak,False
+RN-G2,loss,validasi,11,1.1066,dibaca dari figur,False
+RN-G2,loss,validasi,12,1.12,dibaca dari figur,False
+RN-G2,loss,validasi,13,1.078,tercetak,False
+RN-G2,loss,validasi,14,1.1899,tercetak,False
+RN-G2,loss,validasi,15,1.0839,tercetak,False
+RN-G2,akurasi,latih,1,0.2538,dibaca dari figur,False
+RN-G2,akurasi,latih,2,0.4136,dibaca dari figur,False
+RN-G2,akurasi,latih,3,0.4788,dibaca dari figur,False
+RN-G2,akurasi,latih,4,0.5056,dibaca dari figur,False
+RN-G2,akurasi,latih,5,0.5306,dibaca dari figur,False
+RN-G2,akurasi,latih,6,0.546,dibaca dari figur,False
+RN-G2,akurasi,latih,7,0.5653,dibaca dari figur,False
+RN-G2,akurasi,latih,8,0.5759,dibaca dari figur,False
+RN-G2,akurasi,latih,9,0.5905,dibaca dari figur,False
+RN-G2,akurasi,latih,10,0.6,dibaca dari figur,False
+RN-G2,akurasi,latih,11,0.6096,dibaca dari figur,False
+RN-G2,akurasi,latih,12,0.6222,dibaca dari figur,False
+RN-G2,akurasi,latih,13,0.6325,dibaca dari figur,False
+RN-G2,akurasi,latih,14,0.6346,dibaca dari figur,False
+RN-G2,akurasi,latih,15,0.6441,dibaca dari figur,False
+RN-G2,akurasi,validasi,1,0.4076,dibaca dari figur,False
+RN-G2,akurasi,validasi,2,0.5269,dibaca dari figur,False
+RN-G2,akurasi,validasi,3,0.5442,dibaca dari figur,False
+RN-G2,akurasi,validasi,4,0.5518,dibaca dari figur,False
+RN-G2,akurasi,validasi,5,0.573,dibaca dari figur,False
+RN-G2,akurasi,validasi,6,0.6209,dibaca dari figur,False
+RN-G2,akurasi,validasi,7,0.6022,dibaca dari figur,False
+RN-G2,akurasi,validasi,8,0.5598,dibaca dari figur,False
+RN-G2,akurasi,validasi,9,0.6517,dibaca dari figur,False
+RN-G2,akurasi,validasi,10,0.623,dibaca dari figur,False
+RN-G2,akurasi,validasi,11,0.6576,dibaca dari figur,False
+RN-G2,akurasi,validasi,12,0.6098,dibaca dari figur,False
+RN-G2,akurasi,validasi,13,0.6768,dibaca dari figur,False
+RN-G2,akurasi,validasi,14,0.5749,dibaca dari figur,False
+RN-G2,akurasi,validasi,15,0.6574,dibaca dari figur,False
+RN-G2,macro_f1,latih,1,0.2028,dibaca dari figur,False
+RN-G2,macro_f1,latih,2,0.3223,dibaca dari figur,False
+RN-G2,macro_f1,latih,3,0.3834,dibaca dari figur,True
+RN-G2,macro_f1,latih,4,0.4082,dibaca dari figur,False
+RN-G2,macro_f1,latih,5,0.4332,dibaca dari figur,False
+RN-G2,macro_f1,latih,6,0.4464,dibaca dari figur,False
+RN-G2,macro_f1,latih,7,0.463,dibaca dari figur,False
+RN-G2,macro_f1,latih,8,0.4762,dibaca dari figur,True
+RN-G2,macro_f1,latih,9,0.4964,dibaca dari figur,False
+RN-G2,macro_f1,latih,10,0.503,dibaca dari figur,False
+RN-G2,macro_f1,latih,11,0.5096,dibaca dari figur,False
+RN-G2,macro_f1,latih,12,0.5256,dibaca dari figur,True
+RN-G2,macro_f1,latih,13,0.5379,dibaca dari figur,False
+RN-G2,macro_f1,latih,14,0.5412,tercetak,False
+RN-G2,macro_f1,latih,15,0.5501,tercetak,False
+RN-G2,macro_f1,validasi,1,0.2771,tercetak,False
+RN-G2,macro_f1,validasi,2,0.4001,dibaca dari figur,False
+RN-G2,macro_f1,validasi,3,0.3818,dibaca dari figur,False
+RN-G2,macro_f1,validasi,4,0.4266,dibaca dari figur,False
+RN-G2,macro_f1,validasi,5,0.4526,tercetak,False
+RN-G2,macro_f1,validasi,6,0.4779,dibaca dari figur,False
+RN-G2,macro_f1,validasi,7,0.493,dibaca dari figur,False
+RN-G2,macro_f1,validasi,8,0.477,dibaca dari figur,False
+RN-G2,macro_f1,validasi,9,0.5147,dibaca dari figur,False
+RN-G2,macro_f1,validasi,10,0.5224,tercetak,False
+RN-G2,macro_f1,validasi,11,0.5427,dibaca dari figur,False
+RN-G2,macro_f1,validasi,12,0.5176,dibaca dari figur,False
+RN-G2,macro_f1,validasi,13,0.56916,tercetak,False
+RN-G2,macro_f1,validasi,14,0.4983,tercetak,False
+RN-G2,macro_f1,validasi,15,0.5553,tercetak,False

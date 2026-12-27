@@ -1,0 +1,4 @@
+# Alat pengujian. Tidak diperlukan untuk menjalankan aplikasi.
+-r requirements.txt
+pytest==9.0.2
+pypdf==7.4.2

@@ -1,0 +1,61 @@
+tag,kelas,status,recall_pct,n
+CN-O2,Atopic,terdeteksi,64.41,59
+CN-O2,Atopic,tidak terdeteksi,66.67,111
+CN-O2,Atopic,meragukan,,2
+CN-O2,BCC,terdeteksi,,0
+CN-O2,BCC,tidak terdeteksi,88.93,497
+CN-O2,BCC,meragukan,,0
+CN-O2,BKL,terdeteksi,,0
+CN-O2,BKL,tidak terdeteksi,82.9,310
+CN-O2,BKL,meragukan,,0
+CN-O2,Eczema,terdeteksi,61.65,133
+CN-O2,Eczema,tidak terdeteksi,64.89,94
+CN-O2,Eczema,meragukan,,2
+CN-O2,Nevi,terdeteksi,,0
+CN-O2,Nevi,tidak terdeteksi,93.89,1195
+CN-O2,Nevi,meragukan,,0
+CN-O2,Melanoma,terdeteksi,,0
+CN-O2,Melanoma,tidak terdeteksi,95.11,470
+CN-O2,Melanoma,meragukan,,0
+CN-O2,Psoriasis,terdeteksi,62.72,169
+CN-O2,Psoriasis,tidak terdeteksi,65.22,115
+CN-O2,Psoriasis,meragukan,87.5,8
+CN-O2,Seborrheic,terdeteksi,82.59,201
+CN-O2,Seborrheic,tidak terdeteksi,65.62,64
+CN-O2,Seborrheic,meragukan,100.0,9
+CN-O2,Tinea,terdeteksi,75.76,165
+CN-O2,Tinea,tidak terdeteksi,56.76,74
+CN-O2,Tinea,meragukan,66.67,6
+CN-O2,Warts,terdeteksi,71.95,164
+CN-O2,Warts,tidak terdeteksi,48.54,103
+CN-O2,Warts,meragukan,80.0,10
+RN-O2,Atopic,terdeteksi,61.02,59
+RN-O2,Atopic,tidak terdeteksi,55.86,111
+RN-O2,Atopic,meragukan,,2
+RN-O2,BCC,terdeteksi,,0
+RN-O2,BCC,tidak terdeteksi,89.34,497
+RN-O2,BCC,meragukan,,0
+RN-O2,BKL,terdeteksi,,0
+RN-O2,BKL,tidak terdeteksi,77.42,310
+RN-O2,BKL,meragukan,,0
+RN-O2,Eczema,terdeteksi,57.89,133
+RN-O2,Eczema,tidak terdeteksi,50.0,94
+RN-O2,Eczema,meragukan,,2
+RN-O2,Nevi,terdeteksi,,0
+RN-O2,Nevi,tidak terdeteksi,93.89,1195
+RN-O2,Nevi,meragukan,,0
+RN-O2,Melanoma,terdeteksi,,0
+RN-O2,Melanoma,tidak terdeteksi,89.36,470
+RN-O2,Melanoma,meragukan,,0
+RN-O2,Psoriasis,terdeteksi,56.21,169
+RN-O2,Psoriasis,tidak terdeteksi,57.39,115
+RN-O2,Psoriasis,meragukan,62.5,8
+RN-O2,Seborrheic,terdeteksi,83.08,201
+RN-O2,Seborrheic,tidak terdeteksi,62.5,64
+RN-O2,Seborrheic,meragukan,88.89,9
+RN-O2,Tinea,terdeteksi,76.36,165
+RN-O2,Tinea,tidak terdeteksi,59.46,74
+RN-O2,Tinea,meragukan,100.0,6
+RN-O2,Warts,terdeteksi,68.9,164
+RN-O2,Warts,tidak terdeteksi,54.37,103
+RN-O2,Warts,meragukan,80.0,10

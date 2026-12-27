@@ -1,0 +1,13 @@
+tag,metode,status,detik,fraksi_sah,galat_probabilitas_maks
+CN-O2,Grad-CAM++,ok,0.161457,3,0.0
+CN-O2,LIME,ok,6.509702,3,0.0
+CN-O2,SHAP,ok,11.557914,3,0.0
+CN-O2,Grad-CAM++,ok,0.013857,3,0.0
+CN-O2,LIME,ok,3.639618,3,0.0
+CN-O2,SHAP,ok,2.388851,3,0.0
+RN-O2,Grad-CAM++,ok,0.014064,3,0.0
+RN-O2,LIME,ok,3.922189,3,0.0
+RN-O2,SHAP,ok,2.626462,3,0.0
+RN-O2,Grad-CAM++,ok,0.008494,3,0.0
+RN-O2,LIME,ok,5.074233,3,0.0
+RN-O2,SHAP,ok,3.038581,3,0.0

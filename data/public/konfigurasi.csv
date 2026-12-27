@@ -1,0 +1,9 @@
+tag,arsitektur,kode,kondisi,tahap,pelatihan,induk,lr,epoch_maks,epoch_dijalankan,epoch_terbaik,param_total,param_dilatih,f1_validasi,loss_validasi,celah_f1_pp,tanda_overfitting,n,accuracy,balanced,macro_precision,macro_recall,macro_f1,weighted_f1,top3,auc_ovr_macro,ms_per_image,batch,pilihan_validasi
+CN-O1,ConvNeXt-Tiny,CN,original,1,head-only,ImageNet,0.001,20,16,11,27827818,9226,0.69459,0.82822,2.99,ada,3961,0.7594,0.6889,0.67817,0.6889,0.67643,0.76175,0.95203,0.96689,2.62762,32,False
+CN-O2,ConvNeXt-Tiny,CN,original,2,partial fine-tuning,CN-O1,1e-05,15,15,15,27827818,14298634,0.7644,0.73468,17.29,ada,3961,0.82681,0.76531,0.75992,0.76531,0.76121,0.82775,0.96996,0.97886,2.27398,32,True
+CN-G1,ConvNeXt-Tiny,CN,guard,1,head-only,ImageNet,0.001,20,14,9,27827818,9226,0.67219,0.89003,2.25,ada,3961,0.74703,0.65957,0.65726,0.65957,0.65308,0.74431,0.94294,0.96219,2.38146,32,False
+CN-G2,ConvNeXt-Tiny,CN,guard,2,partial fine-tuning,CN-G1,1e-05,15,15,15,27827818,14298634,0.74299,0.77935,16.27,ada,3961,0.79601,0.72766,0.7185,0.72766,0.72221,0.79702,0.96011,0.97389,2.42671,32,False
+RN-O1,ResNet50,RN,original,1,head-only,ImageNet,0.001,20,16,11,23528522,20490,0.6793,0.86107,6.43,ada,3961,0.74375,0.66881,0.66184,0.66881,0.66376,0.74598,0.95203,0.96372,2.63334,32,False
+RN-O2,ResNet50,RN,original,2,partial fine-tuning,RN-O1,1e-05,15,15,15,23528522,14985226,0.74062,0.89842,23.64,ada,3961,0.80333,0.73219,0.73266,0.73219,0.73168,0.8026,0.96238,0.97297,2.65928,32,True
+RN-G1,ResNet50,RN,guard,1,head-only,ImageNet,0.001,20,17,12,23528522,20490,0.3486,1.77031,-5.83,belum jelas,3961,0.48826,0.40086,0.39048,0.40086,0.35606,0.47883,0.76117,0.88059,2.44141,32,False
+RN-G2,ResNet50,RN,guard,2,partial fine-tuning,RN-G1,1e-05,15,15,13,23528522,14985226,0.56916,1.078,-3.04,ada,3961,0.66852,0.55963,0.55166,0.55963,0.55121,0.66553,0.91214,0.94186,2.45327,32,False

@@ -1,0 +1,24 @@
+# Python 3.12. Versi dipin supaya prediksi dan peta XAI sama dengan yang diuji.
+streamlit==1.69.0
+numpy==2.2.6
+pandas==2.3.3
+pillow==12.3.0
+scipy==1.16.3
+scikit-learn==1.7.2
+scikit-image==0.25.2
+opencv-python-headless==4.11.0.86
+numba==0.68.1
+lime==0.2.0.1
+shap==0.48.0
+plotly==7.3.0
+reportlab==5.1.0
+requests>=2.32
+
+# PyTorch versi CPU, diambil langsung dari pytorch.org. Versi bawaan PyPI untuk Linux memuat pustaka CUDA sekitar 3 GB
+# yang tidak terpakai dan dapat menggagalkan pemasangan di Streamlit Community Cloud.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp312-cp312-win_amd64.whl ; sys_platform == "win32"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp312-cp312-win_amd64.whl ; sys_platform == "win32"
+torch==2.8.0 ; sys_platform == "darwin" or platform_machine == "aarch64"
+torchvision==0.23.0 ; sys_platform == "darwin" or platform_machine == "aarch64"

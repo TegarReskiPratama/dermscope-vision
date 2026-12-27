@@ -1,0 +1,11 @@
+class_id,kelas,singkat,folder_dataset,arsip,lolos,dikeluarkan,train,validasi,test,bobot_ce,proksi_modalitas
+0,Atopic Dermatitis,Atopic,3. Atopic Dermatitis - 1.25k,1257,1149,108,805,172,172,2.2968,klinis
+1,Basal Cell Carcinoma,BCC,4. Basal Cell Carcinoma (BCC) 3323,3323,3316,7,2322,497,497,0.7963,dermoskopi
+2,Benign Keratosis-like Lesions,BKL,6. Benign Keratosis-like Lesions (BKL) 2624,2079,2065,14,1445,310,310,1.2795,dermoskopi
+3,Eczema,Eczema,1. Eczema 1677,1677,1526,151,1068,229,229,1.7312,klinis
+4,Melanocytic Nevi,Nevi,5. Melanocytic Nevi (NV) - 7970,7970,7967,3,5577,1195,1195,0.3315,dermoskopi
+5,Melanoma,Melanoma,2. Melanoma 15.75k,3140,3136,4,2196,470,470,0.8419,dermoskopi
+6,Psoriasis dan penyakit terkait,Psoriasis,7. Psoriasis pictures Lichen Planus and relate...,2055,1948,107,1364,292,292,1.3555,klinis
+7,Seborrheic Keratoses dan tumor jinak lain,Seborrheic,8. Seborrheic Keratoses and other Benign Tumor...,1847,1824,23,1276,274,274,1.449,klinis
+8,Tinea dan infeksi jamur lain,Tinea,9. Tinea Ringworm Candidiasis and other Fungal...,1702,1631,71,1141,245,245,1.6204,klinis
+9,Warts dan infeksi virus lain,Warts,10. Warts Molluscum and other Viral Infections...,2103,1850,253,1295,278,277,1.4277,klinis

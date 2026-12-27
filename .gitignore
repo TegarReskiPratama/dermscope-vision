@@ -1,0 +1,25 @@
+# Lingkungan dan cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Rahasia dan data privat
+.streamlit/secrets.toml
+.env
+.env.*
+data/private/
+
+# Bobot penelitian. Bagikan lewat GitHub Release, bukan lewat Git.
+models/CN/model.pt
+models/RN/model.pt
+rilis/
+
+# Hasil uji lokal
+hasil_eksternal/
+*.sementara
+
+# Notebook mentah memuat foto dan jalur komputer
+*.ipynb

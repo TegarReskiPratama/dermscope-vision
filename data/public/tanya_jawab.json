@@ -1,0 +1,52 @@
+[
+ {
+  "nomor": 1,
+  "pertanyaan": "Apa perbedaan kedua arsitektur?",
+  "jawaban": "ConvNeXt-Tiny memakai stem 4 × 4, blok depthwise dan LayerNorm. ResNet50 memakai stem 7 × 7, max pooling serta bottleneck residual dengan BatchNorm. Keduanya menghasilkan 10 logit. F1 makro test untuk pilihan validasi adalah CN-O2 0.761, RN-O2 0.732."
+ },
+ {
+  "nomor": 2,
+  "pertanyaan": "Mengapa memilih macro-F1?",
+  "jawaban": "Setiap kelas memiliki bobot sama dalam rerata F1. Pemilihan memakai validasi dan loss sebagai pemecah seri. Jumlah train per kelas berkisar 805–5577. Bobot loss dihitung dari train saja."
+ },
+ {
+  "nomor": 3,
+  "pertanyaan": "Bagaimana mengurangi kebocoran?",
+  "jawaban": "Hash identik diperiksa sebelum split. Kandidat pHash dan ID yang tersedia dikelompokkan menjadi 25615 grup. Template dan bobot kelas dipelajari dari train."
+ },
+ {
+  "nomor": 4,
+  "pertanyaan": "Mengapa pelatihan bertahap dan BatchNorm perlu dikendalikan?",
+  "jawaban": "Kepala beradaptasi dahulu, lalu blok terakhir dilatih dengan LR lebih kecil. Blok beku masuk mode evaluasi agar statistik BatchNorm tetap sama. Dampak fine-tuning pada F1 makro adalah CN-O2 terhadap CN-O1 +8.48 pp / CN-G2 terhadap CN-G1 +6.91 pp / RN-O2 terhadap RN-O1 +6.79 pp / RN-G2 terhadap RN-G1 +19.51 pp."
+ },
+ {
+  "nomor": 5,
+  "pertanyaan": "Seberapa andal deteksi watermark?",
+  "jawaban": "0 label jelas pada panel internal. Precision NA, recall NA. Tanpa acuan cukup, hasil tetap eksploratif."
+ },
+ {
+  "nomor": 6,
+  "pertanyaan": "Bagaimana menguji shortcut?",
+  "jawaban": "Bandingkan oklusi dan sisipan dengan lima kontrol per citra. Periksa lokasi di luar guard dan perubahan macro-F1. **RN-G2 vs RN-O2** · Δ macro-F1 -18.05 pp. Respons absolut setelah dikurangi kontrol lebih kecil untuk sisipan bergeser (Δ -0.0635, IK 95% [-0.1135, -0.0161], n=100). Interval tidak mencakup nol pada sampel ini."
+ },
+ {
+  "nomor": 7,
+  "pertanyaan": "Apa yang dijelaskan Grad-CAM++?",
+  "jawaban": "Bobot kanal berasal dari gradien target pada fitur spasial akhir. Area terang menunjukkan dukungan positif beresolusi kasar."
+ },
+ {
+  "nomor": 8,
+  "pertanyaan": "Apa arti warna pada LIME?",
+  "jawaban": "Merah menunjukkan segmen dengan koefisien lokal positif, biru negatif. Hasil dipengaruhi segmentasi dan cara mengganti segmen."
+ },
+ {
+  "nomor": 9,
+  "pertanyaan": "Apa acuan SHAP?",
+  "jawaban": "Citra buram dengan kernel 31 × 31. Kontribusi bertanda menguraikan selisih probabilitas target terhadap acuan dengan anggaran 500 evaluasi."
+ },
+ {
+  "nomor": 10,
+  "pertanyaan": "Bagaimana memastikan prediksi deployment konsisten?",
+  "jawaban": "Paket menyimpan state_dict, guard dan kontrak RGB serta label. Setelah reload CPU, galat terukur maksimum 0.00e+00 dengan toleransi 1.0e-04."
+ }
+]

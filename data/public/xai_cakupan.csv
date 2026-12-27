@@ -1,0 +1,7 @@
+tag,metode,citra,diminta,sah,gagal,degenerat
+CN-O2,Grad-CAM++,20,100,100,0,0
+CN-O2,LIME,20,100,100,0,0
+CN-O2,SHAP,20,100,100,0,0
+RN-O2,Grad-CAM++,20,100,100,0,0
+RN-O2,LIME,20,100,100,0,0
+RN-O2,SHAP,20,100,100,0,0

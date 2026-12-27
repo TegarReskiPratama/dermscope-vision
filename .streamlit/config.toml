@@ -1,0 +1,59 @@
+# Tampilan dan perilaku server DermScope Vision. Berkas ini ikut dibaca di Streamlit Community Cloud.
+
+[server]
+enableStaticServing = true
+maxUploadSize = 40          # MiB per unggahan. Batas per foto diperiksa lagi di core/praproses.py
+showEmailPrompt = false     # tanpa ini, pemakaian pertama di komputer baru berhenti menunggu alamat email
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"   # pengunjung tidak melihat jejak galat, detail tetap ada di log server
+
+[theme]
+base = "light"
+primaryColor = "#2156CE"
+backgroundColor = "#F6F9FD"
+secondaryBackgroundColor = "#E9F0FB"
+textColor = "#13233B"
+linkColor = "#1B49B4"
+borderColor = "#D5E0F0"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+buttonRadius = "full"
+font = "'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif"
+headingFont = "'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif"
+codeFont = "'JetBrains Mono', Consolas, monospace"
+baseFontSize = 16
+headingFontSizes = ["2.35rem", "1.6rem", "1.25rem", "1.08rem", "1rem", "0.9rem"]
+headingFontWeights = [800, 750, 700, 700, 700, 700]
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 750
+paddingTop = "1.1rem"
+paddingBottom = "4rem"
+blueColor = "#2156CE"
+violetColor = "#6D4BD8"
+orangeColor = "#D9602B"
+chartCategoricalColors = ["#2156CE", "#D9602B", "#0B8FA3", "#D23F77", "#6D4BD8"]
+chartSequentialColors = ["#EEF4FF", "#DCE8FF", "#C1D6FF", "#9DBDFB", "#769FF3", "#5282E6", "#3468DA", "#2156CE", "#17419F", "#0C2A6B"]
+chartDivergingColors = ["#B4481A", "#D9602B", "#EE8F62", "#F6BFA2", "#F6E7DF", "#E3EAF7", "#ADC5F6", "#7BA0EF", "#4577DD", "#2156CE"]
+dataframeHeaderBackgroundColor = "#EDF3FC"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/PlusJakartaSans.woff2"
+weight = "200 800"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/JetBrainsMono.woff2"
+weight = "100 800"
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF3FC"
+borderColor = "#D5E0F0"

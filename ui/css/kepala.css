@@ -1,0 +1,8 @@
+.kepala{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;background:#08162B;color:#fff;font-family:var(--st-font),"Plus Jakarta Sans",system-ui,sans-serif;min-height:228px;display:flex;align-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.isi{padding:30px 40px 32px;max-width:min(62ch,56%)}
+.jejak{margin:0 0 10px;font-size:14px;font-weight:650;color:#FFB184}
+h1{margin:0 0 10px;font-size:clamp(28px,3.3vw,44px);line-height:1.1;letter-spacing:-.028em;font-weight:800;text-wrap:balance}
+.utama{margin:0;font-size:16px;line-height:1.6;color:#D2E0F8;text-wrap:pretty}
+.fakta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0;list-style:none} .fakta li{display:flex;align-items:baseline;gap:8px;font-size:14px;color:#BFD0EE} .fakta b{white-space:nowrap;font-size:21px;font-weight:750;color:#fff;letter-spacing:-.015em}
+@media (max-width:760px){.kepala{min-height:0;border-radius:20px}.isi{max-width:none;padding:26px 22px 26px}.utama{font-size:15.5px}.fakta{gap:8px 20px}}

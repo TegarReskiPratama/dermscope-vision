@@ -1,0 +1,14 @@
+{
+  "name": "dermscope-vision-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run hero && npm run ui",
+    "hero": "esbuild src/hero.js --bundle --minify --format=esm --legal-comments=none --outfile=../../static/js/hero.js",
+    "ui": "esbuild src/ui/index.js --bundle --minify --format=esm --legal-comments=none --outfile=../../static/js/ui.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

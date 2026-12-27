@@ -1,0 +1,98 @@
+[
+ {
+  "berkas": "psoriasis.jpg",
+  "judul": "Psoriasis",
+  "label_sumber": "Psoriasis",
+  "class_id": 6,
+  "cakupan": "dalam",
+  "sumber": "Skin Condition Image Network (SCIN), Google LLC",
+  "lisensi": "SCIN Data Use License",
+  "tautan": "https://github.com/google-research-datasets/scin",
+  "tautan_lisensi": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "eksim-1.jpg",
+  "judul": "Eczema",
+  "label_sumber": "Eczema",
+  "class_id": 3,
+  "cakupan": "dalam",
+  "sumber": "Skin Condition Image Network (SCIN), Google LLC",
+  "lisensi": "SCIN Data Use License",
+  "tautan": "https://github.com/google-research-datasets/scin",
+  "tautan_lisensi": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "perubahan": "Diperkecil dan dipotong, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "eksim-2.jpg",
+  "judul": "Eczema",
+  "label_sumber": "Eczema",
+  "class_id": 3,
+  "cakupan": "dalam",
+  "sumber": "Skin Condition Image Network (SCIN), Google LLC",
+  "lisensi": "SCIN Data Use License",
+  "tautan": "https://github.com/google-research-datasets/scin",
+  "tautan_lisensi": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "tinea.jpg",
+  "judul": "Tinea",
+  "label_sumber": "Tinea",
+  "class_id": 8,
+  "cakupan": "dalam",
+  "sumber": "Skin Condition Image Network (SCIN), Google LLC",
+  "lisensi": "SCIN Data Use License",
+  "tautan": "https://github.com/google-research-datasets/scin",
+  "tautan_lisensi": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "perubahan": "Diperkecil dan dipotong, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "kutil.jpg",
+  "judul": "Verruca vulgaris",
+  "label_sumber": "Verruca vulgaris",
+  "class_id": 9,
+  "cakupan": "dalam",
+  "sumber": "Skin Condition Image Network (SCIN), Google LLC",
+  "lisensi": "SCIN Data Use License",
+  "tautan": "https://github.com/google-research-datasets/scin",
+  "tautan_lisensi": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "moluskum.jpg",
+  "judul": "Molluscum contagiosum",
+  "label_sumber": "Molluscum contagiosum",
+  "class_id": 9,
+  "cakupan": "dalam",
+  "sumber": "Skin Condition Image Network (SCIN), Google LLC",
+  "lisensi": "SCIN Data Use License",
+  "tautan": "https://github.com/google-research-datasets/scin",
+  "tautan_lisensi": "https://github.com/google-research-datasets/scin/blob/main/LICENSE",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "kucing.jpg",
+  "judul": "Kucing",
+  "label_sumber": "Bukan foto kulit",
+  "class_id": null,
+  "cakupan": "luar",
+  "sumber": "thatredhead4 di Flickr, lewat Open Images V7",
+  "lisensi": "CC BY 2.0",
+  "tautan": "https://www.flickr.com/photos/40850489@N03/4697468468",
+  "tautan_lisensi": "https://creativecommons.org/licenses/by/2.0/",
+  "perubahan": "Diperkecil, disimpan ulang sebagai JPEG tanpa metadata"
+ },
+ {
+  "berkas": "grafik.png",
+  "judul": "Grafik",
+  "label_sumber": "Bukan foto kulit",
+  "class_id": null,
+  "cakupan": "luar",
+  "sumber": "Dibuat proyek ini dari data penelitian",
+  "lisensi": "Bagian dari proyek ini",
+  "tautan": null,
+  "tautan_lisensi": null,
+  "perubahan": "Tidak ada"
+ }
+]

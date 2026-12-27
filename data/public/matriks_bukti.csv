@@ -1,0 +1,36 @@
+tahap,sel,berkas,status
+Pemeriksaan lingkungan,14,metadata/preflight.csv,ADA
+Pemetaan kelas,16,metadata/kelas.csv,ADA
+Pembersihan data,18,audit/manifest.csv,ADA
+Kandidat citra mirip,24,audit/kandidat_mirip.csv,ADA
+Cek irisan grup,27,splits/irisan.csv,ADA
+Kalibrasi watermark,38,watermark/decoy_calibration.csv,ADA
+Penilaian internal,50,watermark/internal.json,ADA
+Dukungan guard,52,watermark/guard.json,ADA
+Uji proyeksi dan logit,65,watermark/uji_guard.csv,ADA
+Batas augmentasi,67,audit/augmentasi.json,ADA
+Parameter aktif,74,metadata/model.csv,ADA
+Estimasi pelatihan,83,logs/estimasi_waktu.csv,ADA
+CN-O1,87,checkpoints/CN-O1/best.pt,ADA
+CN-O2,90,checkpoints/CN-O2/best.pt,ADA
+CN-G1,93,checkpoints/CN-G1/best.pt,ADA
+CN-G2,96,checkpoints/CN-G2/best.pt,ADA
+RN-O1,99,checkpoints/RN-O1/best.pt,ADA
+RN-O2,102,checkpoints/RN-O2/best.pt,ADA
+RN-G1,105,checkpoints/RN-G1/best.pt,ADA
+RN-G2,108,checkpoints/RN-G2/best.pt,ADA
+Pemilihan validasi,111,metadata/pilihan_validasi.json,ADA
+Pilot validasi XAI,123,xai/9b273b951b78/validation_pilot.csv,ADA
+Evaluasi test,130,evaluation/metrik.csv,ADA
+Interval berpasangan,147,evaluation/delta_Arsitektur.csv,ADA
+Sensitivitas kontrol,156,evaluation/intervensi/ringkasan.csv,ADA
+Guard dan original,157,evaluation/intervensi/efek_guard.csv,ADA
+Fidelity dan stabilitas,168,xai/9b273b951b78/summary.csv,ADA
+Grad-CAM++,181,figures/xai_grad-campp.png,ADA
+LIME,183,figures/xai_lime.png,ADA
+SHAP,185,figures/xai_shap.png,ADA
+Aplikasi Streamlit,196,deployment/app.py,ADA
+Dependensi aplikasi,196,deployment/requirements.txt,ADA
+Paket CPU,196,evaluation/reload_cpu.csv,ADA
+Ringkasan,201,ringkasan.md,ADA
+Pertanyaan UAP,203,latihan_uap.md,ADA

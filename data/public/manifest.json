@@ -1,0 +1,706 @@
+{
+ "versi": 1,
+ "dibuat": "2026-12-27",
+ "run": "01_da4ec591c01c",
+ "protokol": "UAP-2.2-final-1",
+ "sumber": {
+  "nama": "UAP_Klasifikasi_Penyakit_Kulit_ConvNeXtTiny_ResNet50_XAI.ipynb",
+  "sel": 210,
+  "bytes": 16836344,
+  "sha256": "9ba3dcbd4fc2be7a0eabc483adc5a6b6cd13e0c39eab52732ffa955053d60d8c",
+  "indeks_sel": "mulai 0 seperti nb.cells"
+ },
+ "presisi": "mengikuti angka yang tercetak di notebook",
+ "berkas": [
+  {
+   "berkas": "kelas.csv",
+   "bytes": 1221,
+   "sha256": "da55948dbf4f7a3ce2fe2bc83d3f982182ee709b29c56163df2f9ac9dc93b742",
+   "baris": 10,
+   "kolom": [
+    "class_id",
+    "kelas",
+    "singkat",
+    "folder_dataset",
+    "arsip",
+    "lolos",
+    "dikeluarkan",
+    "train",
+    "validasi",
+    "test",
+    "bobot_ce",
+    "proksi_modalitas"
+   ],
+   "sel": [
+    15,
+    18,
+    26,
+    69
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "citra",
+   "judul": "Kelas, pembersihan, pembagian data, dan bobot loss"
+  },
+  {
+   "berkas": "irisan_split.csv",
+   "bytes": 103,
+   "sha256": "39b85cd5534668985c921553d6e1f29120ab32f08033eb97f8ed755ee23a062e",
+   "baris": 3,
+   "kolom": [
+    "split_a",
+    "split_b",
+    "image_id",
+    "sha256",
+    "group_id"
+   ],
+   "sel": [
+    26
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "irisan",
+   "judul": "Pemeriksaan irisan antar split"
+  },
+  {
+   "berkas": "konfigurasi.csv",
+   "bytes": 1860,
+   "sha256": "26ba744cb89d687ae11cdc4c720a789eb693f7b3b7bc3be62467f410dc7ed095",
+   "baris": 8,
+   "kolom": [
+    "tag",
+    "arsitektur",
+    "kode",
+    "kondisi",
+    "tahap",
+    "pelatihan",
+    "induk",
+    "lr",
+    "epoch_maks",
+    "epoch_dijalankan",
+    "epoch_terbaik",
+    "param_total",
+    "param_dilatih",
+    "f1_validasi",
+    "loss_validasi",
+    "celah_f1_pp",
+    "tanda_overfitting",
+    "n",
+    "accuracy",
+    "balanced",
+    "macro_precision",
+    "macro_recall",
+    "macro_f1",
+    "weighted_f1",
+    "top3",
+    "auc_ovr_macro",
+    "ms_per_image",
+    "batch",
+    "pilihan_validasi"
+   ],
+   "sel": [
+    73,
+    86,
+    87,
+    89,
+    90,
+    92,
+    93,
+    95,
+    96,
+    98,
+    99,
+    101,
+    102,
+    104,
+    105,
+    107,
+    108,
+    110,
+    129
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "proporsi 0–1, pp, ms/citra",
+   "judul": "Delapan konfigurasi, validasi, dan metrik test"
+  },
+  {
+   "berkas": "per_kelas.csv",
+   "bytes": 5665,
+   "sha256": "13e071c85ed1e62c94145baa9e6e7de0d32e825af19102ab770cb6089ed7709d",
+   "baris": 80,
+   "kolom": [
+    "tag",
+    "class_id",
+    "kelas",
+    "n",
+    "tp",
+    "fp",
+    "fn",
+    "tn",
+    "precision",
+    "recall",
+    "f1",
+    "fpr"
+   ],
+   "sel": [
+    133,
+    136,
+    138
+   ],
+   "jenis": "analisis tambahan dari matriks konfusi",
+   "satuan": "proporsi 0–1",
+   "judul": "Precision, recall, F1, TP, FP, FN per kelas untuk 8 konfigurasi"
+  },
+  {
+   "berkas": "matriks_konfusi.csv",
+   "bytes": 26842,
+   "sha256": "9b8d0116be52fa41e33c0714021c6b33e4734c9d8363292b30d318fe1a90d50c",
+   "baris": 800,
+   "kolom": [
+    "tag",
+    "aktual_id",
+    "aktual",
+    "prediksi_id",
+    "prediksi",
+    "jumlah",
+    "proporsi_kelas"
+   ],
+   "sel": [
+    136,
+    138
+   ],
+   "jenis": "hasil eksperimen (dibaca dari figur, terverifikasi)",
+   "satuan": "citra",
+   "judul": "Matriks konfusi 8 konfigurasi"
+  },
+  {
+   "berkas": "kontras.csv",
+   "bytes": 980,
+   "sha256": "bbeb0825e690ddcb41b0b3ca53d823c71c1cd2818464303d9afc63d370ef5395",
+   "baris": 12,
+   "kolom": [
+    "jenis",
+    "A",
+    "B",
+    "n",
+    "delta_acc_pp",
+    "acc_lo",
+    "acc_hi",
+    "delta_bal_pp",
+    "delta_f1_pp",
+    "f1_lo",
+    "f1_hi"
+   ],
+   "sel": [
+    146
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "poin persentase (B − A)",
+   "judul": "Kontras berpasangan dengan interval bootstrap grup 95%"
+  },
+  {
+   "berkas": "kurva_pelatihan.csv",
+   "bytes": 38868,
+   "sha256": "52c6e5bf2b50121f06299429c35a8cba646f12f75649ac9e7048904a986f11ec",
+   "baris": 738,
+   "kolom": [
+    "tag",
+    "metrik",
+    "bagian",
+    "epoch",
+    "nilai",
+    "asal",
+    "terhalang"
+   ],
+   "sel": [
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105,
+    108,
+    86,
+    89,
+    92,
+    95,
+    98,
+    101,
+    104,
+    107
+   ],
+   "jenis": "tercetak di log atau dibaca dari figur (kolom asal)",
+   "satuan": "loss, proporsi 0–1",
+   "judul": "Kurva loss, akurasi, dan macro-F1 per epoch",
+   "catatan": "Pembacaan figur diuji pada 114 titik yang juga tercetak. Selisih terbesar 0,0037 untuk loss dan 0,0017 untuk macro-F1."
+  },
+  {
+   "berkas": "wm_prevalensi.csv",
+   "bytes": 1602,
+   "sha256": "ca4d2c73549cfe9b80c3204a9ba4e4058aa18828d043a9112527189763fb6a2e",
+   "baris": 30,
+   "kolom": [
+    "class_id",
+    "split",
+    "terdeteksi",
+    "tidak_terdeteksi",
+    "meragukan",
+    "kelas",
+    "n",
+    "terdeteksi_pct"
+   ],
+   "sel": [
+    126
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "citra, persen",
+   "judul": "Status deteksi watermark per kelas dan split"
+  },
+  {
+   "berkas": "wm_cakupan.csv",
+   "bytes": 174,
+   "sha256": "e5da6a84e4bbfe083c8222ce152a664349784737d7c1088793cfe56d2f773ad1",
+   "baris": 2,
+   "kolom": [
+    "split",
+    "terdeteksi",
+    "n_mask",
+    "mask_tercakup",
+    "tercakup_penuh",
+    "n_grup",
+    "menonjol_tercakup",
+    "luas_guard"
+   ],
+   "sel": [
+    56
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "proporsi 0–1",
+   "judul": "Cakupan mask kandidat dan piksel menonjol di dalam guard"
+  },
+  {
+   "berkas": "guard_proyeksi.csv",
+   "bytes": 186,
+   "sha256": "8361e802f11739bc2f7d46d38325771be587f713f9da80b846789e6f0de2fd18",
+   "baris": 2,
+   "kolom": [
+    "arsitektur",
+    "stem",
+    "keluaran",
+    "rf",
+    "langkah",
+    "padding",
+    "fraksi_stem",
+    "fraksi_akhir"
+   ],
+   "sel": [
+    62
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "proporsi 0–1",
+   "judul": "Proyeksi guard ke fitur awal"
+  },
+  {
+   "berkas": "guard_uji_kontrak.csv",
+   "bytes": 114,
+   "sha256": "c9d6af432b0f07f756f545de322d0f6193920737a4afe9bbc95875f5b4391237",
+   "baris": 2,
+   "kolom": [
+    "arsitektur",
+    "sumber",
+    "asli_dalam",
+    "guard_dalam",
+    "guard_luar"
+   ],
+   "sel": [
+    64
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "perubahan logit maksimum",
+   "judul": "Uji perubahan piksel di dalam dan luar guard"
+  },
+  {
+   "berkas": "akurasi_status.csv",
+   "bytes": 245,
+   "sha256": "435f2497d5ef00109a6796800d59e01c7b9ac6f1a4ea40bd5aa6b23ca15b59b4",
+   "baris": 3,
+   "kolom": [
+    "status",
+    "n",
+    "CN-O1",
+    "CN-O2",
+    "CN-G1",
+    "CN-G2",
+    "RN-O1",
+    "RN-O2",
+    "RN-G1",
+    "RN-G2"
+   ],
+   "sel": [
+    143
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "akurasi 0–1",
+   "judul": "Akurasi test menurut status deteksi watermark"
+  },
+  {
+   "berkas": "akurasi_modalitas.csv",
+   "bytes": 268,
+   "sha256": "999567ee73b8dfb9875c777c716bbce0621eebb5ecc363dca4f10552daecdf22",
+   "baris": 4,
+   "kolom": [
+    "sumber",
+    "kelompok",
+    "n",
+    "CN-O1",
+    "CN-O2",
+    "CN-G1",
+    "CN-G2",
+    "RN-O1",
+    "RN-O2",
+    "RN-G1",
+    "RN-G2"
+   ],
+   "sel": [
+    143
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "akurasi 0–1",
+   "judul": "Akurasi test menurut proksi modalitas"
+  },
+  {
+   "berkas": "recall_status_kelas.csv",
+   "bytes": 1996,
+   "sha256": "d6e54861aa11a873cc9cc73d4a57b8c300941835f498c7929366c50a87f6346b",
+   "baris": 60,
+   "kolom": [
+    "tag",
+    "kelas",
+    "status",
+    "recall_pct",
+    "n"
+   ],
+   "sel": [
+    143
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "persen",
+   "judul": "Recall per kelas menurut status deteksi"
+  },
+  {
+   "berkas": "intervensi.csv",
+   "bytes": 1673,
+   "sha256": "ed7021e8ad4b8b6d9333f678f1deefa18db91581c32bdea0e3d64b6289ea9125",
+   "baris": 24,
+   "kolom": [
+    "tag",
+    "jenis",
+    "n",
+    "penurunan",
+    "absolut",
+    "absolut_kontrol",
+    "absolut_bersih",
+    "bersih_lo",
+    "bersih_hi",
+    "ganti_label",
+    "ganti_label_kontrol"
+   ],
+   "sel": [
+    155
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "perubahan probabilitas",
+   "judul": "Oklusi dan sisipan teks dibanding kontrol"
+  },
+  {
+   "berkas": "efek_guard.csv",
+   "bytes": 591,
+   "sha256": "eeb464c0f2548f46e880b694f95562f782c2a66b754fd1b41fda56151e55aa11",
+   "baris": 12,
+   "kolom": [
+    "original",
+    "guard",
+    "jenis",
+    "n",
+    "delta_bersih",
+    "delta_lo",
+    "delta_hi"
+   ],
+   "sel": [
+    156
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "selisih perubahan probabilitas",
+   "judul": "Efek guard pada respons terhadap intervensi"
+  },
+  {
+   "berkas": "xai_ringkasan.csv",
+   "bytes": 408,
+   "sha256": "2451920edebe2497c10243ab878b063646a863222787e19141cde13c41a35e41",
+   "baris": 6,
+   "kolom": [
+    "tag",
+    "metode",
+    "gain",
+    "n_gain",
+    "rho_seed",
+    "n_rho_seed",
+    "rho_kecerahan",
+    "n_rho_kecerahan",
+    "detik",
+    "n_detik"
+   ],
+   "sel": [
+    168
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "gain, Spearman, detik per peta",
+   "judul": "Fidelity, stabilitas, dan waktu XAI"
+  },
+  {
+   "berkas": "xai_massa_watermark.csv",
+   "bytes": 267,
+   "sha256": "7c645090af13a3c749131dea9f91fccbc7c15f5604f48d0af3684074ff433e70",
+   "baris": 6,
+   "kolom": [
+    "tag",
+    "metode",
+    "massa",
+    "luas",
+    "kelebihan",
+    "n"
+   ],
+   "sel": [
+    168
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "proporsi 0–1",
+   "judul": "Massa atribusi di dalam mask watermark otomatis"
+  },
+  {
+   "berkas": "xai_fraksi.csv",
+   "bytes": 528,
+   "sha256": "45cb98359707943edf2d13a9a3423af99608f66b51071129b6601f042945c32c",
+   "baris": 18,
+   "kolom": [
+    "tag",
+    "metode",
+    "fraksi",
+    "gain",
+    "n"
+   ],
+   "sel": [
+    170
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "fidelity gain",
+   "judul": "Fidelity gain menurut fraksi piksel yang diburamkan"
+  },
+  {
+   "berkas": "xai_cakupan.csv",
+   "bytes": 213,
+   "sha256": "fd599bc1a89c0e0743269b70ac58b523724fd53f665fc93cd35770c52e5d451c",
+   "baris": 6,
+   "kolom": [
+    "tag",
+    "metode",
+    "citra",
+    "diminta",
+    "sah",
+    "gagal",
+    "degenerat"
+   ],
+   "sel": [
+    166
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "peta",
+   "judul": "Cakupan peta XAI"
+  },
+  {
+   "berkas": "xai_subset.csv",
+   "bytes": 825,
+   "sha256": "c0d33704e6c4ca2525b6b86d1c1ccd04343e16c00f234a6ee770955933c7051e",
+   "baris": 20,
+   "kolom": [
+    "nomor",
+    "kelas",
+    "status_wm"
+   ],
+   "sel": [
+    161
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "citra",
+   "judul": "Subset 20 citra untuk evaluasi XAI"
+  },
+  {
+   "berkas": "xai_pilot.csv",
+   "bytes": 432,
+   "sha256": "4a0ff1646c27f673f5ba0a8c96194ec765d2d47776c5b0b5c49ec7efad0e4ed9",
+   "baris": 12,
+   "kolom": [
+    "tag",
+    "metode",
+    "status",
+    "detik",
+    "fraksi_sah",
+    "galat_probabilitas_maks"
+   ],
+   "sel": [
+    122
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "detik",
+   "judul": "Uji awal XAI sebelum test dibuka"
+  },
+  {
+   "berkas": "xai_galeri.csv",
+   "bytes": 187,
+   "sha256": "eb4f7379c2093d154f8f0afc117cff057a31a697dd8a00a7d070efaa01c83327",
+   "baris": 4,
+   "kolom": [
+    "tag",
+    "label_id",
+    "label",
+    "target_id",
+    "target",
+    "p_target",
+    "benar"
+   ],
+   "sel": [
+    176
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "probabilitas",
+   "judul": "Empat keputusan pada galeri XAI"
+  },
+  {
+   "berkas": "muat_ulang_cpu.csv",
+   "bytes": 220,
+   "sha256": "d1c146603c4afc806920d040a685cb5879ef77c3423711985031f611d730bb48",
+   "baris": 2,
+   "kolom": [
+    "tag",
+    "n",
+    "selisih_maks",
+    "toleransi",
+    "top1_sama",
+    "status_lime",
+    "status_shap",
+    "selisih_cam_maks",
+    "status_cam",
+    "status",
+    "ukuran_mib",
+    "presisi"
+   ],
+   "sel": [
+    195
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "selisih probabilitas, MiB",
+   "judul": "Verifikasi muat ulang paket di CPU"
+  },
+  {
+   "berkas": "estimasi_waktu.csv",
+   "bytes": 153,
+   "sha256": "9fe60d96d90358690822cd33bc1e392ee2daedb7d96e3ee72a0975ab067a95ae",
+   "baris": 4,
+   "kolom": [
+    "arsitektur",
+    "tahap",
+    "detik_per_epoch",
+    "epoch_maks",
+    "jam_semua_kondisi"
+   ],
+   "sel": [
+    82
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "detik, jam",
+   "judul": "Estimasi waktu pelatihan sebelum mulai"
+  },
+  {
+   "berkas": "pemeriksaan_awal.csv",
+   "bytes": 483,
+   "sha256": "ac2b74d2d176093a5381c2edea49df862389d3664cdd6ed118454d0a4f3ef785",
+   "baris": 12,
+   "kolom": [
+    "pemeriksaan",
+    "status",
+    "nilai",
+    "tindakan"
+   ],
+   "sel": [
+    13
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "status",
+   "judul": "Pemeriksaan lingkungan sebelum eksperimen"
+  },
+  {
+   "berkas": "pemeriksaan_akhir.csv",
+   "bytes": 853,
+   "sha256": "a5e070fa30e577c84687952322a1f4d1da35b2287f7932d50a8e14267cf237e9",
+   "baris": 16,
+   "kolom": [
+    "pemeriksaan",
+    "status",
+    "detail"
+   ],
+   "sel": [
+    206
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "status",
+   "judul": "Pemeriksaan akhir notebook"
+  },
+  {
+   "berkas": "matriks_bukti.csv",
+   "bytes": 1660,
+   "sha256": "4bd15d82b946cea6fa4b12c72c1745bd13a25704c4470cf88a16faa717ec3038",
+   "baris": 35,
+   "kolom": [
+    "tahap",
+    "sel",
+    "berkas",
+    "status"
+   ],
+   "sel": [
+    205
+   ],
+   "jenis": "hasil eksperimen",
+   "satuan": "status",
+   "judul": "Matriks 35 bukti pada folder run"
+  },
+  {
+   "berkas": "tanya_jawab.json",
+   "bytes": 2769,
+   "sha256": "897f03a0e17cae4c7298e1a0ab25a6a0bda94a79ed55dc4e7fa88164528f5028",
+   "sel": [
+    202
+   ],
+   "jenis": "hasil eksperimen",
+   "judul": "Sepuluh pertanyaan latihan UAP"
+  },
+  {
+   "berkas": "ringkasan.json",
+   "bytes": 1209,
+   "sha256": "1bbad2e784d1de04cab04717d57ffc59df7bbc7b3e37854cdea5159823d85c43",
+   "sel": [
+    5,
+    17,
+    23,
+    26,
+    32,
+    34,
+    37,
+    39,
+    51,
+    124,
+    145
+   ],
+   "jenis": "hasil eksperimen",
+   "judul": "Ringkasan run dan data"
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "versi": "gerbang-1",
+ "tanggal": "2026-12-27",
+ "tugas": "1 = foto kondisi kulit atau dermoskopi, 0 = selain itu",
+ "praproses": "EXIF, RGB, PIL bilinear 224 x 224, /255, normalisasi ImageNet",
+ "fitur": "torchvision mobilenet_v3_small, avgpool 576 dimensi",
+ "model": "rerata 3 kepala MLP 576-64-1",
+ "arah": "skor lebih besar berarti lebih mirip foto kulit",
+ "ambang": -0.351106,
+ "aturan_ambang": "kuantil 2% skor in-domain pada pembagian kalibrasi",
+ "calon": {
+  "regresi logistik C=0.001": {
+   "auroc_kalibrasi": 0.99734,
+   "ood_lolos_kalibrasi": 0.033
+  },
+  "regresi logistik C=0.003": {
+   "auroc_kalibrasi": 0.99797,
+   "ood_lolos_kalibrasi": 0.0282
+  },
+  "regresi logistik C=0.01": {
+   "auroc_kalibrasi": 0.99836,
+   "ood_lolos_kalibrasi": 0.0262
+  },
+  "regresi logistik C=0.03": {
+   "auroc_kalibrasi": 0.99845,
+   "ood_lolos_kalibrasi": 0.0223
+  },
+  "rerata 3 kepala MLP 576-64-1": {
+   "auroc_kalibrasi": 0.99881,
+   "ood_lolos_kalibrasi": 0.0243
+  }
+ },
+ "berkas": {
+  "fitur_mobilenet_v3_small.pt": "08982ac621c5cbfd8161cbe5a6a34bd7e800293fa4d8b3c8d2fffc4da12c8a74",
+  "gerbang.npz": "268bfbbe5b09b095107bc1c8f05130748d4489626476995af838f2a23142cce0"
+ },
+ "jumlah": {
+  "scin": {
+   "train": 2111,
+   "cal": 577,
+   "test": 911
+  },
+  "isic": {
+   "train": 1051,
+   "cal": 232,
+   "test": 422
+  },
+  "coco": {
+   "train": 2704,
+   "cal": 496,
+   "test": 0
+  },
+  "imagenet": {
+   "train": 869,
+   "cal": 131,
+   "test": 0
+  },
+  "body": {
+   "train": 778,
+   "cal": 203,
+   "test": 296
+  },
+  "openimages": {
+   "train": 0,
+   "cal": 0,
+   "test": 2200
+  },
+  "flowers": {
+   "train": 0,
+   "cal": 0,
+   "test": 600
+  },
+  "doc": {
+   "train": 560,
+   "cal": 140,
+   "test": 300
+  },
+  "flat": {
+   "train": 240,
+   "cal": 60,
+   "test": 150
+  }
+ },
+ "lisensi": {
+  "scin": "SCIN Data Use License, Google LLC",
+  "isic": "CC BY-NC 4.0",
+  "coco": "Ketentuan Flickr, anotasi CC BY 4.0",
+  "imagenet": "Ketentuan ImageNet, riset nonkomersial",
+  "body": "CC BY 2.0",
+  "openimages": "CC BY 2.0",
+  "flowers": "CC BY",
+  "doc": "Dibuat oleh skrip proyek",
+  "flat": "Dibuat oleh skrip proyek"
+ },
+ "uji": {
+  "kelas_positif": "foto kulit (in-domain)",
+  "auroc": 0.9987,
+  "n_in": 1333,
+  "n_ood": 3546,
+  "penerimaan_in": 0.982,
+  "ik_in": [
+   0.9733,
+   0.9879
+  ],
+  "ood_lolos": 0.0203,
+  "ik_ood": [
+   0.0162,
+   0.0255
+  ],
+  "per_sumber": {
+   "scin": {
+    "nama": "Foto kondisi kulit (SCIN)",
+    "peran": "in",
+    "n": 911,
+    "diterima": 887,
+    "proporsi_diterima": 0.9737,
+    "ik95": [
+     0.9611,
+     0.9822
+    ]
+   },
+   "isic": {
+    "nama": "Dermoskopi (ISIC 2018 Task 3, validasi dan uji)",
+    "peran": "in",
+    "n": 422,
+    "diterima": 422,
+    "proporsi_diterima": 1.0,
+    "ik95": [
+     0.991,
+     1.0
+    ]
+   },
+   "body": {
+    "nama": "Bagian tubuh tanpa label penyakit (Open Images)",
+    "peran": "out",
+    "n": 296,
+    "diterima": 34,
+    "proporsi_diterima": 0.1149,
+    "ik95": [
+     0.0834,
+     0.1562
+    ]
+   },
+   "openimages": {
+    "nama": "Objek dan pemandangan, sumber baru (Open Images)",
+    "peran": "out",
+    "n": 2200,
+    "diterima": 26,
+    "proporsi_diterima": 0.0118,
+    "ik95": [
+     0.0081,
+     0.0173
+    ]
+   },
+   "flowers": {
+    "nama": "Bunga, sumber baru (TF Flowers)",
+    "peran": "out",
+    "n": 600,
+    "diterima": 12,
+    "proporsi_diterima": 0.02,
+    "ik95": [
+     0.0115,
+     0.0346
+    ]
+   },
+   "doc": {
+    "nama": "Dokumen, grafik, dan tangkapan layar buatan",
+    "peran": "out",
+    "n": 300,
+    "diterima": 0,
+    "proporsi_diterima": 0.0,
+    "ik95": [
+     0.0,
+     0.0126
+    ]
+   },
+   "flat": {
+    "nama": "Bidang polos, gradien, dan derau buatan",
+    "peran": "out",
+    "n": 150,
+    "diterima": 0,
+    "proporsi_diterima": 0.0,
+    "ik95": [
+     0.0,
+     0.025
+    ]
+   }
+  },
+  "per_tipe_kulit": {
+   "FST1": {
+    "n": 117,
+    "diterima": 115,
+    "proporsi_diterima": 0.9829,
+    "ik95": [
+     0.9398,
+     0.9953
+    ]
+   },
+   "FST2": {
+    "n": 295,
+    "diterima": 289,
+    "proporsi_diterima": 0.9797,
+    "ik95": [
+     0.9563,
+     0.9906
+    ]
+   },
+   "FST3": {
+    "n": 253,
+    "diterima": 247,
+    "proporsi_diterima": 0.9763,
+    "ik95": [
+     0.9492,
+     0.9891
+    ]
+   },
+   "FST4": {
+    "n": 123,
+    "diterima": 115,
+    "proporsi_diterima": 0.935,
+    "ik95": [
+     0.8769,
+     0.9667
+    ]
+   },
+   "FST5": {
+    "n": 69,
+    "diterima": 68,
+    "proporsi_diterima": 0.9855,
+    "ik95": [
+     0.9224,
+     0.9974
+    ]
+   },
+   "FST6": {
+    "n": 13,
+    "diterima": 12,
+    "proporsi_diterima": 0.9231,
+    "ik95": [
+     0.6669,
+     0.9863
+    ]
+   }
+  }
+ },
+ "batas": [
+  "Bagian tubuh tanpa keluhan masih dapat lolos.",
+  "Penyakit kulit di luar 10 kelas tetap terlihat sebagai foto kulit bagi gerbang ini.",
+  "Diuji pada sumber terbuka, bukan pada foto dari klinik atau dataset pelatihan.",
+  "Penolakan 100% tidak dijamin."
+ ]
+}

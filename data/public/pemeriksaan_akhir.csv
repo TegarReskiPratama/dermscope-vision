@@ -1,0 +1,17 @@
+pemeriksaan,status,detail
+Kelengkapan,PASS,35 bukti tersedia
+Jumlah data,PASS,memenuhi ≥5.000
+Pemisahan,PASS,"ID, SHA-256 dan grup"
+Guard hasil train,PASS,Layak untuk ablasi fitur berdasarkan dukungan ...
+Anotasi,TINJAU,"0 label jelas, 0 mask acuan"
+CN-O2,PASS,"Induk, bobot, urutan serta label 3961 citra"
+CN-G2,PASS,"Induk, bobot, urutan serta label 3961 citra"
+RN-O2,PASS,"Induk, bobot, urutan serta label 3961 citra"
+CN-O1,PASS,"Induk, bobot, urutan serta label 3961 citra"
+RN-O1,PASS,"Induk, bobot, urutan serta label 3961 citra"
+CN-G1,PASS,"Induk, bobot, urutan serta label 3961 citra"
+RN-G2,PASS,"Induk, bobot, urutan serta label 3961 citra"
+RN-G1,PASS,"Induk, bobot, urutan serta label 3961 citra"
+Model × XAI,PASS,6/6 kombinasi memiliki peta informatif
+Cakupan XAI,PASS,0 peta gagal atau degenerat
+Ekspor,PASS,"Dua arsitektur, CPU terpisah"

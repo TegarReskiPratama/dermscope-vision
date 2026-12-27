@@ -1,0 +1,13 @@
+pemeriksaan,status,nilai,tindakan
+Python,PASS,3.12.10,
+Paket,PASS,17 tersedia,
+RAM,PASS,4.5 GiB tersedia,
+CUDA,PASS,NVIDIA GeForce RTX 4060 Laptop GPU · 12.6,
+VRAM,PASS,6.9/8.0 GiB,
+Seed,PASS,42,
+OCR lokal,WARNING,auto,Template saja. Konfirmasi mesin aktif saat audit.
+Integritas daftar,PASS,27153 berkas dan 10 kelas,
+ImageNet CN,PASS,convnext_tiny-983f1562.pth,
+ImageNet RN,PASS,resnet50-11ad3fa6.pth,
+Disk,PASS,"173.3 GiB bebas, ekstraksi tambahan 0.0 GiB",
+Cache RGB,PASS,auto,
