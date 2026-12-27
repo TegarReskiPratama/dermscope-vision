@@ -1,6 +1,7 @@
 # Versi dipin supaya prediksi dan peta XAI sama dengan yang diuji.
 # Python 3.12 memakai versi yang sama dengan lingkungan penelitian. Python 3.13 dan 3.14 memakai rilis terdekat yang
 # tersedia untuk keduanya, karena Streamlit Community Cloud dapat memilih Python terbaru saat aplikasi dibuat.
+# Perubahan pada berkas ini juga membuat Streamlit Community Cloud memulai ulang aplikasi.
 streamlit==1.69.0
 pandas==2.3.3
 pillow==12.3.0
