@@ -51,12 +51,13 @@ def evaluasi_xai():
 
 
 def demonstrasi():
-    siap = all(bobot.status(a).siap for a in ARSITEKTUR)
+    s = [bobot.status(a, tunggu=False) for a in ARSITEKTUR]
+    siap, diunduh = all(x.siap for x in s), any(x.kode == "menunggu" for x in s)
     a, b = tema.kolom(2, gap="large")
     with a:
         st.markdown("**Urutan yang disarankan**\n1. Buka Satu foto, pilih foto contoh, lalu jalankan analisis.\n2. Coba gambar yang bukan kulit untuk menunjukkan penolakan.\n3. Buka Penjelasan prediksi dan bandingkan ketiga peta.\n4. Unggah beberapa foto sekaligus dan unduh ringkasannya.")
     with b:
-        st.markdown(f"**Status.** {'Kedua model siap dipakai.' if siap else 'Bobot model belum dipasang, jadi demonstrasi hanya dapat menunjukkan pemeriksaan berkas, mutu foto, dan penolakan gambar di luar cakupan.'}")
+        st.markdown(f"**Status.** {'Kedua model siap dipakai.' if siap else 'Bobot model sedang diunduh dan siap dalam waktu sekitar satu menit.' if diunduh else 'Bobot model belum dipasang, jadi demonstrasi hanya dapat menunjukkan pemeriksaan berkas, mutu foto, dan penolakan gambar di luar cakupan.'}")
         with st.container(horizontal=True):
             tautan("satu-foto", "Satu foto")
             tautan("penjelasan-prediksi", "Penjelasan")

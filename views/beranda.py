@@ -52,8 +52,10 @@ for kol, slug, judul, ajakan, isi in zip(k, ("satu-foto", "banyak-foto", "kamera
         st.markdown(f"#### {judul}")
         st.markdown(isi)
         tautan(slug, ajakan)
-siap = [bobot.status(a) for a in ("CN", "RN")]
-if not all(s.siap for s in siap):
+siap = [bobot.status(a, tunggu=False) for a in ("CN", "RN")]
+if any(s.kode == "menunggu" for s in siap):
+    tema.warta("<b>Bobot model sedang diunduh.</b> Ini terjadi sekali setelah aplikasi bangun. Halaman foto siap dalam waktu sekitar satu menit.", tenang=True)
+elif not all(s.siap for s in siap):
     tema.warta("<b>Bobot model belum dipasang di aplikasi ini.</b> Pemeriksaan foto dan penolakan gambar di luar cakupan sudah berjalan. Nama kelas dan peta penjelasan muncul setelah berkas bobot hasil pelatihan ditambahkan.", tenang=True)
 tema.peringatan()
 st.caption(f"Seluruh angka berasal dari run {r['run']} dengan seed {r['seed']} dan {angka(r['test'])} citra uji.")

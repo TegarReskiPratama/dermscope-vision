@@ -34,7 +34,7 @@ datanya memang tidak pernah dibuat.
 | Peta Grad-CAM++, LIME, dan SHAP pada foto pengguna | Kedua syarat di atas | Tidak ada perintah tambahan |
 | Kurva pelatihan dengan nilai asli pada setiap epoch | `logs/CN-O1.csv` dan tujuh log konfigurasi lain di arsip yang sama | Ikut terpasang oleh `prepare_assets.py` |
 | Kurva ROC, diagram kalibrasi, ECE, log loss, dan skor Brier | `evaluation/CN-O2_prob.npz` dan `evaluation/RN-O2_prob.npz` di folder run | `tools\prepare_assets.py --source "D:\lokasi\01_da4ec591c01c" --rilis` |
-| Aplikasi online | Repositori GitHub, Release `bobot-v1`, dan akun Streamlit pemilik | [Panduan deploy](PANDUAN_DEPLOY.md) |
+| Aplikasi online | Bobot di Release `bobot-v1` dan tombol Deploy di akun Streamlit pemilik | [Panduan deploy](PANDUAN_DEPLOY.md) |
 
 Sebelum bobot dipasang, halaman foto tetap memeriksa gambar. Gambar asing ditolak, sedangkan foto kulit dijawab bahwa bobot belum
 terpasang. Aplikasi tidak menampilkan prediksi contoh sebagai gantinya.

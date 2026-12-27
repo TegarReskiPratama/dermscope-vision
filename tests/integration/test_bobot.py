@@ -1,7 +1,10 @@
 """Bobot hilang, rusak, tertukar, mode uji, dan unduhan dari release pengelola."""
 
 import hashlib
+import io
 import json
+import threading
+import zipfile
 
 import pytest
 import requests
@@ -167,6 +170,129 @@ def test_unduhan_melewati_batas_dihentikan(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
-def test_tanpa_secrets_tidak_ada_unduhan(unduhan, monkeypatch):
+def test_tanpa_sumber_tidak_ada_unduhan(unduhan, monkeypatch):
     monkeypatch.setattr(bobot, "_rahasia", dict)
     assert bobot.status("CN").kode == "tidak_ada" and not unduhan["panggilan"] and st.secrets is not None
+
+
+# ── Arsip hasil pelatihan di Release, tanpa Secrets ─────────────────────────────────────────────────────────
+ISI_RN = b"bobot-tiruan-resnet" * 900
+SHA_RN = hashlib.sha256(ISI_RN).hexdigest()
+ARSIP = "hasil_penuh.zip"
+
+
+def arsip(isi: dict[str, bytes], cara=zipfile.ZIP_STORED) -> bytes:
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", cara) as z:
+        for n, v in isi.items():
+            z.writestr(n, v)
+    return b.getvalue()
+
+
+UTUH = {"deployment/CN/model.pt": ISI, "deployment/RN/model.pt": ISI_RN, "deployment/CN/inference.py": b"raise SystemExit", "ringkasan.md": b"catatan"}
+
+
+@pytest.fixture
+def release(unduhan, tmp_path, monkeypatch):
+    """Seperti ``unduhan``, tetapi asalnya dari models/sumber.json dan kedua model punya config."""
+    rahasia = {}
+    monkeypatch.setattr(bobot, "_rahasia", lambda: rahasia)
+    model = tmp_path / "models"
+    tulis_json(model / "sumber.json", dict(repo="akun/proyek", tag="bobot-v1", CN="CN-O2.pt", RN="RN-O2.pt", arsip=ARSIP))
+    tulis_json(model / "RN" / "config.json", config("RN", SHA_RN, mode="EKSPERIMEN PENUH"))
+    return unduhan | dict(rahasia=rahasia, model=model)
+
+
+TIDAK_ADA = Jawaban(status=404, url="https://github.com/akun/proyek/releases/download/bobot-v1/CN-O2.pt")
+
+
+@pytest.mark.parametrize("awalan", ["", "01_da4ec591c01c/"])
+def test_arsip_utuh_mengisi_kedua_model_dengan_satu_unduhan(release, awalan):
+    release["jawaban"] += [TIDAK_ADA, Jawaban(isi=arsip({awalan + n: v for n, v in UTUH.items()}))]
+    assert bobot.status("CN").siap and bobot.status("RN").siap
+    asal = "https://github.com/akun/proyek/releases/download/bobot-v1/"
+    assert release["panggilan"] == [(asal + "CN-O2.pt", {}), (asal + ARSIP, {})]
+    assert {p.name: p.read_bytes() for p in release["cache"].iterdir()} == {f"{SHA}.pt": ISI, f"{SHA_RN}.pt": ISI_RN}, "Hanya bobot yang disimpan dari arsip"
+
+
+def test_berkas_satu_model_didahulukan_dari_arsip(release):
+    release["jawaban"].append(Jawaban())
+    assert bobot.status("CN").siap and [u.rsplit("/", 1)[1] for u, _ in release["panggilan"]] == ["CN-O2.pt"]
+
+
+def test_release_privat_cukup_memakai_token(release):
+    release["rahasia"]["token"] = "rahasia-uji"
+    release["jawaban"] += [Jawaban(data=dict(assets=[dict(name=ARSIP, id=9)])), Jawaban(isi=arsip(UTUH))]
+    assert bobot.status("CN").siap
+    assert [u for u, _ in release["panggilan"]] == ["https://api.github.com/repos/akun/proyek/releases/tags/bobot-v1", "https://api.github.com/repos/akun/proyek/releases/assets/9"]
+    assert "rahasia-uji" not in (release["model"] / "sumber.json").read_text(encoding="utf-8")
+
+
+def test_secrets_yang_lengkap_menggantikan_sumber_bawaan(release):
+    release["rahasia"].update(repo="lain/tempat", tag="v2")
+    release["jawaban"].append(Jawaban())
+    assert bobot.status("CN").siap and release["panggilan"][0][0] == "https://github.com/lain/tempat/releases/download/v2/CN-O2.pt"
+
+
+@pytest.mark.parametrize("isi", [b"bukan zip", arsip({"ringkasan.md": b"x"}), arsip(UTUH | {"deployment/CN/model.pt": b"lain"}), arsip(UTUH | {"salinan/deployment/CN/model.pt": ISI}),
+                                 arsip(UTUH, zipfile.ZIP_DEFLATED).replace(b"PK\x01\x02", b"PK\x01\x03", 1)])
+def test_arsip_yang_tidak_cocok_ditolak(release, isi):
+    release["jawaban"] += [TIDAK_ADA, Jawaban(isi=isi)]
+    assert bobot.status("CN").kode == "rusak" and not list(release["cache"].iterdir())
+
+
+def test_arsip_dan_isinya_dibatasi_ukurannya(release, monkeypatch):
+    monkeypatch.setattr(bobot, "BATAS_ARSIP", 2000)
+    release["jawaban"] += [TIDAK_ADA, Jawaban(isi=arsip(UTUH), panjang=0)]
+    assert bobot.status("CN").kode == "rusak" and not list(release["cache"].iterdir())
+
+
+def test_model_kedua_yang_salah_tidak_menggagalkan_model_pertama(release):
+    release["jawaban"] += [TIDAK_ADA, Jawaban(isi=arsip(UTUH | {"deployment/RN/model.pt": b"lain"}))]
+    assert bobot.status("CN").siap and bobot.status("RN").kode == "rusak"
+
+
+def test_aset_belum_diunggah_tidak_dicoba_berulang(release):
+    release["jawaban"].append(TIDAK_ADA)
+    assert bobot.status("CN").kode == "unduh" and len(release["panggilan"]) == 2
+
+
+def test_unduhan_gagal_dicoba_lagi_setelah_jeda(release, monkeypatch):
+    release["jawaban"].append(TIDAK_ADA)
+    assert bobot.status("CN").kode == "unduh"
+    n = len(release["panggilan"])
+    assert bobot.status("CN").kode == "unduh" and len(release["panggilan"]) == n, "Selama jeda, hasil terakhir dipakai"
+    monkeypatch.setattr(bobot, "JEDA_ULANG", -1)
+    release["jawaban"][:] = [Jawaban()]
+    assert bobot.status("CN").siap
+
+
+def test_unduhan_di_latar_tidak_menahan_halaman_lain(release, monkeypatch):
+    lanjut, asli = threading.Event(), bobot._ambil
+    monkeypatch.setattr(bobot, "_latar", None)
+    monkeypatch.setattr(bobot, "_ambil", lambda *a: lanjut.wait(20) and asli(*a))
+    release["jawaban"] += [TIDAK_ADA, Jawaban(isi=arsip(UTUH))]
+    bobot.siapkan()
+    utas = bobot._latar
+    bobot.siapkan()
+    assert bobot._latar is utas and bobot.sedang_diunduh() and bobot.status("CN", tunggu=False).kode == "menunggu"
+    lanjut.set()
+    assert bobot.status("RN").siap and bobot.status("CN").siap, "Halaman foto menunggu unduhan yang sama"
+    utas.join(20)
+    assert not bobot.sedang_diunduh() and bobot.status("CN", tunggu=False).siap and len(release["panggilan"]) == 2
+
+
+def test_tanpa_config_tidak_ada_unduhan_latar(tanpa_bobot, monkeypatch):
+    monkeypatch.setattr(bobot, "_latar", None)
+    tulis_json(tanpa_bobot / "sumber.json", dict(repo="akun/proyek", tag="bobot-v1"))
+    bobot.siapkan()
+    assert bobot._latar is None and bobot.status("CN", tunggu=False).kode == "tidak_ada"
+
+
+def test_folder_proyek_hanya_baca_memakai_folder_sementara(tmp_path, monkeypatch):
+    (tmp_path / "berkas").write_text("x")
+    monkeypatch.setattr(bobot, "CACHE", tmp_path / "berkas" / "cache")
+    monkeypatch.setattr(bobot.tempfile, "gettempdir", lambda: str(tmp_path))
+    bobot.folder_cache.cache_clear()
+    assert bobot.folder_cache() == tmp_path / "dermscope-vision"
+    bobot.folder_cache.cache_clear()

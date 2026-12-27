@@ -3,7 +3,7 @@
 Diuji pada 27 Desember 2026 di Ubuntu 24.04, Python 3.12.3, 4 inti CPU, tanpa GPU. Browser: Chrome for Testing 159 lewat Playwright.
 Status yang dipakai hanya LULUS, GAGAL, dan BELUM DIUJI.
 
-**Ringkasan.** 367 uji otomatis LULUS dan tidak ada yang GAGAL. Prediksi dan peta XAI dengan bobot hasil pelatihan **BELUM DIUJI**, karena
+**Ringkasan.** 385 uji otomatis LULUS dan tidak ada yang GAGAL. Prediksi dan peta XAI dengan bobot hasil pelatihan **BELUM DIUJI**, karena
 arsip `01_da4ec591c01c_penuh.zip` tidak termasuk berkas yang diterima. Aplikasi juga **BELUM DIUJI** di Streamlit Community Cloud dan
 di Windows.
 
@@ -17,7 +17,7 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 
 | Perintah | Status | Hasil |
 |---|---|---|
-| `python -m pytest` | LULUS | 367 uji, 0 gagal, 0 dilewati, 130 detik. Dijalankan dari hasil ekstraksi ZIP, di lingkungan yang dibuat sesuai README |
+| `python -m pytest` | LULUS | 385 uji, 0 gagal, 0 dilewati, 118 detik |
 | `python tools/verify_project.py` | LULUS | Struktur, dependensi, data, penyaring, dan kebersihan berkas. Bobot dan ambang penolakan berstatus BELUM |
 | `python -m pip install -r requirements.txt` di lingkungan baru | LULUS | 18 sampai 29 detik dengan pip dan 7 detik dengan uv, sekitar 1,8 GB. `pip check` tanpa konflik |
 | Kompilasi semua berkas Python | LULUS | 100 berkas |
@@ -30,13 +30,13 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 | `tests/unit/test_penyaring.py` | 28 | Keputusan pada foto contoh, gambar asing buatan, berkas penyaring yang berubah, kalibrasi yang tidak sah |
 | `tests/unit/test_ekspor.py` | 16 | CSV, PDF, dan PNG tanpa kelas atau skor yang ditolak, tanpa EXIF, dan aman dari formula |
 | `tests/unit/test_format_dan_ukur.py` | 26 | Format angka Indonesia, ukuran dalam milimeter, ekspor dan impor jurnal |
-| `tests/integration/test_bobot.py` | 24 | Bobot hilang, checksum salah, folder tertukar, unduhan gagal, percobaan ulang, token, batas ukuran |
+| `tests/integration/test_bobot.py` | 41 | Bobot hilang, checksum salah, folder tertukar, unduhan gagal, percobaan ulang, token, batas ukuran, arsip utuh di Release, unduhan di latar |
 | `tests/integration/test_analisis.py` | 19 | Satu dan dua model, penolakan, abstain, kegagalan teknis, foto polos, batch campuran |
 | `tests/integration/test_paritas_xai.py` | 31 | Probabilitas dan tiga jenis peta dibandingkan dengan kode inferensi notebook |
 | `tests/integration/test_alur_halaman.py` | 19 | Persetujuan, unggah satu dan banyak, kamera, ganti pilihan, penjelasan, hapus, dua sesi, mode demonstrasi |
 | `tests/integration/test_alat.py` | 25 | Pemasangan bobot, arsip berbahaya, kalibrasi, uji eksternal, dan metrik dibanding scikit-learn |
 | `tests/smoke/test_halaman.py` | 83 | 40 halaman dibuka dengan dan tanpa bobot |
-| `tests/smoke/test_paket.py` | 17 | Server menyala, berkas statis, .gitignore, versi dipin, lisensi, tautan dokumen, kebersihan paket |
+| `tests/smoke/test_paket.py` | 18 | Server menyala, berkas statis, .gitignore, versi dipin, lisensi, tautan dokumen, asal bobot, kebersihan paket |
 
 ## Uji penerimaan
 
@@ -92,6 +92,7 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 |---|---|---|
 | Bobot hilang, checksum salah, folder tertukar, urutan kelas salah, mode uji | LULUS | Semua ditolak dengan alasan |
 | Unduhan bobot dari GitHub Release | LULUS | Server tiruan dan satu Release publik sungguhan. Checksum, ukuran, atau tag yang salah ditolak |
+| Unduhan arsip hasil pelatihan yang utuh, di latar | LULUS | Server HTTPS tiruan dan arsip 196 MiB berbobot tiruan. Halaman lain tetap terbuka selama unduhan, lalu kedua model siap dari satu unduhan |
 | Unduhan dari repositori privat dengan token asli | BELUM DIUJI | Baru diuji dengan server tiruan |
 | Satu model, dua model, dan pergantian foto | LULUS | Hasil lama disembunyikan saat masukan berubah |
 | Penolakan "Maaf, gambar tidak diketahui." | LULUS | Teks tepat. Nama kelas, skor, dan peta tidak ada di halaman, CSV, PDF, dan riwayat |
@@ -108,7 +109,8 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 | ZIP dapat diekstrak dan dijalankan dari folder lain | LULUS | Diperiksa dengan `verify_project.py --zip`, lalu dijalankan dari folder yang namanya memakai spasi. Unggahan satu foto dan lima foto dicoba di browser |
 | Tidak ada token, foto privat, dataset, bobot, atau cache di paket | LULUS | Pemindaian nama dan isi berkas |
 | Git tidak mengubah isi berkas dan tidak memuat bobot | LULUS | Diuji dengan pengaturan akhir baris Windows |
-| Streamlit Community Cloud | BELUM DIUJI | Belum ada repositori dan URL publik |
+| Repositori GitHub | LULUS | Klon baru sama dengan proyek, aplikasinya terbuka, dan uji unit serta smoke lulus dari klon itu |
+| Streamlit Community Cloud | BELUM DIUJI | Belum ada URL publik |
 
 ## Kualitas penolakan gambar pada foto sungguhan
 

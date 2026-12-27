@@ -28,7 +28,7 @@ from bantuan import AKAR, Laporan, sha256, siapkan_konsol
 LULUS, GAGAL, BELUM = "LULUS", "GAGAL", "BELUM"
 WAJIB = ("app.py", "requirements.txt", "README.md", ".gitignore", ".gitattributes", ".streamlit/config.toml", ".streamlit/secrets.toml.example", "core/inference.py", "core/explain.py", "core/domain_check.py",
          "ui/tema.py", "views/beranda.py", "data/public/manifest.json", "models/domain/gerbang.json", "static/js/hero.js", "static/js/ui.js", "static/brand/mark.svg", "assets/contoh/contoh.json",
-         "tools/prepare_assets.py", "tools/calibrate_ood.py", "tools/evaluate_external.py", "tools/verify_project.py", "jalankan.bat", "pasang_bobot.bat", "models/README.md",
+         "tools/prepare_assets.py", "tools/calibrate_ood.py", "tools/evaluate_external.py", "tools/verify_project.py", "jalankan.bat", "pasang_bobot.bat", "models/README.md", "models/sumber.json",
          *(f"docs/{n}.md" for n in ("BATASAN", "CATATAN_DESAIN", "DEMO_3_MENIT", "HASIL_UJI", "PANDUAN_DEPLOY", "RINGKASAN_TEMUAN", "STATUS_FITUR", "SUMBER_DATA")), "tests")
 LEWATI = {".git", ".venv", "venv", ".cache", "__pycache__", ".pytest_cache", "rilis", "hasil_eksternal", "node_modules"}
 TEKS = {".py", ".md", ".toml", ".txt", ".csv", ".json", ".css", ".js", ".html", ".svg", ".yml", ".yaml", ".bat", ".example", ".ini"}

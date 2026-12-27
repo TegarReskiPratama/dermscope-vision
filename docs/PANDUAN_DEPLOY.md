@@ -1,11 +1,11 @@
 # Panduan deploy ke Streamlit Community Cloud
 
-Panduan ini membawa proyek dari komputer sendiri sampai mendapat URL publik. Belum ada URL aktif yang disertakan, karena
-aplikasi baru online setelah pemiliknya menyelesaikan langkah 1 sampai 5.
+Kode aplikasi ada di [TegarReskiPratama/dermscope-vision](https://github.com/TegarReskiPratama/dermscope-vision), branch `main`.
+Belum ada URL aktif yang disertakan di sini, karena aplikasi baru online setelah pemiliknya menyelesaikan langkah 3 dan 4.
 
 Kebutuhan: akun GitHub, akun Streamlit Community Cloud yang terhubung ke GitHub itu, dan izin **admin** pada repositorinya.
 
-## 1. Siapkan bobot di komputer sendiri
+## 1. Siapkan bobot
 
 ```powershell
 .\.venv\Scripts\python.exe tools\prepare_assets.py --source "D:\lokasi\01_da4ec591c01c_penuh.zip" --rilis
@@ -26,67 +26,72 @@ Atau seret arsipnya ke `pasang_bobot.bat`. Setelah selesai, berkas berikut berub
 
 Aplikasi tetap dapat diterbitkan tanpa bobot. Semua halaman penelitian terbuka, sedangkan prediksi menunggu bobot dipasang.
 
-## 2. Unggah kode ke GitHub
+## 2. Unggah perubahan ke GitHub
 
-Buat repositori kosong di GitHub, lalu jalankan dari folder proyek:
+Dari klon repositori ini:
 
 ```powershell
-git init
-git add .
+git add models data/public
 git status            # pastikan tidak ada model.pt, secrets.toml, atau .venv di daftar
-git commit -m "DermScope Vision"
-git branch -M main
-git remote add origin https://github.com/<akun>/<repositori>.git
-git push -u origin main
+git commit -m "Pasang konfigurasi bobot dan ambang penolakan"
+git push
 ```
 
-Tombol **Publish to GitHub** di panel Source Control VS Code memberi hasil yang sama. `app.py` harus berada di tingkat teratas
-repositori.
+Untuk repositori lain, jalankan `git init`, `git add .`, lalu `git remote add origin https://github.com/<akun>/<repositori>.git` sebelum
+`git push -u origin main`. `app.py` harus berada di tingkat teratas. Ganti juga nilai `repo` di `models/sumber.json`, karena berkas itu
+memberi tahu aplikasi dari mana bobot diunduh.
 
-**Publik atau privat?** Repositori publik lebih sederhana, dan aplikasinya langsung dapat dibuka siapa saja. Repositori privat
-memerlukan izin tambahan di Streamlit serta token untuk mengunduh bobot, dan aplikasinya mula-mula hanya terlihat oleh pemilik
-sampai dibuka lewat **Share**. Akun gratis hanya boleh memiliki satu aplikasi privat pada satu waktu.
+**Publik atau privat?** Repositori publik lebih sederhana. Aplikasinya langsung dapat dibuka siapa saja dan tidak memerlukan Secrets.
+Repositori privat memerlukan izin tambahan di Streamlit serta token untuk mengunduh bobot, dan aplikasinya mula-mula hanya terlihat oleh
+pemilik sampai dibuka lewat **Share**. Akun gratis hanya boleh memiliki satu aplikasi privat pada satu waktu.
+
+Untuk mengubahnya, buka **Settings** di repositori, gulir ke **Danger Zone**, lalu pilih **Change visibility**.
 
 ## 3. Unggah bobot ke GitHub Release
 
-1. Di halaman repositori, buka **Releases**, lalu **Create a new release**.
-2. Buat tag `bobot-v1`.
-3. Seret `rilis/CN-O2.pt` dan `rilis/RN-O2.pt` ke kotak aset, tunggu sampai terunggah penuh, lalu tekan **Publish release**.
+1. Buka [halaman Release baru](https://github.com/TegarReskiPratama/dermscope-vision/releases/new?tag=bobot-v1&title=Bobot%20model).
+   Tag `bobot-v1` sudah terisi.
+2. Seret salah satu pilihan berikut ke kotak aset, lalu tunggu sampai terunggah penuh:
+   - `01_da4ec591c01c_penuh.zip` apa adanya. Cukup satu berkas, dan aplikasi mengambil kedua bobot dari dalamnya. Arsip ini juga memuat
+     nama dan NIM peneliti di `ringkasan.md`.
+   - `CN-O2.pt` dan `RN-O2.pt` dari folder `rilis`. Isinya hanya bobot.
+3. Tekan **Publish release**.
+
+Aplikasi mencari berkas `.pt` lebih dahulu, lalu arsipnya. Setiap bobot dicocokkan dengan SHA-256 di `config.json`, dan kode Python di
+dalam arsip tidak pernah dijalankan. Nama tag dan berkasnya tercatat di `models/sumber.json`.
 
 Batas aset Release adalah 2 GiB per berkas. Saat bobot dilatih ulang, pakai tag baru seperti `bobot-v2` supaya versi lama tidak
-tertimpa.
+tertimpa, lalu sesuaikan `models/sumber.json`.
 
-Pada repositori publik, siapa pun dapat mengunduh bobot ini. Pilih repositori privat bila itu tidak diinginkan.
+Pada repositori publik, siapa pun dapat mengunduh berkas ini. Pilih repositori privat bila itu tidak diinginkan.
 
 ## 4. Buat aplikasi
 
-1. Masuk ke <https://share.streamlit.io/> lalu tekan **Create app** di kanan atas.
-2. Jawab **Yup, I have an app**.
-3. Isi **Repository**, **Branch** (`main`), dan **Main file path** (`app.py`). Bila mau, pilih subdomain di **App URL**.
-4. Buka **Advanced settings**. Pilih **Python version** 3.12 dan tempel Secrets di bawah dengan nama repositori sendiri.
-5. Tekan **Save**, lalu **Deploy**.
+1. Buka [formulir Deploy yang sudah terisi](https://share.streamlit.io/deploy?repository=TegarReskiPratama/dermscope-vision&branch=main&mainModule=app.py)
+   dan masuk dengan akun Streamlit.
+2. Bila mau, ubah subdomain di **App URL**.
+3. Tekan **Deploy**.
 
-Langkah 1 sampai 3 dapat dilewati dengan tautan berikut. Ganti nama akun dan repositorinya, lalu buka di browser. Formulirnya langsung
-terisi, dan yang tersisa hanya **Advanced settings**.
+Python 3.12 adalah pilihan bawaan Streamlit, jadi **Advanced settings** tidak perlu diubah. Repositori publik juga tidak memerlukan Secrets.
+
+Untuk repositori lain, tekan **Create app** di <https://share.streamlit.io/>, jawab **Yup, I have an app**, lalu isi **Repository**,
+**Branch** (`main`), dan **Main file path** (`app.py`). Tautannya memakai bentuk yang sama:
 
 ```text
 https://share.streamlit.io/deploy?repository=<akun>/<repositori>&branch=main&mainModule=app.py
 ```
 
-Secrets berikut diperlukan bila bobot sudah diunggah ke Release. Tanpa bobot, kotak Secrets boleh dikosongkan.
+Repositori privat perlu dua langkah tambahan. Pertama, izinkan Streamlit membacanya lewat **Settings**, **Linked accounts**, lalu
+**Connect here** di bagian Source control. Kedua, buat *fine-grained personal access token* di GitHub yang hanya berlaku untuk repositori
+ini dengan izin **Contents: Read-only**, lalu tempel di **Advanced settings**, **Secrets**:
 
 ```toml
 [bobot]
-repo = "nama-akun/nama-repositori"
-tag = "bobot-v1"
-CN = "CN-O2.pt"
-RN = "RN-O2.pt"
-# token = "..."   # hanya untuk repositori privat
+token = "github_pat_..."
 ```
 
-Repositori privat perlu dua langkah tambahan. Pertama, izinkan Streamlit membacanya lewat **Settings**, **Linked accounts**, lalu
-**Connect here** di bagian Source control. Kedua, buat *fine-grained personal access token* di GitHub yang hanya berlaku untuk repositori ini dengan izin
-**Contents: Read-only**. Token hanya dikirim ke `api.github.com`. Jangan menaruhnya di kode, README, atau tangkapan layar.
+Token hanya dikirim ke `api.github.com`. Jangan menaruhnya di kode, README, atau tangkapan layar. Isian Secrets lain, misalnya bobot di
+repositori yang berbeda, ada di `.streamlit/secrets.toml.example`.
 
 Pemasangan pertama memakan beberapa menit. PyTorch diambil sebagai versi CPU langsung dari pytorch.org, sehingga pustaka CUDA
 berukuran sekitar 3 GB tidak ikut terpasang.
@@ -98,6 +103,7 @@ Log tampil di sisi kanan saat aplikasi disiapkan. Sesudahnya, log dapat dibuka l
 Buka URL-nya dari jendela penyamaran, supaya terlihat sama seperti bagi pengunjung, lalu periksa:
 
 - [ ] Beranda, Perbandingan, dan Perbandingan XAI terbuka tanpa galat.
+- [ ] Pemberitahuan "Bobot model sedang diunduh" di Beranda hilang setelah beberapa saat.
 - [ ] Halaman Satu foto menampilkan **siap** untuk ConvNeXt-Tiny dan ResNet50.
 - [ ] Foto contoh psoriasis menghasilkan peringkat 10 kelas dari kedua model.
 - [ ] Foto contoh kucing dijawab "Maaf, gambar tidak diketahui." tanpa nama penyakit atau skor.

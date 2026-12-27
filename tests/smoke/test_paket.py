@@ -73,7 +73,7 @@ def test_git_mengabaikan_bobot_dan_rahasia(tmp_path):
     subprocess.run([git, "init", "-q", str(tmp_path)], check=True)
     shutil.copy(AKAR / ".gitignore", tmp_path)
     diabaikan = ["models/CN/model.pt", "models/RN/model.pt", "rilis/CN-O2.pt", ".streamlit/secrets.toml", ".env", ".cache/x.pt", "data/private/a.jpg", "hasil_eksternal/prediksi.csv", "UAP.ipynb", ".venv/x"]
-    disimpan = ["models/CN/config.json", "models/CN/berkas.json", "models/domain/ood_config.json", "models/domain/fitur_mobilenet_v3_small.pt", "data/public/roc.csv", ".streamlit/config.toml", ".streamlit/secrets.toml.example"]
+    disimpan = ["models/sumber.json", "models/CN/config.json", "models/CN/berkas.json", "models/domain/ood_config.json", "models/domain/fitur_mobilenet_v3_small.pt", "data/public/roc.csv", ".streamlit/config.toml", ".streamlit/secrets.toml.example"]
     r = subprocess.run([git, "-C", str(tmp_path), "check-ignore", "--no-index", *diabaikan, *disimpan], capture_output=True, text=True)
     assert r.stdout.split() == diabaikan
 
@@ -83,6 +83,13 @@ def test_contoh_rahasia_tidak_berisi_nilai_asli():
 
     c = tomllib.loads(_baca(".streamlit/secrets.toml.example"))
     assert c == {"bobot": {"repo": "nama-akun/nama-repositori", "tag": "bobot-v1", "CN": "CN-O2.pt", "RN": "RN-O2.pt"}}
+
+
+def test_asal_bobot_bawaan_hanya_menyebut_release():
+    """models/sumber.json dibaca siapa pun yang membuka repositori, jadi tidak boleh memuat token atau alamat bebas."""
+    c = json.loads(_baca("models/sumber.json"))
+    assert set(c) == {"repo", "tag", "CN", "RN", "arsip"} and re.fullmatch(r"[\w.-]+/[\w.-]+", c["repo"])
+    assert all(re.fullmatch(r"[\w.-]+", c[k]) for k in ("tag", "CN", "RN", "arsip"))
 
 
 def test_galat_teknis_tidak_ditampilkan_ke_pengunjung():

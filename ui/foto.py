@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from contextlib import nullcontext
 from functools import lru_cache, partial
 from html import escape
 
@@ -22,6 +23,7 @@ from ui.navigasi import tautan
 CONTOH = AKAR / "assets" / "contoh"
 JENIS = ["jpg", "jpeg", "png", "webp"]
 MODEL_TEKS = {"Keduanya": ("CN", "RN"), ARSITEKTUR["CN"]: ("CN",), ARSITEKTUR["RN"]: ("RN",)}
+BOBOT_TEKS = {"tidak_ada": "bobot belum dipasang", "unduh": "bobot gagal diunduh"}
 SUMBER_TEKS = {"unggah": "Unggah", "banyak": "Banyak foto", "kamera": "Kamera", "contoh": "Foto contoh", "riset": "Contoh riset"}
 
 
@@ -42,11 +44,13 @@ def persetujuan(slug: str) -> bool:
 
 def kesiapan() -> dict[str, bobot.Status]:
     """Baris status bagian sistem yang dipakai halaman foto. Mengembalikan status bobot tiap arsitektur."""
-    s = {a: bobot.status(a) for a in ARSITEKTUR}
+    menunggu = st.spinner("Mengunduh bobot model. Ini terjadi sekali setelah aplikasi bangun.") if bobot.sedang_diunduh() else nullcontext()
+    with menunggu:
+        s = {a: bobot.status(a) for a in ARSITEKTUR}
     butir = [("Pemeriksaan berkas", "aktif", True), ("Penyaring cakupan", "aktif", True)]
     for a, x in s.items():
         kal = x.siap and domain_check.kalibrasi_energi(a, x.sha256) is not None
-        teks = "siap" if kal else "ambang belum dikalibrasi" if x.siap else "bobot belum dipasang" if x.kode == "tidak_ada" else "perlu diperiksa"
+        teks = "siap" if kal else "ambang belum dikalibrasi" if x.siap else BOBOT_TEKS.get(x.kode, "perlu diperiksa")
         butir.append((ARSITEKTUR[a], teks, bool(kal)))
     st.html('<ul class="ds-siap" aria-label="Kesiapan sistem">' + "".join(f'<li class="{"ya" if ok else "tunggu"}"><b>{escape(n)}</b><span>{escape(t)}</span></li>' for n, t, ok in butir) + "</ul>")
     return s

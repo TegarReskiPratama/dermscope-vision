@@ -137,7 +137,7 @@ def laporan_kalibrasi() -> dict[str, dict]:
 
     hasil = {}
     for a in ARSITEKTUR:
-        s = bobot.status(a)
+        s = bobot.status(a, tunggu=False)
         k = kalibrasi_energi(a, s.sha256) if s.siap else None
         if k and "laporan" in k:
             hasil[a] = k

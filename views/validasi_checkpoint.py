@@ -37,7 +37,7 @@ with a:
     st.caption("Paket model dimuat ulang di proses CPU yang terpisah. Probabilitasnya sama dengan hasil penelitian, dan ketiga metode XAI tetap berjalan.")
 with b:
     tema.subjudul("Status bobot di aplikasi ini")
-    for x in map(bobot.status, ("CN", "RN")):
+    for x in (bobot.status(a, tunggu=False) for a in ("CN", "RN")):
         st.markdown(f"{':material/check_circle:' if x.siap else ':material/pending:'} **{'ConvNeXt-Tiny' if x.arch == 'CN' else 'ResNet50'}**. {x.pesan}" + (f" SHA-256 `{x.sha256[:16]}…`" if x.siap else ""))
     st.caption("Aplikasi mencocokkan SHA-256 bobot dengan config.json sebelum memuatnya. Bila tidak cocok, prediksi tidak dijalankan.")
 with st.expander("Pemeriksaan akhir run"):

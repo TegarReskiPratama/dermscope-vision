@@ -5,12 +5,12 @@ from __future__ import annotations
 from core import bobot, data, domain_check
 from core.pengaturan import ARSITEKTUR, PILIHAN, TAGS
 
-ADA, BELUM, SEBAGIAN = "Tersedia", "Belum tersedia", "Sebagian"
+ADA, BELUM, SEBAGIAN, DIUNDUH = "Tersedia", "Belum tersedia", "Sebagian", "Sedang diunduh"
 
 
 def daftar() -> list[dict]:
     """Satu baris per aset: aset, status, berkas yang diperlukan, dan fungsi yang bergantung padanya."""
-    s = {a: bobot.status(a) for a in ARSITEKTUR}
+    s = {a: bobot.status(a, tunggu=False) for a in ARSITEKTUR}
     kal = {a: x.siap and domain_check.kalibrasi_energi(a, x.sha256) is not None for a, x in s.items()}
     asli = bool((data.tabel("kurva_pelatihan.csv").asal == "log asli").all())
     baris = [
@@ -18,7 +18,7 @@ def daftar() -> list[dict]:
         ("Penyaring foto di luar cakupan", ADA, "models/domain", "Menolak gambar yang bukan foto kulit"),
     ]
     for a, n in ARSITEKTUR.items():
-        baris.append((f"Bobot {n} ({PILIHAN[a]})", ADA if s[a].siap else BELUM, f"deployment/{a}/model.pt dan config.json", "Prediksi dan peta XAI pada foto"))
+        baris.append((f"Bobot {n} ({PILIHAN[a]})", ADA if s[a].siap else DIUNDUH if s[a].kode == "menunggu" else BELUM, f"deployment/{a}/model.pt dan config.json", "Prediksi dan peta XAI pada foto"))
     for a, n in ARSITEKTUR.items():
         baris.append((f"Ambang penolakan {n}", ADA if kal[a] else BELUM, "models/domain/ood_config.json", "Menampilkan nama kelas dengan aman"))
     baris += [

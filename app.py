@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from core import bobot
 from core.pengaturan import JUDUL, NAMA, PERINGATAN, TAGLINE
 from ui import komponen_web, tema
 from ui.navigasi import halaman_streamlit
@@ -15,4 +16,5 @@ tema.gaya()
 komponen_web.layar()
 tema.arahkan()
 tema.uji_teknis()
+bobot.siapkan()
 halaman.run()

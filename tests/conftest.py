@@ -59,6 +59,7 @@ def bersihkan_cache() -> None:
 
     bobot._periksa.clear()
     bobot._muat.clear()
+    bobot.folder_cache.cache_clear()
 
 
 @pytest.fixture

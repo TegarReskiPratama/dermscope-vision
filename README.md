@@ -17,7 +17,7 @@ dan peta penjelasannya. Gambar yang bukan foto kondisi kulit dijawab dengan "Maa
 | Versi | Status | Keterangan |
 |---|---|---|
 | Lokal | Siap dipakai | Semua halaman terbuka tanpa bobot. Pemeriksaan foto dan penolakan gambar sudah aktif. |
-| Prediksi penyakit | Menunggu bobot | Paket ini tidak memuat bobot hasil pelatihan. Pasang dari `01_da4ec591c01c_penuh.zip` dengan langkah di bawah. |
+| Prediksi penyakit | Menunggu bobot | Bobot hasil pelatihan belum tersedia di sini. Pasang dari `01_da4ec591c01c_penuh.zip` dengan langkah di bawah. |
 | Siap deploy | Siap | Kode ada di repositori [TegarReskiPratama/dermscope-vision](https://github.com/TegarReskiPratama/dermscope-vision), branch `main`. |
 | Online | Belum ada | Belum ada URL publik. Ikuti [docs/PANDUAN_DEPLOY.md](docs/PANDUAN_DEPLOY.md) untuk menerbitkannya. |
 
@@ -98,14 +98,15 @@ Hasil pengujian yang sudah dijalankan, termasuk yang belum diuji, ada di [docs/H
 
 ## Menerbitkan ke Streamlit Community Cloud
 
-1. Pasang bobot dan kalibrasi di komputer sendiri seperti langkah di atas.
-2. Unggah proyek ke GitHub. `.gitignore` sudah mengecualikan bobot, rahasia, dan cache.
-3. Unggah `CN-O2.pt` dan `RN-O2.pt` dari folder `rilis` sebagai aset GitHub Release dengan tag `bobot-v1`.
-4. Buka <https://share.streamlit.io/>, tekan **Create app**, lalu pilih repositori, branch, dan `app.py`.
-5. Di **Advanced settings**, pilih Python 3.12 dan tempel isi Secrets dari `.streamlit/secrets.toml.example`.
-6. Setelah selesai, periksa log dan buka URL-nya dari jendela penyamaran.
+1. Pasang bobot dan kalibrasi seperti langkah di atas, lalu unggah `config.json` dan `ood_config.json` yang dihasilkan ke GitHub.
+   `.gitignore` sudah mengecualikan bobot, rahasia, dan cache.
+2. Unggah arsip `01_da4ec591c01c_penuh.zip`, atau `CN-O2.pt` dan `RN-O2.pt` dari folder `rilis`, ke GitHub Release dengan tag `bobot-v1`.
+   Aplikasi mengunduhnya sendiri sesuai `models/sumber.json`.
+3. Buka [formulir Deploy yang sudah terisi](https://share.streamlit.io/deploy?repository=TegarReskiPratama/dermscope-vision&branch=main&mainModule=app.py),
+   lalu tekan **Deploy**. Python 3.12 sudah menjadi pilihan bawaan, dan repositori publik tidak memerlukan Secrets.
+4. Setelah selesai, periksa log dan buka URL-nya dari jendela penyamaran.
 
-Rincian setiap langkah, termasuk repositori privat dan batas RAM, ada di [docs/PANDUAN_DEPLOY.md](docs/PANDUAN_DEPLOY.md).
+Rincian setiap langkah, termasuk repositori privat, Secrets, dan batas RAM, ada di [docs/PANDUAN_DEPLOY.md](docs/PANDUAN_DEPLOY.md).
 
 ## Masalah yang sering muncul
 
@@ -120,7 +121,7 @@ Rincian setiap langkah, termasuk repositori privat dan batas RAM, ada di [docs/P
 | GitHub menolak berkas besar | GitHub menolak berkas di atas 100 MiB. Jangan memasukkan `model.pt` ke Git, unggah lewat Release. |
 | Kamera tidak muncul | Izinkan kamera di ikon gembok pada bilah alamat. Kamera hanya bekerja di `localhost` atau HTTPS. Unggah foto sebagai gantinya. |
 | Peta penjelasan gagal dibuat | Pakai mode Cepat atau satu metode saja, lalu coba lagi. Metode lain yang sudah selesai tetap tampil. |
-| Status bobot "gagal diunduh" | Lihat log aplikasi. `HTTP 404` berarti repositori, tag, atau nama berkas di Secrets salah, atau repositorinya privat tanpa token. |
+| Status bobot "gagal diunduh" | Lihat log aplikasi. `HTTP 404` berarti Release `bobot-v1` belum berisi bobot, nama di `models/sumber.json` salah, atau repositorinya privat tanpa token. |
 
 ## Susunan folder
 
@@ -133,6 +134,7 @@ static/                 logo, huruf, dan skrip 3D yang disajikan ke browser
 assets/                 foto contoh berlisensi, figur notebook, dan sumber skrip 3D
 data/public/            30 berkas ringkasan penelitian beserta manifest dan checksum
 models/CN, models/RN    tempat bobot (kosong sampai dipasang)
+models/sumber.json      GitHub Release tempat aplikasi mengunduh bobot
 models/domain/          penyaring foto di luar cakupan
 tools/                  pemasangan bobot, kalibrasi, uji eksternal, dan pemeriksaan proyek
 tests/                  uji unit, integrasi, dan smoke
