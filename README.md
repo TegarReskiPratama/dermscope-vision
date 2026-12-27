@@ -25,7 +25,8 @@ Daftar fitur beserta aset yang masih diperlukan ada di [docs/STATUS_FITUR.md](do
 
 ## Menjalankan di Windows
 
-Perlu Python 3.12, sekitar 2 GB ruang disk, dan koneksi internet untuk pemasangan pertama.
+Perlu Python 3.12, sekitar 2 GB ruang disk, dan koneksi internet untuk pemasangan pertama. Python 3.13 dan 3.14 juga didukung, dengan
+versi pustaka yang sedikit lebih baru daripada lingkungan penelitian.
 
 Ekstrak ZIP lebih dahulu ke folder pendek seperti `D:\DermScope`. Jangan menjalankannya dari dalam ZIP.
 
@@ -103,7 +104,7 @@ Hasil pengujian yang sudah dijalankan, termasuk yang belum diuji, ada di [docs/H
 2. Unggah arsip `01_da4ec591c01c_penuh.zip`, atau `CN-O2.pt` dan `RN-O2.pt` dari folder `rilis`, ke GitHub Release dengan tag `bobot-v1`.
    Aplikasi mengunduhnya sendiri sesuai `models/sumber.json`.
 3. Buka [formulir Deploy yang sudah terisi](https://share.streamlit.io/deploy?repository=TegarReskiPratama/dermscope-vision&branch=main&mainModule=app.py),
-   lalu tekan **Deploy**. Python 3.12 sudah menjadi pilihan bawaan, dan repositori publik tidak memerlukan Secrets.
+   lalu tekan **Deploy**. Python 3.12, 3.13, dan 3.14 sama-sama didukung, dan repositori publik tidak memerlukan Secrets.
 4. Setelah selesai, periksa log dan buka URL-nya dari jendela penyamaran.
 
 Rincian setiap langkah, termasuk repositori privat, Secrets, dan batas RAM, ada di [docs/PANDUAN_DEPLOY.md](docs/PANDUAN_DEPLOY.md).
@@ -113,9 +114,9 @@ Rincian setiap langkah, termasuk repositori privat, Secrets, dan batas RAM, ada 
 | Gejala | Yang perlu dilakukan |
 |---|---|
 | `ModuleNotFoundError` | Perintah dijalankan dengan Python lain. Pakai `.\.venv\Scripts\python.exe -m ...`, lalu ulangi pemasangan `requirements.txt`. |
-| `torch` dan `torchvision` bentrok | Keduanya harus 2.8.0 dan 0.23.0 versi CPU. Hapus folder `.venv`, buat lagi, dan pasang hanya dari `requirements.txt`. Jangan memasangnya di lingkungan CUDA milik notebook. |
+| `torch` dan `torchvision` bentrok | Di Python 3.12, keduanya harus 2.8.0 dan 0.23.0 versi CPU. Hapus folder `.venv`, buat lagi, dan pasang hanya dari `requirements.txt`. Jangan memasangnya di lingkungan CUDA milik notebook. |
 | Pemasangan gagal dengan `No such file or directory` pada nama berkas yang panjang | Windows membatasi panjang jalur. Pindahkan proyek ke folder pendek seperti `D:\DermScope`, lalu ulangi. |
-| Pemasangan gagal karena versi Python | Gunakan Python 3.12. Periksa dengan `py -0`. |
+| Pemasangan gagal karena versi Python | Gunakan Python 3.12, 3.13, atau 3.14. Periksa dengan `py -0`. |
 | Aplikasi online lambat saat pertama dibuka | Aplikasi yang tidur harus menyala dan mengunduh bobot lagi. Tunggu sampai status kedua model menjadi siap. |
 | Aplikasi online berhenti karena RAM | Tekan **Reboot app**. Pakai mode Cepat untuk peta penjelasan. Pasang ulang bobot dengan `--ringkas` untuk memperkecil unduhan. |
 | GitHub menolak berkas besar | GitHub menolak berkas di atas 100 MiB. Jangan memasukkan `model.pt` ke Git, unggah lewat Release. |

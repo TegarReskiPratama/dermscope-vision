@@ -66,6 +66,20 @@ def test_semua_versi_dipin():
     assert longgar == ["requests>=2.32"]
 
 
+@pytest.mark.parametrize("python", ["3.12", "3.13", "3.14"])
+@pytest.mark.parametrize("sistem", [("linux", "x86_64"), ("linux", "aarch64"), ("win32", "AMD64"), ("darwin", "arm64")])
+def test_setiap_lingkungan_mendapat_satu_versi_per_paket(python, sistem):
+    """Streamlit Community Cloud dapat memilih Python terbaru, jadi pilihan versinya harus lengkap dan tidak bertabrakan."""
+    from packaging.requirements import Requirement
+
+    env = dict(python_version=python, sys_platform=sistem[0], platform_machine=sistem[1])
+    baris = [Requirement(b) for b in _baca("requirements.txt").splitlines() if b and not b.startswith("#")]
+    dipakai = [r for r in baris if r.marker is None or r.marker.evaluate(env)]
+    nama = [r.name for r in dipakai]
+    assert sorted(nama) == sorted({r.name for r in baris}), "Ada paket yang hilang atau tercatat dua kali"
+    assert all(f"-cp{python.replace('.', '')}-" in r.url for r in dipakai if r.url)
+
+
 def test_git_mengabaikan_bobot_dan_rahasia(tmp_path):
     git = shutil.which("git")
     if not git:

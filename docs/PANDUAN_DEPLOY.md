@@ -72,7 +72,9 @@ Pada repositori publik, siapa pun dapat mengunduh berkas ini. Pilih repositori p
 2. Bila mau, ubah subdomain di **App URL**.
 3. Tekan **Deploy**.
 
-Python 3.12 adalah pilihan bawaan Streamlit, jadi **Advanced settings** tidak perlu diubah. Repositori publik juga tidak memerlukan Secrets.
+**Advanced settings** tidak perlu diubah. Streamlit dapat memilih Python terbaru untuk aplikasi baru, dan `requirements.txt` sudah memuat
+versi pustaka yang cocok untuk Python 3.12, 3.13, dan 3.14. Pilih 3.12 bila ingin versi pustaka yang persis sama dengan lingkungan
+penelitian. Repositori publik juga tidak memerlukan Secrets.
 
 Untuk repositori lain, tekan **Create app** di <https://share.streamlit.io/>, jawab **Yup, I have an app**, lalu isi **Repository**,
 **Branch** (`main`), dan **Main file path** (`app.py`). Tautannya memakai bentuk yang sama:
@@ -176,7 +178,7 @@ Bila RAM penuh:
 ## Memperbarui aplikasi
 
 Setiap `git push` ke branch yang dipilih memperbarui aplikasi secara otomatis. Perubahan `requirements.txt` memasang ulang
-pustaka. Versi Python hanya dapat dipilih saat membuat aplikasi, jadi untuk mengubahnya hapus aplikasi lalu buat lagi.
+pustaka. Versi Python dapat diubah lewat **Settings** aplikasi di Streamlit.
 
 ## Sumber
 

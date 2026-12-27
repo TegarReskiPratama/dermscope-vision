@@ -41,6 +41,7 @@ POLA = {
     "kunci AWS atau Google": re.compile(r"\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{35}\b"), "jalur komputer pribadi": re.compile(r"[A-Za-z]:\\{1,2}(Users|UAP)[^\s\"']*|/home/[a-z][\w-]*/|/Users/[A-Za-z][\w-]*/"),
     "nomor induk 15 digit": re.compile(r"(?<![\d.])20\d{13}(?!\d)"), "alamat email": re.compile(r"\b[\w.+-]+@(?:gmail|yahoo|outlook|hotmail|webmail)\.[a-z.]+\b"),
 }
+PYTHON = ((3, 12), (3, 13), (3, 14))
 KONTROL = {"CN-O2": (.82681, .76531, .76121, .96996), "RN-O2": (.80333, .73219, .73168, .96238)}
 
 
@@ -76,24 +77,29 @@ def struktur() -> str:
 
 
 def python() -> str:
-    harus(sys.version_info[:2] == (3, 12), f"memakai Python {sys.version.split()[0]}, proyek ini diuji pada 3.12")
+    harus(sys.version_info[:2] in PYTHON, f"memakai Python {sys.version.split()[0]}, proyek ini diuji pada " + " dan ".join(f"{a}.{b}" for a, b in PYTHON))
     return sys.version.split()[0]
 
 
 def dependensi() -> str:
+    """Bandingkan paket terpasang dengan baris requirements.txt yang berlaku untuk Python dan sistem operasi ini."""
+    from packaging.requirements import Requirement
+
     beda, n = [], 0
     for b in (AKAR / "requirements.txt").read_text(encoding="utf-8").splitlines():
-        b = b.split("#")[0].strip()
-        m = re.match(r"([A-Za-z0-9_.-]+)\s*==\s*([\w.+]+)", b) or re.match(r"([A-Za-z0-9_.-]+)\s*@\s*\S+/[a-z]+-([\d.]+)", b)
-        if not m or 'sys_platform == "darwin"' in b and sys.platform != "darwin" or 'sys_platform == "win32"' in b and sys.platform != "win32" or 'sys_platform == "linux"' in b and sys.platform != "linux":
+        if not b.strip() or b.startswith("#"):
+            continue
+        r = Requirement(b)
+        versi = re.search(r"/\w+-([\d.]+)", r.url)[1] if r.url else next((x.version for x in r.specifier if x.operator == "=="), None)
+        if versi is None or r.marker and not r.marker.evaluate():
             continue
         n += 1
         try:
-            v = metadata.version(m[1])
+            v = metadata.version(r.name)
         except metadata.PackageNotFoundError:
             v = "belum terpasang"
-        if v.split("+")[0] != m[2].split("+")[0]:
-            beda.append(f"{m[1]} {v}, seharusnya {m[2]}")
+        if v.split("+")[0] != versi:
+            beda.append(f"{r.name} {v}, seharusnya {versi}")
     harus(n > 0 and not beda, "; ".join(beda) or "requirements.txt kosong")
     return f"{n} paket sesuai requirements.txt"
 

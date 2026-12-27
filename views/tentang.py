@@ -39,7 +39,7 @@ tema.peringatan()
 st.space("small")
 tema.subjudul("Teknologi dan lisensi")
 c1, c2 = st.columns(2, gap="large")
-c1.markdown("- **Aplikasi**: Python 3.12 dan Streamlit\n- **Model**: PyTorch dan torchvision, dijalankan di CPU\n- **Penjelasan**: Grad-CAM++ buatan sendiri, pustaka LIME dan SHAP\n- **Grafik**: Plotly\n- **Animasi 3D**: Three.js dengan pemandangan buatan sendiri\n- **Laporan**: ReportLab")
+c1.markdown("- **Aplikasi**: Python dan Streamlit\n- **Model**: PyTorch dan torchvision, dijalankan di CPU\n- **Penjelasan**: Grad-CAM++ buatan sendiri, pustaka LIME dan SHAP\n- **Grafik**: Plotly\n- **Animasi 3D**: Three.js dengan pemandangan buatan sendiri\n- **Laporan**: ReportLab")
 c2.markdown("- **Logo, ilustrasi, dan animasi** dibuat khusus untuk aplikasi ini\n- **Huruf**: Plus Jakarta Sans dan JetBrains Mono, SIL Open Font License\n- **Three.js**: lisensi MIT\n- **Foto contoh**: SCIN dan Open Images, dengan atribusi di halaman Satu foto\n- **Dataset penelitian**: foto aslinya tidak dimuat di aplikasi ini")
 st.caption(f"{NAMA} dalam aplikasi ini adalah nama proyek akademik dan tidak berafiliasi dengan aplikasi atau perusahaan lain yang memakai nama serupa.")
 with st.container(horizontal=True):
