@@ -1,11 +1,12 @@
 # Hasil uji
 
-Diuji pada 27 Desember 2026 di Ubuntu 24.04, Python 3.12.3, 4 inti CPU, tanpa GPU. Browser: Chrome for Testing 159 lewat Playwright.
+Diuji pada 27 Desember 2026 di Ubuntu 24.04 dengan Python 3.12 dan 3.14, 4 inti CPU, tanpa GPU. Browser: Chrome for Testing 159 lewat
+Playwright.
 Status yang dipakai hanya LULUS, GAGAL, dan BELUM DIUJI.
 
-**Ringkasan.** 385 uji otomatis LULUS dan tidak ada yang GAGAL. Prediksi dan peta XAI dengan bobot hasil pelatihan **BELUM DIUJI**, karena
-arsip `01_da4ec591c01c_penuh.zip` tidak termasuk berkas yang diterima. Aplikasi juga **BELUM DIUJI** di Streamlit Community Cloud dan
-di Windows.
+**Ringkasan.** 397 uji otomatis LULUS dan tidak ada yang GAGAL. Prediksi dan peta XAI dengan bobot hasil pelatihan **BELUM DIUJI**, karena
+arsip `01_da4ec591c01c_penuh.zip` tidak termasuk berkas yang diterima. Aplikasi yang online di Streamlit Community Cloud sudah diperiksa
+sebagai pengunjung. Pemakaian di Windows **BELUM DIUJI**.
 
 ## Bobot tiruan dan bobot asli
 
@@ -17,9 +18,9 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 
 | Perintah | Status | Hasil |
 |---|---|---|
-| `python -m pytest` | LULUS | 385 uji, 0 gagal, 0 dilewati, 118 detik |
+| `python -m pytest` | LULUS | 397 uji di Python 3.12 dan 3.14, 0 gagal, 0 dilewati, sekitar 2 menit |
 | `python tools/verify_project.py` | LULUS | Struktur, dependensi, data, penyaring, dan kebersihan berkas. Bobot dan ambang penolakan berstatus BELUM |
-| `python -m pip install -r requirements.txt` di lingkungan baru | LULUS | 18 sampai 29 detik dengan pip dan 7 detik dengan uv, sekitar 1,8 GB. `pip check` tanpa konflik |
+| `python -m pip install -r requirements.txt` di lingkungan baru | LULUS | Python 3.12, 3.13, dan 3.14. 18 sampai 29 detik dengan pip dan 7 detik dengan uv, sekitar 1,8 GB. `pip check` tanpa konflik |
 | Kompilasi semua berkas Python | LULUS | 100 berkas |
 
 | Berkas uji | Jumlah | Cakupan |
@@ -36,7 +37,7 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 | `tests/integration/test_alur_halaman.py` | 19 | Persetujuan, unggah satu dan banyak, kamera, ganti pilihan, penjelasan, hapus, dua sesi, mode demonstrasi |
 | `tests/integration/test_alat.py` | 25 | Pemasangan bobot, arsip berbahaya, kalibrasi, uji eksternal, dan metrik dibanding scikit-learn |
 | `tests/smoke/test_halaman.py` | 83 | 40 halaman dibuka dengan dan tanpa bobot |
-| `tests/smoke/test_paket.py` | 18 | Server menyala, berkas statis, .gitignore, versi dipin, lisensi, tautan dokumen, asal bobot, kebersihan paket |
+| `tests/smoke/test_paket.py` | 30 | Server menyala, berkas statis, .gitignore, versi dipin, lisensi, tautan dokumen, asal bobot, kebersihan paket |
 
 ## Uji penerimaan
 
@@ -97,6 +98,7 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 | Satu model, dua model, dan pergantian foto | LULUS | Hasil lama disembunyikan saat masukan berubah |
 | Penolakan "Maaf, gambar tidak diketahui." | LULUS | Teks tepat. Nama kelas, skor, dan peta tidak ada di halaman, CSV, PDF, dan riwayat |
 | Paritas probabilitas dan peta dengan kode notebook | LULUS | Bobot tiruan yang sama menghasilkan angka yang sama untuk Grad-CAM++, LIME, dan SHAP pada kedua arsitektur |
+| Hasil di Python 3.12 dan 3.14 | LULUS | Bobot tiruan yang sama memberi probabilitas dan peta Grad-CAM++, LIME, serta SHAP yang identik pada kedua arsitektur |
 | Prediksi, XAI, dan paritas dengan bobot CN-O2 dan RN-O2 asli | BELUM DIUJI | Menunggu arsip bobot |
 | Kurva ROC, kalibrasi, dan ECE dari probabilitas asli | BELUM DIUJI | Menunggu folder run. Perhitungannya diuji dengan data tiruan |
 | Ambang penolakan untuk CN-O2 dan RN-O2 | BELUM DIUJI | `calibrate_ood.py --data-terbuka` berjalan penuh dengan bobot tiruan, 76 detik |
@@ -110,7 +112,8 @@ pemakaian biasa. Kualitas penolakan gambar diuji terpisah dengan foto sungguhan,
 | Tidak ada token, foto privat, dataset, bobot, atau cache di paket | LULUS | Pemindaian nama dan isi berkas |
 | Git tidak mengubah isi berkas dan tidak memuat bobot | LULUS | Diuji dengan pengaturan akhir baris Windows |
 | Repositori GitHub | LULUS | Klon baru sama dengan proyek, aplikasinya terbuka, dan uji unit serta smoke lulus dari klon itu |
-| Streamlit Community Cloud | BELUM DIUJI | Belum ada URL publik |
+| Streamlit Community Cloud | LULUS | <https://tegarreskipratama-dermscope-vision-app-kbg7q4.streamlit.app/> dengan Python 3.14. 40 halaman terbuka tanpa galat, umumnya 3 sampai 9 detik. Satu pembukaan pertama perlu 38 detik dan tidak terulang |
+| Foto di aplikasi online | LULUS | Satu foto, empat foto campuran, kamera tiruan, PDF, dan lebar ponsel. Kucing dan grafik ditolak, foto kulit lolos pemeriksaan |
 
 ## Kualitas penolakan gambar pada foto sungguhan
 
@@ -145,6 +148,7 @@ Pada mode Cepat, angka ConvNeXt-Tiny lebih besar karena memuat pustaka LIME dan 
 
 | Masalah | Perbaikan |
 |---|---|
+| Pemasangan di Streamlit Community Cloud gagal, karena aplikasi baru memakai Python 3.14 sedangkan daftar pustaka hanya cocok untuk 3.12 | Versi pustaka dipilih menurut versi Python, dan setiap versi diuji |
 | Pemakaian pertama di komputer baru berhenti menunggu alamat email di terminal | `showEmailPrompt = false` di konfigurasi |
 | Folder bobot dan folder ambang dapat berbeda bila lokasinya diatur lewat variabel lingkungan | Keduanya dibaca dari satu fungsi |
 | Kegagalan unduhan bobot tidak menuliskan sebabnya di log | Log memuat kode HTTP dan nama server, tanpa token |

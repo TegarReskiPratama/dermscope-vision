@@ -24,6 +24,7 @@ datanya memang tidak pernah dibuat.
 | Contoh keputusan benar dan salah, dengan ilustrasi sebagai pengganti citra dataset | Galeri keputusan |
 | Riwayat sesi, unduhan CSV dan PDF, serta hapus semua data | Riwayat dan unduhan |
 | Latihan tanya jawab dan mode presentasi untuk ujian | Tanya jawab UAP, Mode presentasi UAP |
+| Aplikasi online di Streamlit Community Cloud, dapat dibuka tanpa masuk | <https://tegarreskipratama-dermscope-vision-app-kbg7q4.streamlit.app/> |
 
 ## Menunggu aset
 
@@ -34,7 +35,7 @@ datanya memang tidak pernah dibuat.
 | Peta Grad-CAM++, LIME, dan SHAP pada foto pengguna | Kedua syarat di atas | Tidak ada perintah tambahan |
 | Kurva pelatihan dengan nilai asli pada setiap epoch | `logs/CN-O1.csv` dan tujuh log konfigurasi lain di arsip yang sama | Ikut terpasang oleh `prepare_assets.py` |
 | Kurva ROC, diagram kalibrasi, ECE, log loss, dan skor Brier | `evaluation/CN-O2_prob.npz` dan `evaluation/RN-O2_prob.npz` di folder run | `tools\prepare_assets.py --source "D:\lokasi\01_da4ec591c01c" --rilis` |
-| Aplikasi online | Bobot di Release `bobot-v1` dan tombol Deploy di akun Streamlit pemilik | [Panduan deploy](PANDUAN_DEPLOY.md) |
+| Bobot untuk aplikasi online | `01_da4ec591c01c_penuh.zip` di Release `bobot-v1` | Unggah lewat browser, lihat langkah 3 di [Panduan deploy](PANDUAN_DEPLOY.md) |
 
 Sebelum bobot dipasang, halaman foto tetap memeriksa gambar. Gambar asing ditolak, sedangkan foto kulit dijawab bahwa bobot belum
 terpasang. Aplikasi tidak menampilkan prediksi contoh sebagai gantinya.

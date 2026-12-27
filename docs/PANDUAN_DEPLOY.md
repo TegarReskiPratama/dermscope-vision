@@ -1,7 +1,10 @@
 # Panduan deploy ke Streamlit Community Cloud
 
 Kode aplikasi ada di [TegarReskiPratama/dermscope-vision](https://github.com/TegarReskiPratama/dermscope-vision), branch `main`.
-Belum ada URL aktif yang disertakan di sini, karena aplikasi baru online setelah pemiliknya menyelesaikan langkah 3 dan 4.
+Aplikasinya sudah online di <https://tegarreskipratama-dermscope-vision-app-kbg7q4.streamlit.app/>, dan setiap push ke `main` langsung diterapkan.
+
+Langkah 3, mengunggah bobot, masih perlu diselesaikan supaya nama penyakit muncul. Langkah lain dipakai bila aplikasi dibuat ulang atau
+dipindah ke akun lain.
 
 Kebutuhan: akun GitHub, akun Streamlit Community Cloud yang terhubung ke GitHub itu, dan izin **admin** pada repositorinya.
 

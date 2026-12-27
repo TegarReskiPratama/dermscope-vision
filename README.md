@@ -6,6 +6,9 @@ Portal riset dan aplikasi analisis citra kulit untuk penelitian *Klasifikasi Pen
 ConvNeXt-Tiny dan ResNet50 dengan Explainable Artificial Intelligence*. Dibuat dengan Streamlit untuk UAP Praktikum Machine
 Learning, Informatika, Universitas Muhammadiyah Malang.
 
+- Aplikasi online: <https://tegarreskipratama-dermscope-vision-app-kbg7q4.streamlit.app/>
+- Kode sumber: <https://github.com/TegarReskiPratama/dermscope-vision>
+
 > Demonstrasi akademik. Hasil model tidak menggantikan diagnosis dokter.
 
 Aplikasi memiliki 40 halaman dalam enam menu. Lima menu menjelaskan penelitian dari data mentah sampai kesimpulan. Menu
@@ -19,7 +22,7 @@ dan peta penjelasannya. Gambar yang bukan foto kondisi kulit dijawab dengan "Maa
 | Lokal | Siap dipakai | Semua halaman terbuka tanpa bobot. Pemeriksaan foto dan penolakan gambar sudah aktif. |
 | Prediksi penyakit | Menunggu bobot | Bobot hasil pelatihan belum tersedia di sini. Pasang dari `01_da4ec591c01c_penuh.zip` dengan langkah di bawah. |
 | Siap deploy | Siap | Kode ada di repositori [TegarReskiPratama/dermscope-vision](https://github.com/TegarReskiPratama/dermscope-vision), branch `main`. |
-| Online | Belum ada | Belum ada URL publik. Ikuti [docs/PANDUAN_DEPLOY.md](docs/PANDUAN_DEPLOY.md) untuk menerbitkannya. |
+| Online | Berjalan | Alamat di atas sudah diperiksa sebagai pengunjung pada 27 Desember 2026. Setiap push ke `main` langsung diterapkan. Nama penyakit baru muncul setelah bobot dipasang. |
 
 Daftar fitur beserta aset yang masih diperlukan ada di [docs/STATUS_FITUR.md](docs/STATUS_FITUR.md).
 
